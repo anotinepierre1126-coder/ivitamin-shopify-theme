@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-subpage-hero",
+      "settings": {
+        "eyebrow": "Concierge",
+        "heading": "Mobile IV Therapy",
+        "subtitle": "We come to you, anywhere in Austin.",
+        "description": "Our licensed professionals bring IV therapy to your home, hotel, office, or event across the Austin area. Contact us to check appointment availability.",
+        "image": "shopify://shop_images/ivitamin-vercel-mobile.png",
+        "image_alt": "iVitamin mobile IV therapy",
+        "primary_label": "Book Mobile IV Therapy",
+        "primary_url": "#book",
+        "phone": "512-275-6448",
+        "duration": "On-site appointments",
+        "price": "Contact us for travel fees",
+        "style": "service"
+      }
+    },
+    "benefits": {
+      "type": "iv-subpage-benefits",
+      "settings": {
+        "eyebrow": "Why guests love it",
+        "heading": "Real results,",
+        "accent": "deeply felt.",
+        "style": "benefits"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "In-home comfort",
+            "body": "Relax in your own home, hotel suite or workspace.",
+            "icon": "heart"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Group visits",
+            "body": "Bridal parties, retreats, and executive teams welcome.",
+            "icon": "users"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Flexible booking",
+            "body": "Contact our team to check same-day and upcoming availability.",
+            "icon": "clock"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "related": {
+      "type": "iv-subpage-related",
+      "settings": {
+        "eyebrow": "Explore more",
+        "heading": "You might also love."
+      },
+      "blocks": {
+        "item0": {
+          "type": "drip",
+          "settings": {
+            "category": "Immunity & Wellness",
+            "title": "IRenew",
+            "body": "Explore the IRenew signature drip.",
+            "link_label": "Learn more",
+            "link": "https://ivitamintherapy.com/iv-irenew/"
+          }
+        },
+        "item1": {
+          "type": "drip",
+          "settings": {
+            "category": "Athletic Performance & Recovery",
+            "title": "IRevive",
+            "body": "Explore the IRevive signature drip.",
+            "link_label": "Learn more",
+            "link": "https://ivitamintherapy.com/irevive/"
+          }
+        },
+        "item2": {
+          "type": "drip",
+          "settings": {
+            "category": "Immunity & Wellness",
+            "title": "IRehydrate",
+            "body": "Explore the IRehydrate signature drip.",
+            "link_label": "Learn more",
+            "link": "https://ivitamintherapy.com/irehydrate/"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "cta": {
+      "type": "iv-subpage-cta",
+      "settings": {
+        "eyebrow": "Book your visit",
+        "heading": "Ready to feel",
+        "accent": "your best?",
+        "description": "Explore appointment availability online, or call our team to plan your mobile visit.",
+        "primary_label": "Book online",
+        "primary_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services/ac34005c-8a52-47c0-96ab-4f4357ad83e5?serviceid=a0c51118-b6f4-492d-889d-a0dac99d3400",
+        "phone": "512-275-6448",
+        "tinted": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "related",
+    "cta"
+  ]
+}

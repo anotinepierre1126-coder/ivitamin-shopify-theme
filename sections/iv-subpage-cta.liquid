@@ -1,0 +1,61 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-inner iv-subpage-cta" id="{% if s.tinted %}book{% else %}visit{% endif %}"><div class="iv-subpage-narrow iv-subpage-pad"><div class="iv-subpage-cta-content{% if s.tinted %} iv-subpage-cta-tinted{% endif %}">{% if s.eyebrow != blank %}<p class="iv-inner-kicker">{{ s.eyebrow | escape }}</p>{% endif %}<h2>{{ s.heading | escape }}{% if s.accent != blank %} <em>{{ s.accent | escape }}</em>{% endif %}</h2>{% if s.description != blank %}<p class="iv-inner-intro">{{ s.description | escape }}</p>{% endif %}<div class="iv-inner-actions">{% if s.primary_label != blank and s.primary_url != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.primary_url | escape }}">{{ s.primary_label | escape }}</a>{% endif %}{% if s.phone != blank %}<a class="iv-btn iv-btn--outline" href="tel:{{ s.phone | remove: ' ' | remove: '-' | escape }}">{{ s.phone | escape }}</a>{% endif %}</div></div></div></section>
+{% schema %}
+{
+  "name": "iVitamin inner page CTA",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Italic heading"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone"
+    },
+    {
+      "type": "checkbox",
+      "id": "tinted",
+      "label": "Use gradient panel",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "iVitamin inner page CTA"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-location-hero",
+      "settings": {
+        "eyebrow": "Austin · SoCo · Travis Heights",
+        "heading": "South Congress",
+        "description": "Our flagship lounge on South Congress is Austin's living room for wellness — walk-ins welcome, quiet rooms available.",
+        "address": "515 S Congress Ave #104, Austin, TX 78704",
+        "phone": "512-275-6448",
+        "hours": "Tue–Thu · 10am – 4pm\nFri–Mon · 10am – 6pm\nLast patient seated 15 minutes before close.",
+        "image": "shopify://shop_images/ivitamin-vercel-loc-south-congress.png",
+        "image_alt": "iVitamin South Congress lounge reception",
+        "book_label": "Book at South Congress",
+        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "directions_label": "Get directions",
+        "directions_url": "https://maps.google.com/?q=515%20S%20Congress%20Ave%20%23104%2C%20Austin%2C%20TX%2078704"
+      }
+    },
+    "amenities": {
+      "type": "iv-location-amenities",
+      "settings": {
+        "eyebrow": "The lounge",
+        "heading": "What to expect on-site."
+      },
+      "blocks": {
+        "item0": {
+          "type": "amenity",
+          "settings": {
+            "title": "8 private drip suites"
+          }
+        },
+        "item1": {
+          "type": "amenity",
+          "settings": {
+            "title": "Wi-Fi & workstations"
+          }
+        },
+        "item2": {
+          "type": "amenity",
+          "settings": {
+            "title": "Cold-brew & sparkling water bar"
+          }
+        },
+        "item3": {
+          "type": "amenity",
+          "settings": {
+            "title": "Emsculpt NEO on-site"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "amenities"
+  ]
+}

@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-subpage-hero",
+      "settings": {
+        "eyebrow": "Concierge",
+        "heading": "Corporate & Events",
+        "subtitle": "On-site wellness for teams and events.",
+        "description": "Bring iVitamin to your office, conference, festival, wedding, or private event. Our team coordinates mobile IV therapy and wellness services for your group.",
+        "image": "shopify://shop_images/ivitamin-vercel-mobile.png",
+        "image_alt": "iVitamin mobile wellness services",
+        "primary_label": "Plan Your Event",
+        "primary_url": "#book",
+        "phone": "512-275-6448",
+        "duration": "Half-day, full-day or multi-day",
+        "price": "Custom quote",
+        "style": "service"
+      }
+    },
+    "benefits": {
+      "type": "iv-subpage-benefits",
+      "settings": {
+        "eyebrow": "Why guests love it",
+        "heading": "Real results,",
+        "accent": "deeply felt.",
+        "style": "benefits"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Custom menus",
+            "body": "Plan wellness services with our team based on your group and event needs.",
+            "icon": "sparkle"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Full logistics",
+            "body": "Coordinate timing, setup and on-site service with our team.",
+            "icon": "users"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Austin events",
+            "body": "Wellness services for conferences, celebrations, retreats, and more.",
+            "icon": "pin"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "related": {
+      "type": "iv-subpage-related",
+      "settings": {
+        "eyebrow": "Explore more",
+        "heading": "You might also love."
+      },
+      "blocks": {
+        "item0": {
+          "type": "drip",
+          "settings": {
+            "category": "Immunity & Wellness",
+            "title": "IRenew",
+            "body": "Explore the IRenew signature drip.",
+            "link_label": "Learn more",
+            "link": "https://ivitamintherapy.com/iv-irenew/"
+          }
+        },
+        "item1": {
+          "type": "drip",
+          "settings": {
+            "category": "Athletic Performance & Recovery",
+            "title": "IRevive",
+            "body": "Explore the IRevive signature drip.",
+            "link_label": "Learn more",
+            "link": "https://ivitamintherapy.com/irevive/"
+          }
+        },
+        "item2": {
+          "type": "drip",
+          "settings": {
+            "category": "Immunity & Wellness",
+            "title": "IRehydrate",
+            "body": "Explore the IRehydrate signature drip.",
+            "link_label": "Learn more",
+            "link": "https://ivitamintherapy.com/irehydrate/"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "cta": {
+      "type": "iv-subpage-cta",
+      "settings": {
+        "eyebrow": "Book your visit",
+        "heading": "Ready to feel",
+        "accent": "your best?",
+        "description": "Talk to our team about your next corporate wellness event or private gathering.",
+        "primary_label": "Request an event quote",
+        "primary_url": "https://ivitamintherapy.com/events/",
+        "phone": "512-275-6448",
+        "tinted": true
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "related",
+    "cta"
+  ]
+}

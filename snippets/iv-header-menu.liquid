@@ -1,0 +1,40 @@
+{% comment %}One Shopify menu drives desktop and mobile navigation; up to three levels.{% endcomment %}
+{% if mode == 'mobile' %}
+  {% assign dropdown_class = 'iv-mobile-dropdown' %}
+  {% assign row_class = 'iv-mobile-row' %}
+{% else %}
+  {% assign dropdown_class = 'iv-drop' %}
+  {% assign row_class = 'iv-desktop-row' %}
+{% endif %}
+{% capture chevron %}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>{% endcapture %}
+{% for link in menu.links %}
+  {% if link.links != blank %}
+    <details class="{{ dropdown_class }}">
+      <summary>{{ link.title | escape }} {{ chevron }}</summary>
+      <ul class="iv-menu-children" role="list">
+        {% if link.url != blank and link.url != '#' and link.url != '/#' %}
+          <li><a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>View all {{ link.title | escape }}</a></li>
+        {% endif %}
+        {% for child in link.links %}
+          <li>
+            {% if child.url != blank and child.url != '#' and child.url != '/#' %}
+              <a href="{{ child.url | escape }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+            {% else %}
+              <span class="iv-menu-group">{{ child.title | escape }}</span>
+            {% endif %}
+            {% if child.links != blank %}
+              <ul class="iv-nested-links" role="list">
+                {% for grandchild in child.links %}
+                  <li><a href="{{ grandchild.url | escape }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% elsif link.url != blank and link.url != '#' and link.url != '/#' %}
+    <a class="{{ row_class }}" href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+  {% endif %}
+{% endfor %}
+

@@ -1,0 +1,124 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-subpage-hero",
+      "settings": {
+        "eyebrow": "Our story",
+        "heading": "Wellness,",
+        "accent": "the way Austin deserves.",
+        "description": "Founded by pharmacist Jana Gavin and wellness business strategist Jordan Cobb, iVitamin brings personalized IV hydration and wellness services to Austin. Our founders share a vision of a welcoming lounge experience and thoughtful, clinically guided care.",
+        "image": "shopify://shop_images/ivitamin-vercel-hero-team.png",
+        "image_alt": "iVitamin founders Jana Gavin and Jordan Cobb",
+        "style": "about"
+      }
+    },
+    "stats": {
+      "type": "iv-subpage-stats",
+      "settings": {},
+      "blocks": {
+        "item0": {
+          "type": "stat",
+          "settings": {
+            "value": "50 years",
+            "label": "Combined healthcare and business experience"
+          }
+        },
+        "item1": {
+          "type": "stat",
+          "settings": {
+            "value": "2",
+            "label": "Austin hydration lounges"
+          }
+        },
+        "item2": {
+          "type": "stat",
+          "settings": {
+            "value": "Mobile",
+            "label": "IV services across Central Texas"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "values": {
+      "type": "iv-subpage-benefits",
+      "settings": {
+        "eyebrow": "What we believe",
+        "heading": "Every guest deserves",
+        "accent": "to feel like the priority.",
+        "style": "values"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Clinician-led",
+            "body": "Our licensed care team provides personalized wellness services.",
+            "icon": "shield"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Radically calm",
+            "body": "A welcoming lounge where you can relax and take time for yourself.",
+            "icon": "heart"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Personalized",
+            "body": "Our team works with you to understand your individual wellness goals.",
+            "icon": "sparkle"
+          }
+        },
+        "item3": {
+          "type": "card",
+          "settings": {
+            "title": "Austin, always",
+            "body": "Local roots and a commitment to the community we serve.",
+            "icon": "pin"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "cta": {
+      "type": "iv-subpage-cta",
+      "settings": {
+        "eyebrow": "Come visit",
+        "heading": "The best way to understand us",
+        "accent": "is to walk in.",
+        "primary_label": "Visit a lounge",
+        "primary_url": "/#locations",
+        "phone": "512-275-6448",
+        "tinted": false
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "stats",
+    "values",
+    "cta"
+  ]
+}

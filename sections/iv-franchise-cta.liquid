@@ -1,0 +1,41 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-inner iv-franchise-cta">
+  <div class="iv-franchise-cta-inner">
+    <h2>{{ s.heading | escape }}</h2>
+    {% if s.button_label != blank and s.button_url != blank %}<div class="iv-inner-actions"><a class="iv-btn iv-btn--primary" href="{{ s.button_url | escape }}">{{ s.button_label | escape }}</a></div>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "iVitamin franchise CTA",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Ready to build the future of wellness with us?"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Start the conversation"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "iVitamin franchise CTA"
+    }
+  ]
+}
+{% endschema %}

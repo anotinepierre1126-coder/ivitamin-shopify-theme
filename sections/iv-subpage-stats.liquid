@@ -1,0 +1,39 @@
+<section class="iv-v iv-inner"><div class="iv-subpage-narrow iv-subpage-stats">
+ {% for block in section.blocks %}<div class="iv-stat" {{ block.shopify_attributes }}><p class="iv-stat-value">{{ block.settings.value | escape }}</p><p class="iv-stat-label">{{ block.settings.label | escape }}</p></div>{% endfor %}
+</div></section>
+{% schema %}
+{
+  "name": "iVitamin about stats",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "iVitamin about stats"
+    }
+  ]
+}
+{% endschema %}
+

@@ -1,0 +1,107 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-inner iv-inner-radial">
+ <div class="iv-inner-wrap iv-subpage-hero iv-subpage-{{ s.style }}">
+  <div class="iv-subpage-copy">{% if s.eyebrow != blank %}<p class="iv-inner-kicker">{{ s.eyebrow | escape }}</p>{% endif %}<h1>{{ s.heading | escape }}{% if s.accent != blank %} <em>{{ s.accent | escape }}</em>{% endif %}</h1>
+  {% if s.subtitle != blank %}<p class="iv-subpage-subtitle">{{ s.subtitle | escape }}</p>{% endif %}
+  {% if s.description != blank %}<p class="iv-inner-intro">{{ s.description | escape }}</p>{% endif %}
+  {% if s.primary_label != blank or s.phone != blank %}<div class="iv-inner-actions">{% if s.primary_label != blank and s.primary_url != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.primary_url | escape }}">{{ s.primary_label | escape }}</a>{% endif %}{% if s.phone != blank %}<a class="iv-btn iv-btn--outline" href="tel:{{ s.phone | remove: ' ' | remove: '-' | escape }}">{{ s.phone | escape }}</a>{% endif %}</div>{% endif %}
+  {% if s.duration != blank or s.price != blank %}<div class="iv-subpage-meta">
+  {% if s.duration != blank %}<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ s.duration | escape }}</span>{% endif %}
+  {% if s.price != blank %}<span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v14H4zM4 10h16M8 15h3"/></svg>{{ s.price | escape }}</span>{% endif %}</div>{% endif %}
+  </div>{% if s.image != blank %}<div class="iv-subpage-photo">{{ s.image | image_url: width: 1600 | image_tag: widths: '480,640,800,1000,1280,1600', sizes: '(min-width: 1024px) 46vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: s.image_alt }}</div>{% endif %}
+ </div>
+</section>
+{% schema %}
+{
+  "name": "iVitamin inner hero",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Italic heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Hero image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text"
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "primary_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "duration",
+      "label": "Duration or schedule"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price or availability"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "about",
+          "label": "About"
+        },
+        {
+          "value": "service",
+          "label": "Service"
+        }
+      ],
+      "default": "service"
+    }
+  ],
+  "presets": [
+    {
+      "name": "iVitamin inner hero"
+    }
+  ]
+}
+{% endschema %}
+

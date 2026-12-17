@@ -1,0 +1,413 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "logo_height": 36,
+    "logo_height_mobile": 28,
+    "page_background_color": "{{ settings.color_palette.background }}",
+    "page_width": "narrow",
+    "page_text_color": "{{ settings.color_palette.foreground }}",
+    "type_body_font": "inter_n4",
+    "type_subheading_font": "inter_n5",
+    "type_heading_font": "inter_n7",
+    "type_accent_font": "inter_n7",
+    "type_size_paragraph": "14",
+    "type_line_height_paragraph": "body-loose",
+    "type_font_h1": "heading",
+    "type_size_h1": "56",
+    "type_line_height_h1": "display-tight",
+    "type_letter_spacing_h1": "heading-normal",
+    "type_case_h1": "none",
+    "type_font_h2": "heading",
+    "type_size_h2": "48",
+    "type_line_height_h2": "display-tight",
+    "type_letter_spacing_h2": "heading-normal",
+    "type_case_h2": "none",
+    "type_font_h3": "heading",
+    "type_size_h3": "32",
+    "type_line_height_h3": "display-normal",
+    "type_letter_spacing_h3": "heading-normal",
+    "type_case_h3": "none",
+    "type_font_h4": "heading",
+    "type_size_h4": "24",
+    "type_line_height_h4": "display-tight",
+    "type_font_h5": "subheading",
+    "type_size_h5": "14",
+    "type_line_height_h5": "display-loose",
+    "type_font_h6": "subheading",
+    "type_size_h6": "12",
+    "type_line_height_h6": "display-loose",
+    "page_transition_enabled": false,
+    "transition_to_main_product": false,
+    "card_hover_effect": "none",
+    "badge_position": "top-right",
+    "badge_corner_radius": 100,
+    "badge_sale_background_color": "{{ settings.color_palette.background }}",
+    "badge_sale_text_color": "{{ settings.color_palette.foreground }}",
+    "badge_sold_out_background_color": "#eef1ea",
+    "badge_sold_out_text_color": "{{ settings.color_palette.foreground }}",
+    "badge_text_transform": "none",
+    "palette_primary_button_background": "{{ settings.color_palette.foreground }}",
+    "palette_primary_button_text": "{{ settings.color_palette.background }}",
+    "palette_primary_button_border": "{{ settings.color_palette.foreground }}",
+    "primary_button_border_width": 0,
+    "button_border_radius_primary": 14,
+    "palette_secondary_button_background": "rgba(0,0,0,0)",
+    "palette_secondary_button_text": "{{ settings.color_palette.foreground }}",
+    "palette_secondary_button_border": "{{ settings.color_palette.foreground }}",
+    "secondary_button_border_width": 1,
+    "button_border_radius_secondary": 14,
+    "cart_type": "drawer",
+    "cart_price_font": "subheading",
+    "show_cart_note": false,
+    "show_add_discount_code": true,
+    "drawer_background_color": "{{ settings.color_palette.background }}",
+    "drawer_text_color": "{{ settings.color_palette.foreground }}",
+    "drawer_border_color": "{{ settings.color_palette.color2 }}",
+    "icon_stroke": "default",
+    "palette_input_background": "{{ settings.color_palette.background }}",
+    "palette_input_text": "{{ settings.color_palette.color1 }}",
+    "palette_input_border": "{{ settings.color_palette.color2 }}",
+    "input_border_width": 1,
+    "inputs_border_radius": 4,
+    "popover_background_color": "{{ settings.color_palette.background }}",
+    "popover_text_color": "{{ settings.color_palette.foreground }}",
+    "popover_border_radius": 14,
+    "popover_border_color": "{{ settings.color_palette.color2 }}",
+    "popover_border_width": 1,
+    "currency_code_enabled_product_pages": false,
+    "currency_code_enabled_product_cards": false,
+    "currency_code_enabled_cart_items": false,
+    "quick_add_background": "{{ settings.color_palette.background }}",
+    "quick_add_text": "{{ settings.color_palette.foreground }}",
+    "product_corner_radius": 0,
+    "card_corner_radius": 4,
+    "show_variant_image": false,
+    "variant_swatch_width": 34,
+    "variant_swatch_height": 34,
+    "variant_swatch_radius": 32,
+    "palette_variant_background": "{{ settings.color_palette.background }}",
+    "palette_variant_text": "{{ settings.color_palette.foreground }}",
+    "palette_variant_border": "{{ settings.color_palette.color2 }}",
+    "palette_selected_variant_background": "{{ settings.color_palette.foreground }}",
+    "palette_selected_variant_text": "{{ settings.color_palette.background }}",
+    "palette_selected_variant_border": "{{ settings.color_palette.foreground }}",
+    "variant_button_border_width": 1,
+    "variant_button_radius": 14,
+    "variant_button_width": "equal-width-buttons",
+    "color_palette": {
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "color1": "#333333",
+      "color2": "#DFDFDF"
+    },
+    "iv_v_body": "dm_sans_n4",
+    "iv_v_display": "dm_serif_display_n4",
+    "sections": {
+      "iv-v-header": {
+        "type": "iv-v-header",
+        "settings": {
+          "logo": "shopify://shop_images/ivitamin-vercel-logo-color.png",
+          "phone": "512-275-6448",
+          "book_label": "Book Now",
+          "services_label": "Services",
+          "locations_label": "Locations",
+          "about_label": "About Us",
+          "events_label": "Events",
+          "franchise_label": "Franchise",
+          "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+          "about_url": "https://ivitamintherapy.com/about/ivitamin-team/",
+          "events_url": "https://ivitamintherapy.com/events/",
+          "franchise_url": "https://ivitamintherapy.com/franchise/",
+          "contact_url": "https://ivitamintherapy.com/contact/"
+        }
+      },
+      "iv-v-footer": {
+        "type": "iv-v-footer",
+        "settings": {
+          "brand": "iVitamin",
+          "description": "Austin’s premier IV therapy and wellness lounge. Personalized drips and licensed providers, delivered in-clinic or wherever you are.",
+          "disclaimer": "Some ingredients used in our IV therapies may be compounded and are not reviewed or approved by the FDA. Compounded medications are prepared by licensed 503A or 503B compounding pharmacies. These therapies have not been evaluated by the FDA for safety or effectiveness and are not intended to diagnose, treat, cure, or prevent any disease.",
+          "location_text": "Austin, TX · South Congress · Anderson · Mobile",
+          "copyright": "© 2026 iVitamin Hydration Lounge. All rights reserved."
+        },
+        "blocks": {
+          "link0": {
+            "type": "link",
+            "settings": {
+              "column": "services",
+              "title": "Signature Drips",
+              "url": "#menu"
+            }
+          },
+          "link1": {
+            "type": "link",
+            "settings": {
+              "column": "services",
+              "title": "NAD+ Therapy",
+              "url": "https://ivitamintherapy.com/nad-plus/"
+            }
+          },
+          "link2": {
+            "type": "link",
+            "settings": {
+              "column": "services",
+              "title": "Weight Loss",
+              "url": "https://ivitamintherapy.com/weight-loss-program/"
+            }
+          },
+          "link3": {
+            "type": "link",
+            "settings": {
+              "column": "services",
+              "title": "Emsculpt NEO",
+              "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+            }
+          },
+          "link4": {
+            "type": "link",
+            "settings": {
+              "column": "services",
+              "title": "Vitamin Injections",
+              "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+            }
+          },
+          "link5": {
+            "type": "link",
+            "settings": {
+              "column": "locations",
+              "title": "South Congress",
+              "url": "#locations"
+            }
+          },
+          "link6": {
+            "type": "link",
+            "settings": {
+              "column": "locations",
+              "title": "Anderson Lane",
+              "url": "#locations"
+            }
+          },
+          "link7": {
+            "type": "link",
+            "settings": {
+              "column": "locations",
+              "title": "Mobile IV",
+              "url": "https://ivitamintherapy.com/mobile/"
+            }
+          },
+          "link8": {
+            "type": "link",
+            "settings": {
+              "column": "locations",
+              "title": "Corporate & Events",
+              "url": "https://ivitamintherapy.com/corporate/"
+            }
+          },
+          "link9": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "About",
+              "url": "https://ivitamintherapy.com/about/ivitamin-team/"
+            }
+          },
+          "link10": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Franchise",
+              "url": "https://ivitamintherapy.com/franchise/"
+            }
+          },
+          "link11": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Blog",
+              "url": "https://ivitamintherapy.com/purewellness/"
+            }
+          },
+          "link12": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Contact",
+              "url": "https://ivitamintherapy.com/contact/"
+            }
+          },
+          "link13": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Events",
+              "url": "https://ivitamintherapy.com/events/"
+            }
+          },
+          "link14": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Membership",
+              "url": "https://ivitamintherapy.com/memberships/"
+            }
+          },
+          "link15": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Privacy Policy",
+              "url": "https://ivitamintherapy.com/privacy-policy/"
+            }
+          },
+          "link16": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Terms & Conditions",
+              "url": "https://ivitamintherapy.com/terms-and-conditions/"
+            }
+          },
+          "link17": {
+            "type": "link",
+            "settings": {
+              "column": "company",
+              "title": "Policies and Fees",
+              "url": "https://ivitamintherapy.com/ivitamin-policies-and-fees/"
+            }
+          }
+        },
+        "block_order": [
+          "link0",
+          "link1",
+          "link2",
+          "link3",
+          "link4",
+          "link5",
+          "link6",
+          "link7",
+          "link8",
+          "link9",
+          "link10",
+          "link11",
+          "link12",
+          "link13",
+          "link14",
+          "link15",
+          "link16",
+          "link17"
+        ]
+      }
+    }
+  },
+  "presets": {
+    "Horizon": {
+      "logo_height": 36,
+      "logo_height_mobile": 28,
+      "page_background_color": "{{ settings.color_palette.background }}",
+      "page_width": "narrow",
+      "page_text_color": "{{ settings.color_palette.foreground }}",
+      "type_body_font": "inter_n4",
+      "type_subheading_font": "inter_n5",
+      "type_heading_font": "inter_n7",
+      "type_accent_font": "inter_n7",
+      "type_size_paragraph": "14",
+      "type_line_height_paragraph": "body-loose",
+      "type_font_h1": "heading",
+      "type_size_h1": "56",
+      "type_line_height_h1": "display-tight",
+      "type_letter_spacing_h1": "heading-normal",
+      "type_case_h1": "none",
+      "type_font_h2": "heading",
+      "type_size_h2": "48",
+      "type_line_height_h2": "display-tight",
+      "type_letter_spacing_h2": "heading-normal",
+      "type_case_h2": "none",
+      "type_font_h3": "heading",
+      "type_size_h3": "32",
+      "type_line_height_h3": "display-normal",
+      "type_letter_spacing_h3": "heading-normal",
+      "type_case_h3": "none",
+      "type_font_h4": "heading",
+      "type_size_h4": "24",
+      "type_line_height_h4": "display-tight",
+      "type_font_h5": "subheading",
+      "type_size_h5": "14",
+      "type_line_height_h5": "display-loose",
+      "type_font_h6": "subheading",
+      "type_size_h6": "12",
+      "type_line_height_h6": "display-loose",
+      "page_transition_enabled": false,
+      "transition_to_main_product": false,
+      "card_hover_effect": "none",
+      "badge_position": "top-right",
+      "badge_corner_radius": 100,
+      "badge_sale_background_color": "{{ settings.color_palette.background }}",
+      "badge_sale_text_color": "{{ settings.color_palette.foreground }}",
+      "badge_sold_out_background_color": "#eef1ea",
+      "badge_sold_out_text_color": "{{ settings.color_palette.foreground }}",
+      "badge_text_transform": "none",
+      "palette_primary_button_background": "{{ settings.color_palette.foreground }}",
+      "palette_primary_button_text": "{{ settings.color_palette.background }}",
+      "palette_primary_button_border": "{{ settings.color_palette.foreground }}",
+      "primary_button_border_width": 0,
+      "button_border_radius_primary": 14,
+      "palette_secondary_button_background": "rgba(0,0,0,0)",
+      "palette_secondary_button_text": "{{ settings.color_palette.foreground }}",
+      "palette_secondary_button_border": "{{ settings.color_palette.foreground }}",
+      "secondary_button_border_width": 1,
+      "button_border_radius_secondary": 14,
+      "cart_type": "drawer",
+      "cart_price_font": "subheading",
+      "show_cart_note": false,
+      "show_add_discount_code": true,
+      "drawer_background_color": "{{ settings.color_palette.background }}",
+      "drawer_text_color": "{{ settings.color_palette.foreground }}",
+      "drawer_border_color": "{{ settings.color_palette.color2 }}",
+      "icon_stroke": "default",
+      "palette_input_background": "{{ settings.color_palette.background }}",
+      "palette_input_text": "{{ settings.color_palette.color1 }}",
+      "palette_input_border": "{{ settings.color_palette.color2 }}",
+      "input_border_width": 1,
+      "inputs_border_radius": 4,
+      "popover_background_color": "{{ settings.color_palette.background }}",
+      "popover_text_color": "{{ settings.color_palette.foreground }}",
+      "popover_border_radius": 14,
+      "popover_border_color": "{{ settings.color_palette.color2 }}",
+      "popover_border_width": 1,
+      "currency_code_enabled_product_pages": false,
+      "currency_code_enabled_product_cards": false,
+      "currency_code_enabled_cart_items": false,
+      "quick_add_background": "{{ settings.color_palette.background }}",
+      "quick_add_text": "{{ settings.color_palette.foreground }}",
+      "product_corner_radius": 0,
+      "card_corner_radius": 4,
+      "show_variant_image": false,
+      "variant_swatch_width": 34,
+      "variant_swatch_height": 34,
+      "variant_swatch_radius": 32,
+      "palette_variant_background": "{{ settings.color_palette.background }}",
+      "palette_variant_text": "{{ settings.color_palette.foreground }}",
+      "palette_variant_border": "{{ settings.color_palette.color2 }}",
+      "palette_selected_variant_background": "{{ settings.color_palette.foreground }}",
+      "palette_selected_variant_text": "{{ settings.color_palette.background }}",
+      "palette_selected_variant_border": "{{ settings.color_palette.foreground }}",
+      "variant_button_border_width": 1,
+      "variant_button_radius": 14,
+      "variant_button_width": "equal-width-buttons",
+      "color_palette": {
+        "background": "#ffffff",
+        "foreground": "#000000",
+        "color1": "#333333",
+        "color2": "#DFDFDF"
+      }
+    }
+  }
+}

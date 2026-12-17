@@ -1,0 +1,65 @@
+<section class="iv-v iv-inner" aria-label="{{ section.settings.region_label | escape }}">
+  <div class="iv-franchise-cards">
+    {% for block in section.blocks %}
+    <article class="iv-franchise-card" {{ block.shopify_attributes }}>
+      {% if block.settings.heading != blank %}<h2>{{ block.settings.heading | escape }}</h2>{% endif %}
+      {% if block.settings.description != blank %}<p>{{ block.settings.description | escape }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "iVitamin franchise cards",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "region_label",
+      "label": "Accessible section label",
+      "default": "Franchise benefits"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Proven playbook"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Every operational, clinical, and marketing system, ready to deploy."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "iVitamin franchise cards",
+      "blocks": [
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        },
+        {
+          "type": "benefit"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

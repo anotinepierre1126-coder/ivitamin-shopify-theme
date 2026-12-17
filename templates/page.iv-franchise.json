@@ -1,0 +1,70 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-franchise-hero",
+      "settings": {
+        "eyebrow": "Franchise",
+        "heading": "Bring iVitamin to your city.",
+        "description": "We're partnering with operators who share our obsession for clinical rigor and five-star hospitality. If that sounds like you, let's talk.",
+        "button_label": "Request the franchise kit",
+        "button_url": "/pages/contact"
+      }
+    },
+    "benefits": {
+      "type": "iv-franchise-benefits",
+      "settings": {
+        "region_label": "Franchise benefits"
+      },
+      "blocks": {
+        "item0": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Proven playbook",
+            "description": "Operational, clinical, and marketing support designed to help you launch."
+          }
+        },
+        "item1": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Premium service model",
+            "description": "Explore a service model with recurring membership revenue opportunities."
+          }
+        },
+        "item2": {
+          "type": "benefit",
+          "settings": {
+            "heading": "Brand you can be proud of",
+            "description": "A recognizable wellness brand loved by its community."
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "cta": {
+      "type": "iv-franchise-cta",
+      "settings": {
+        "heading": "Ready to build the future of wellness with us?",
+        "button_label": "Start the conversation",
+        "button_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "cta"
+  ]
+}

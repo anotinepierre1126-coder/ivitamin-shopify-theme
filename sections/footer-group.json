@@ -1,0 +1,167 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer",
+  "sections": {
+    "iv_v_footer": {
+      "type": "iv-v-footer",
+      "blocks": {
+        "link0": {
+          "type": "link",
+          "settings": {
+            "column": "services",
+            "title": "Signature Drips",
+            "url": "/#menu"
+          }
+        },
+        "link1": {
+          "type": "link",
+          "settings": {
+            "column": "services",
+            "title": "NAD+ Therapy",
+            "url": "https://ivitamintherapy.com/nad-plus/"
+          }
+        },
+        "link2": {
+          "type": "link",
+          "settings": {
+            "column": "services",
+            "title": "Weight Loss",
+            "url": "https://ivitamintherapy.com/weight-loss-program/"
+          }
+        },
+        "link3": {
+          "type": "link",
+          "settings": {
+            "column": "services",
+            "title": "Emsculpt NEO",
+            "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+          }
+        },
+        "link4": {
+          "type": "link",
+          "settings": {
+            "column": "services",
+            "title": "Vitamin Injections",
+            "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+          }
+        },
+        "link5": {
+          "type": "link",
+          "settings": {
+            "column": "locations",
+            "title": "South Congress",
+            "url": "/pages/south-congress"
+          }
+        },
+        "link6": {
+          "type": "link",
+          "settings": {
+            "column": "locations",
+            "title": "Anderson Lane",
+            "url": "/pages/anderson-lane"
+          }
+        },
+        "link7": {
+          "type": "link",
+          "settings": {
+            "column": "locations",
+            "title": "Mobile IV",
+            "url": "/pages/mobile-iv"
+          }
+        },
+        "link8": {
+          "type": "link",
+          "settings": {
+            "column": "locations",
+            "title": "Corporate & Events",
+            "url": "/pages/corporate"
+          }
+        },
+        "link9": {
+          "type": "link",
+          "settings": {
+            "column": "company",
+            "title": "About",
+            "url": "/pages/about"
+          }
+        },
+        "link10": {
+          "type": "link",
+          "settings": {
+            "column": "company",
+            "title": "Franchise",
+            "url": "/pages/franchise"
+          }
+        },
+        "link11": {
+          "type": "link",
+          "settings": {
+            "column": "company",
+            "title": "Careers",
+            "url": "https://ivitamin.applytojob.com/apply"
+          }
+        },
+        "link12": {
+          "type": "link",
+          "settings": {
+            "column": "company",
+            "title": "Blog",
+            "url": "https://ivitamintherapy.com/purewellness/"
+          }
+        },
+        "link13": {
+          "type": "link",
+          "settings": {
+            "column": "company",
+            "title": "Contact",
+            "url": "/pages/contact"
+          }
+        },
+        "link14": {
+          "type": "link",
+          "settings": {
+            "column": "company",
+            "title": "Events",
+            "url": "https://ivitamintherapy.com/events/"
+          }
+        }
+      },
+      "block_order": [
+        "link0",
+        "link1",
+        "link2",
+        "link3",
+        "link4",
+        "link5",
+        "link6",
+        "link7",
+        "link8",
+        "link9",
+        "link10",
+        "link11",
+        "link12",
+        "link13",
+        "link14"
+      ],
+      "settings": {
+        "brand": "iVitamin",
+        "description": "Austin’s premier IV therapy and wellness lounge. Personalized drips, expert nurses, delivered in-clinic or wherever you are.",
+        "disclaimer": "",
+        "location_text": "Austin, TX · South Congress · Anderson · Mobile",
+        "copyright": "© 2026 iVitamin Hydration Lounge. All rights reserved."
+      }
+    }
+  },
+  "order": [
+    "iv_v_footer"
+  ]
+}

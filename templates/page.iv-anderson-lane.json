@@ -1,0 +1,73 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-location-hero",
+      "settings": {
+        "eyebrow": "Austin · Crestview · North Loop",
+        "heading": "Anderson Lane",
+        "description": "Our North Austin lounge is a quiet, welcoming place for your IV hydration and wellness appointments.",
+        "address": "2700 W Anderson Lane, Suite 227, Austin, TX 78757",
+        "phone": "512-275-6448",
+        "hours": "Tue–Thu · 10am – 4pm\nFri–Mon · 10am – 6pm\nLast patient seated 15 minutes before close.",
+        "image": "shopify://shop_images/ivitamin-vercel-loc-anderson.jpg",
+        "image_alt": "iVitamin Anderson Lane lounge",
+        "book_label": "Book at Anderson Lane",
+        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "directions_label": "Get directions",
+        "directions_url": "https://maps.google.com/?q=2700%20W%20Anderson%20Lane%20Suite%20227%20Austin%20TX%2078757"
+      }
+    },
+    "amenities": {
+      "type": "iv-location-amenities",
+      "settings": {
+        "eyebrow": "The lounge",
+        "heading": "What to expect on-site."
+      },
+      "blocks": {
+        "item0": {
+          "type": "amenity",
+          "settings": {
+            "title": "Relaxing hydration lounge"
+          }
+        },
+        "item1": {
+          "type": "amenity",
+          "settings": {
+            "title": "Licensed care team"
+          }
+        },
+        "item2": {
+          "type": "amenity",
+          "settings": {
+            "title": "IV hydration appointments"
+          }
+        },
+        "item3": {
+          "type": "amenity",
+          "settings": {
+            "title": "Personalized wellness services"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "amenities"
+  ]
+}

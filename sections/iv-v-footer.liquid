@@ -1,0 +1,96 @@
+{%- assign s = section.settings -%}
+{%- assign brand = s.brand | default: 'iVitamin' -%}
+{%- assign description = s.description | default: 'Austin’s premier IV therapy and wellness lounge. Personalized drips, expert nurses, delivered in-clinic or wherever you are.' -%}
+{%- assign location_text = s.location_text | default: 'Austin, TX · South Congress · Anderson · Mobile' -%}
+{%- assign copyright = s.copyright | default: '© 2026 iVitamin Hydration Lounge. All rights reserved.' -%}
+{%- assign disclaimer = s.disclaimer | default: 'Some ingredients used in our IV therapies may be compounded and are not reviewed or approved by the FDA. Compounded medications are prepared by licensed 503A or 503B compounding pharmacies. These therapies have not been evaluated by the FDA for safety or effectiveness and are not intended to diagnose, treat, cure, or prevent any disease.' -%}
+{%- assign foot_cols = 'services,locations,company' | split: ',' -%}
+<div class="iv-v iv-v-global-footer">
+  <div class="iv-footer">
+    <div class="iv-wrap">
+      <div class="iv-footer-grid">
+        <div class="iv-footer-brand">
+          <h2><a href="{{ routes.root_url }}">{{ brand | escape }}</a></h2>
+          <p>{{ description | escape }}</p>
+        </div>
+        {%- for col in foot_cols -%}
+          <nav aria-label="{{ col | capitalize }} footer navigation">
+            <h3>{{ col | capitalize }}</h3>
+            <ul role="list">
+              {%- assign displayed_links = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.settings.column == col and block.settings.title != blank and block.settings.url != blank -%}
+                  {%- assign displayed_links = displayed_links | plus: 1 -%}
+                  {%- assign link = block.settings.url -%}
+                  {%- assign first_character = link | slice: 0, 1 -%}
+                  {%- if first_character == '#' -%}{%- assign link = routes.root_url | append: link -%}{%- endif -%}
+                  <li {{ block.shopify_attributes }}><a href="{{ link | escape }}">{{ block.settings.title | escape }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if displayed_links == 0 -%}
+                {%- case col -%}
+                  {%- when 'services' -%}
+                    <li><a href="{{ routes.root_url }}#menu">Signature Drips</a></li>
+                    <li><a href="https://ivitamintherapy.com/nad-plus/">NAD+ Therapy</a></li>
+                    <li><a href="https://ivitamintherapy.com/weight-loss-program/">Weight Loss</a></li>
+                    <li><a href="https://ivitamintherapy.zenoti.com/webstoreNew/services">Emsculpt NEO</a></li>
+                    <li><a href="https://ivitamintherapy.zenoti.com/webstoreNew/services">Vitamin Injections</a></li>
+                  {%- when 'locations' -%}
+                    <li><a href="/pages/south-congress">South Congress</a></li>
+                    <li><a href="/pages/anderson-lane">Anderson Lane</a></li>
+                    <li><a href="/pages/mobile-iv">Mobile IV</a></li>
+                    <li><a href="/pages/corporate">Corporate &amp; Events</a></li>
+                  {%- when 'company' -%}
+                    <li><a href="/pages/about">About</a></li>
+                    <li><a href="/pages/franchise">Franchise</a></li>
+                    <li><a href="https://ivitamin.applytojob.com/apply">Careers</a></li>
+                    <li><a href="https://ivitamintherapy.com/purewellness/">Blog</a></li>
+                    <li><a href="/pages/contact">Contact</a></li>
+                    <li><a href="https://ivitamintherapy.com/events/">Events</a></li>
+                {%- endcase -%}
+              {%- endif -%}
+            </ul>
+          </nav>
+        {%- endfor -%}
+      </div>
+      <div class="iv-footer-bottom">
+        <span class="iv-footer-location"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>{{ location_text | escape }}</span>
+        <span>{{ copyright | escape }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="iv-footer-legal">
+    <div class="iv-wrap">
+      <div class="iv-footer-legal-links" aria-label="Policies">
+        <a href="https://ivitamintherapy.com/memberships/">Membership</a>
+        <a href="https://ivitamintherapy.com/privacy-policy/">Privacy Policy</a>
+        <a href="https://ivitamintherapy.com/terms-and-conditions/">Terms &amp; Conditions</a>
+        <a href="https://ivitamintherapy.com/ivitamin-policies-and-fees/">Policies and Fees</a>
+        <a href="/pages/data-sharing-opt-out">Your Privacy Choices</a>
+      </div>
+      <p>{{ disclaimer | escape }}</p>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "iVitamin footer",
+  "enabled_on": {"groups": ["footer"]},
+  "settings": [
+    {"type":"text","id":"brand","label":"Brand","default":"iVitamin"},
+    {"type":"textarea","id":"description","label":"Brand description","default":"Austin’s premier IV therapy and wellness lounge. Personalized drips, expert nurses, delivered in-clinic or wherever you are."},
+    {"type":"textarea","id":"disclaimer","label":"Disclaimer","default":"Some ingredients used in our IV therapies may be compounded and are not reviewed or approved by the FDA. Compounded medications are prepared by licensed 503A or 503B compounding pharmacies. These therapies have not been evaluated by the FDA for safety or effectiveness and are not intended to diagnose, treat, cure, or prevent any disease."},
+    {"type":"text","id":"location_text","label":"Bottom location text","default":"Austin, TX · South Congress · Anderson · Mobile"},
+    {"type":"text","id":"copyright","label":"Copyright","default":"© 2026 iVitamin Hydration Lounge. All rights reserved."}
+  ],
+  "blocks": [
+    {"type":"link","name":"Footer link","settings":[
+      {"type":"select","id":"column","label":"Column","options":[{"value":"services","label":"Services"},{"value":"locations","label":"Locations"},{"value":"company","label":"Company"}],"default":"services"},
+      {"type":"text","id":"title","label":"Label"},
+      {"type":"url","id":"url","label":"URL"}
+    ]}
+  ],
+  "max_blocks":25,
+  "presets":[{"name":"iVitamin footer"}]
+}
+{% endschema %}

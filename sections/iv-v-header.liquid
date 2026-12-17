@@ -1,0 +1,112 @@
+{% assign s = section.settings %}
+{% assign iv_logo = s.logo | default: images['ivitamin-vercel-logo-color.png'] %}
+{% assign iv_phone = s.phone | default: '512-275-6448' %}
+{% assign iv_book_label = s.book_label | default: 'Book Now' %}
+{% assign iv_book_url = s.book_url %}
+{% if iv_book_url == blank or iv_book_url == '#' %}{% assign iv_book_url = 'https://ivitamintherapy.zenoti.com/webstoreNew/services' %}{% endif %}
+{% assign iv_menu = s.main_menu | default: linklists['ivitamin-main-menu'] %}
+<div class="iv-v iv-v-header">
+  <div class="iv-top">
+    <strong>CALL US:</strong> <a href="tel:{{ iv_phone | remove: '-' | remove: ' ' | remove: '(' | remove: ')' }}">{{ iv_phone | escape }}</a>
+    <span class="iv-top-divider"> | </span>
+    <strong>TEXT US:</strong> <a href="sms:5122716370">South Congress</a> · <a href="sms:5122703727">Anderson</a> · <a href="sms:5122703727">Mobile</a>
+  </div>
+  <div class="iv-nav-shell">
+    <div class="iv-wrap iv-nav">
+      <a class="iv-brand" href="{{ routes.root_url }}" aria-label="iVitamin home">
+        {% if iv_logo != blank %}
+          {{ iv_logo | image_url: width: 250 | image_tag: widths: '125, 250', sizes: '125px', loading: 'eager', alt: 'iVitamin Hydration Lounge' }}
+        {% else %}
+          <img src="{{ 'ivitamin-vercel-logo-color.png' | file_url }}" width="125" height="52" alt="iVitamin Hydration Lounge" loading="eager">
+        {% endif %}
+      </a>
+      <nav aria-label="Main navigation" class="iv-desktop-nav">
+        {% render 'iv-header-menu', menu: iv_menu, mode: 'desktop' %}
+      </nav>
+      <div class="iv-header-actions">
+        <a class="iv-search" href="{{ routes.search_url }}" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        </a>
+        <a class="iv-btn iv-btn--primary" href="{{ iv_book_url | escape }}">{{ iv_book_label | escape }}</a>
+      </div>
+    </div>
+    <details class="iv-mnav">
+      <summary class="iv-menu-toggle" aria-label="Toggle main navigation">
+        <svg class="iv-menu-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="iv-menu-close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </summary>
+      <nav class="iv-mpanel" aria-label="Mobile navigation">
+        <div class="iv-wrap iv-mobile-menu-inner">
+          {% render 'iv-header-menu', menu: iv_menu, mode: 'mobile' %}
+          <a class="iv-btn iv-btn--primary iv-mobile-book" href="{{ iv_book_url | escape }}">{{ iv_book_label | escape }}</a>
+        </div>
+      </nav>
+    </details>
+  </div>
+</div>
+{% javascript %}
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const header = event.target.closest('.iv-v-header');
+  document.querySelectorAll('.iv-v-header .iv-drop[open]').forEach((drop) => {
+    if (!drop.contains(event.target) || event.target.closest('a')) drop.open = false;
+  });
+  if (header && event.target.closest('.iv-mpanel a')) {
+    const mobile = header.querySelector('.iv-mnav');
+    if (mobile) mobile.open = false;
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !(event.target instanceof Element)) return;
+  const disclosure = event.target.closest('.iv-v-header details[open]');
+  if (!disclosure) return;
+  disclosure.open = false;
+  disclosure.querySelector('summary')?.focus();
+});
+const ivDesktop = window.matchMedia('(min-width: 1024px)');
+ivDesktop.addEventListener('change', (event) => {
+  if (event.matches) document.querySelectorAll('.iv-v-header .iv-mnav[open]').forEach((menu) => { menu.open = false; });
+  else document.querySelectorAll('.iv-v-header .iv-drop[open]').forEach((menu) => { menu.open = false; });
+});
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "iVitamin header",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "link_list",
+      "id": "main_menu",
+      "label": "Navigation menu",
+      "info": "Edit menu items and links in Shopify Content > Menus."
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone",
+      "default": "512-275-6448"
+    },
+    {
+      "type": "text",
+      "id": "book_label",
+      "label": "Book label",
+      "default": "Book Now"
+    },
+    {
+      "type": "url",
+      "id": "book_url",
+      "label": "Book link"
+    }
+  ]
+}
+{% endschema %}

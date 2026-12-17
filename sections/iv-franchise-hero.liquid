@@ -1,0 +1,55 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-inner iv-inner-radial">
+  <div class="iv-inner-wrap iv-franchise-hero">
+    {% if s.eyebrow != blank %}<p class="iv-inner-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+    <h1>{{ s.heading | default: page.title | escape }}</h1>
+    {% if s.description != blank %}<p class="iv-inner-intro">{{ s.description | escape }}</p>{% endif %}
+    {% if s.button_label != blank and s.button_url != blank %}<div class="iv-inner-actions"><a class="iv-btn iv-btn--primary" href="{{ s.button_url | escape }}">{{ s.button_label | escape }} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>{% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "iVitamin franchise hero",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Franchise"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Bring iVitamin to your city."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "We're partnering with operators who share our obsession for clinical rigor and five-star hospitality. If that sounds like you, let's talk."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Request the franchise kit"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "iVitamin franchise hero"
+    }
+  ]
+}
+{% endschema %}

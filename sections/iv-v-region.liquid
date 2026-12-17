@@ -1,0 +1,227 @@
+{% comment %}One editable homepage region, selected by layout type. All content is configurable in the theme editor.{% endcomment %}
+{% assign s = section.settings %}
+{% assign kind = s.kind %}
+{% capture heading %}{{ s.heading | escape }}{% if s.accent != blank %} <em>{{ s.accent | escape }}</em>{% endif %}{% if s.suffix != blank %} {{ s.suffix | escape }}{% endif %}{% endcapture %}
+{% capture intro %}{% if s.kicker != blank %}<div class="iv-kicker">{{ s.kicker | escape }}</div>{% endif %}{% if s.heading != blank %}<h2>{{ heading }}</h2>{% endif %}{% if s.body != blank %}<p class="iv-lead">{{ s.body | escape }}</p>{% endif %}{% endcapture %}
+{% capture actions %}<div class="iv-actions">{% if s.cta != blank and s.url != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.url }}">{{ s.cta | escape }}</a>{% endif %}{% if s.cta2 != blank and s.url2 != blank %}<a class="iv-btn" href="{{ s.url2 }}">{{ s.cta2 | escape }}</a>{% endif %}</div>{% endcapture %}
+<div class="iv-v" {% if s.anchor != blank %}id="{{ s.anchor | escape }}"{% endif %}>
+{% case kind %}
+{% when 'hero' %}
+<section class="iv-wrap iv-hero"><div><div class="iv-kicker">{{ s.kicker | escape }}</div><h1>{{ s.heading | escape }}<br><em>{{ s.accent | escape }}</em></h1><p class="iv-lead">{{ s.body | escape }}</p>{{ actions }}<div class="iv-rating"><span class="iv-stars" aria-hidden="true">★★★★★</span><span>{{ s.note | escape }}</span></div></div><div class="iv-hero-media">{% if s.image != blank %}{{ s.image | image_url: width: 1500 | image_tag: class: 'iv-hero-photo', widths: '400, 640, 900, 1200, 1500', sizes: '(max-width: 740px) 95vw, 46vw', loading: 'eager', fetchpriority: 'high' }}{% endif %}{% for b in section.blocks %}<div class="iv-hero-note" {{ b.shopify_attributes }}><strong><span class="iv-icon" aria-hidden="true">♢</span>{{ b.settings.title | escape }}</strong><p>{{ b.settings.body | escape }}</p></div>{% endfor %}</div></section>
+{% when 'trust' %}
+<div class="iv-tint"><section class="iv-wrap iv-trust">{% for b in section.blocks %}<div class="iv-trust-item" {{ b.shopify_attributes }}><span class="iv-icon" aria-hidden="true">{{ b.settings.icon | escape }}</span><div><strong>{{ b.settings.title | escape }}</strong><p>{{ b.settings.body | escape }}</p></div></div>{% endfor %}</section></div>
+{% when 'menu' %}
+<section class="iv-wrap iv-pad"><div>{{ intro }}</div><iv-vitamin-tabs><div class="iv-tabs" role="tablist" aria-label="{{ s.kicker | escape }}">{% assign categories = s.categories | split: '|' %}{% for cat in categories %}<button type="button" role="tab" class="iv-tab" id="iv-tab-{{ section.id }}-{{ forloop.index }}" aria-controls="iv-panel-{{ section.id }}-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{{ cat | strip | escape }}</button>{% endfor %}</div>{% for cat in categories %}{% assign category = cat | strip %}<div class="iv-menu-grid" id="iv-panel-{{ section.id }}-{{ forloop.index }}" role="tabpanel" aria-labelledby="iv-tab-{{ section.id }}-{{ forloop.index }}">{% for b in section.blocks %}{% if b.settings.category == category %}<article class="iv-treatment" {{ b.shopify_attributes }}><div class="iv-treatment-media">{% if b.settings.tag != blank %}<span class="iv-tag">{{ b.settings.tag | escape }}</span>{% endif %}{% if b.settings.image != blank %}{{ b.settings.image | image_url: width: 800 | image_tag: widths: '240, 400, 600, 800', sizes: '(max-width: 740px) 45vw, 30vw', loading: 'lazy' }}{% endif %}</div><div class="iv-treatment-title"><h3>{{ b.settings.title | escape }}</h3>{% if b.settings.price != blank %}<strong>{{ b.settings.price | escape }}</strong>{% endif %}</div><p>{{ b.settings.body | escape }}</p>{% if b.settings.url != blank %}<a class="iv-btn" href="{{ b.settings.url }}">{{ b.settings.cta | escape }} ↗</a>{% endif %}</article>{% endif %}{% endfor %}</div>{% endfor %}</iv-vitamin-tabs><p class="iv-menu-note">{{ s.note | escape }} {% if s.url != blank %}<a href="{{ s.url }}">{{ s.cta | escape }}</a>{% endif %}</p></section>
+{% when 'mobile' %}
+<section class="iv-wrap iv-pad"><div class="iv-mobile"><div class="iv-mobile-copy">{{ intro }}<div class="iv-mobile-options">{% for b in section.blocks %}<span {{ b.shopify_attributes }}>{{ b.settings.title | escape }}</span>{% endfor %}</div><div class="iv-actions"><a class="iv-btn iv-btn--primary" href="{{ s.url }}">{{ s.cta | escape }}</a><a href="{{ s.url2 }}">{{ s.cta2 | escape }}<small>{{ s.note | escape }}</small></a></div></div>{% if s.image != blank %}{{ s.image | image_url: width: 1400 | image_tag: widths: '400, 640, 900, 1200, 1400', sizes: '(max-width: 740px) 95vw, 46vw', loading: 'lazy' }}{% endif %}</div></section>
+{% when 'reviews' %}
+<section class="iv-tint"><div class="iv-wrap iv-pad iv-reviews"><div>{{ intro }}<div class="iv-rating"><span class="iv-stars" aria-hidden="true">★★★★★</span><span>{{ s.note | escape }}</span></div></div><div class="iv-review-grid">{% for b in section.blocks %}<article class="iv-card" {{ b.shopify_attributes }}><h3>{{ b.settings.title | escape }}</h3><p>{{ b.settings.body | escape }}</p></article>{% endfor %}</div></div></section>
+{% when 'steps' %}
+<section class="iv-wrap iv-pad">{{ intro }}<div class="iv-step-grid">{% for b in section.blocks %}<article {{ b.shopify_attributes }}><div class="iv-kicker">{{ b.settings.tag | escape }}</div><div class="iv-icon" aria-hidden="true">{{ b.settings.icon | escape }}</div><h3>{{ b.settings.title | escape }}</h3><p>{{ b.settings.body | escape }}</p></article>{% endfor %}</div></section>
+{% when 'locations' %}
+<section class="iv-tint"><div class="iv-wrap iv-pad"><div class="iv-linehead"><div>{{ intro }}</div>{% if s.url != blank %}<a class="iv-btn" href="{{ s.url }}">{{ s.cta | escape }}</a>{% endif %}</div><div class="iv-location-grid">{% for b in section.blocks %}<article class="iv-card" {{ b.shopify_attributes }}><div class="iv-kicker">{{ b.settings.tag | escape }}</div><h3>{{ b.settings.title | escape }}</h3><p>{{ b.settings.body | escape }}</p>{% if b.settings.url != blank %}<a class="iv-loc-link" href="{{ b.settings.url }}">{{ b.settings.cta | escape }} ↗</a>{% endif %}</article>{% endfor %}</div></div></section>
+{% when 'membership' %}
+<section class="iv-wrap iv-pad iv-centered">{{ intro }}<div class="iv-members">{% for b in section.blocks %}<article class="iv-card{% if b.settings.featured %} iv-featured{% endif %}" {{ b.shopify_attributes }}>{% if b.settings.tag != blank %}<div class="iv-kicker">{{ b.settings.tag | escape }}</div>{% endif %}<h3>{{ b.settings.title | escape }}</h3>{% if b.settings.price != blank %}<div class="iv-price">{{ b.settings.price | escape }}</div>{% endif %}<p>{{ b.settings.body | escape }}</p>{% if b.settings.features != blank %}{% assign features = b.settings.features | split: '|' %}<ul role="list">{% for feature in features %}<li>{{ feature | strip | escape }}</li>{% endfor %}</ul>{% endif %}<a class="iv-btn{% if b.settings.featured %} iv-btn--primary{% endif %}" href="{{ b.settings.url }}">{{ b.settings.cta | escape }}</a></article>{% endfor %}</div></section>
+{% when 'press' %}
+<section class="iv-press"><div class="iv-wrap"><div class="iv-kicker">{{ s.kicker | escape }}</div><div class="iv-press-items">{% for b in section.blocks %}<span {{ b.shopify_attributes }}>{{ b.settings.title | escape }}</span>{% endfor %}</div>{% if s.image != blank %}{{ s.image | image_url: width: 1400 | image_tag: widths: '400, 700, 1000, 1400', sizes: '90vw', loading: 'lazy', style: 'display:block;width:100%;max-width:1000px;height:auto;margin:0 auto' }}{% endif %}</div></section>
+{% when 'faq' %}
+<section class="iv-wrap iv-pad iv-centered">{{ intro }}<div class="iv-faq">{% for b in section.blocks %}<details {% if forloop.first %}open{% endif %} {{ b.shopify_attributes }}><summary>{{ b.settings.title | escape }}</summary><p>{{ b.settings.body | escape }}</p></details>{% endfor %}</div><p class="iv-menu-note">{{ s.note | escape }} <a href="{{ s.url }}">{{ s.cta | escape }}</a></p></section>
+{% when 'cta' %}
+<section class="iv-wrap iv-pad"><div class="iv-final">{{ intro }}{{ actions }}</div></section>
+{% endcase %}
+</div>
+{% schema %}
+{
+  "name": "iVitamin homepage region",
+  "settings": [
+    {
+      "type": "select",
+      "id": "kind",
+      "label": "Region layout",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "trust",
+          "label": "Trust"
+        },
+        {
+          "value": "menu",
+          "label": "Menu"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile"
+        },
+        {
+          "value": "reviews",
+          "label": "Reviews"
+        },
+        {
+          "value": "steps",
+          "label": "Steps"
+        },
+        {
+          "value": "locations",
+          "label": "Locations"
+        },
+        {
+          "value": "membership",
+          "label": "Membership"
+        },
+        {
+          "value": "press",
+          "label": "Press"
+        },
+        {
+          "value": "faq",
+          "label": "Faq"
+        },
+        {
+          "value": "cta",
+          "label": "Cta"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "kicker"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (before accent)"
+    },
+    {
+      "type": "text",
+      "id": "accent",
+      "label": "Italic accent heading"
+    },
+    {
+      "type": "text",
+      "id": "suffix",
+      "label": "Heading (after accent)"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "note"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Primary button label"
+    },
+    {
+      "type": "text",
+      "id": "cta2",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "anchor"
+    },
+    {
+      "type": "text",
+      "id": "categories",
+      "label": "Treatment tabs (separate with |)"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Description"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Primary link"
+    },
+    {
+      "type": "url",
+      "id": "url2",
+      "label": "Secondary link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Region image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Content item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "title"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "tag"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "category"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "price"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "icon"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button label"
+        },
+        {
+          "type": "text",
+          "id": "features",
+          "label": "Features, separated by |"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 40,
+  "presets": [
+    {
+      "name": "iVitamin homepage region"
+    }
+  ]
+}
+{% endschema %}
+

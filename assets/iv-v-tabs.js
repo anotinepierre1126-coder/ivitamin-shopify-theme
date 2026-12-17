@@ -1,0 +1,4 @@
+if (!customElements.get('iv-vitamin-tabs')) customElements.define('iv-vitamin-tabs', class extends HTMLElement {
+ connectedCallback(){ if(this.ready)return;this.ready=true;this.tabs=[...this.querySelectorAll('[role=tab]')];this.panels=[...this.querySelectorAll('[role=tabpanel]')];this.tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>this.select(i));tab.addEventListener('keydown',e=>{const keys=['ArrowRight','ArrowLeft','Home','End'];if(!keys.includes(e.key))return;e.preventDefault();let j=e.key==='Home'?0:e.key==='End'?this.tabs.length-1:(i+(e.key==='ArrowRight'?1:-1)+this.tabs.length)%this.tabs.length;this.select(j);this.tabs[j].focus();})});this.select(0);}
+ select(index){this.tabs.forEach((t,i)=>{t.setAttribute('aria-selected',String(i===index));t.tabIndex=i===index?0:-1;});this.panels.forEach((p,i)=>{p.hidden=i!==index;p.style.display=i===index?'':'none';});}
+});

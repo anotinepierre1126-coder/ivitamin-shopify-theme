@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "iv_v_header": {
+      "type": "iv-v-header",
+      "settings": {
+        "logo": "shopify://shop_images/ivitamin-vercel-logo-color.png",
+        "phone": "512-275-6448",
+        "book_label": "Book Now",
+        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "main_menu": "ivitamin-main-menu"
+      }
+    }
+  },
+  "order": [
+    "iv_v_header"
+  ]
+}
