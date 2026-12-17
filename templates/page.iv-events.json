@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "banner": {
+      "type": "iv-page-banner",
+      "settings": {
+        "eyebrow": "Events",
+        "heading": "Where you'll find us this season.",
+        "description": "Bring iVitamin to your next Austin activation, corporate retreat, celebration or private gathering. Our team can help coordinate on-site wellness services for your guests.",
+        "button_label": "Book us for your event",
+        "button_url": "/pages/corporate"
+      }
+    },
+    "events": {
+      "type": "iv-events-grid",
+      "settings": {
+        "heading": "Events we support",
+        "note": "Contact our events team for availability and confirmed dates."
+      },
+      "blocks": {
+        "one": {
+          "type": "event",
+          "settings": {
+            "category": "Corporate",
+            "title": "Corporate wellness programs",
+            "details": "Offices, hotels and retreats in the Austin area"
+          }
+        },
+        "two": {
+          "type": "event",
+          "settings": {
+            "category": "Community",
+            "title": "Charity events",
+            "details": "Wellness services for guests and sponsors"
+          }
+        },
+        "three": {
+          "type": "event",
+          "settings": {
+            "category": "On-site",
+            "title": "Golf tournaments",
+            "details": "On-site hydration station coordination"
+          }
+        },
+        "four": {
+          "type": "event",
+          "settings": {
+            "category": "Activation",
+            "title": "Conferences & private events",
+            "details": "Custom setup for conferences and special gatherings"
+          }
+        }
+      },
+      "block_order": [
+        "one",
+        "two",
+        "three",
+        "four"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "events"
+  ]
+}

@@ -1,0 +1,36 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-inner iv-inner-radial iv-info-banner" aria-labelledby="IvBanner-{{ section.id }}">
+  <div class="iv-inner-wrap iv-info-banner-inner">
+    {% if s.eyebrow != blank %}<p class="iv-inner-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+    <h1 id="IvBanner-{{ section.id }}">{{ s.heading | escape }}</h1>
+    {% if s.description != blank %}<p class="iv-inner-intro">{{ s.description | escape }}</p>{% endif %}
+    {% if s.button_label != blank and s.button_url != blank %}
+      <div class="iv-inner-actions"><a class="iv-btn iv-btn--primary" href="{{ s.button_url | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a></div>
+    {% endif %}
+  </div>
+</section>
+{% stylesheet %}
+.iv-inner .iv-info-banner-inner { padding-block:80px 64px; }
+.iv-v.iv-info-banner h1 { max-width:880px; text-wrap:initial; font-size:clamp(42px,5.4vw,72px); line-height:1.04; }
+.iv-info-banner .iv-inner-intro { max-width:680px; margin-top:24px; }
+.iv-info-banner .iv-inner-actions .iv-btn--primary { color:#fff; background:#ed6526; border-color:#ed6526; }
+@media(max-width:767px) {
+  .iv-inner .iv-info-banner-inner { padding-block:56px; }
+  .iv-v.iv-info-banner h1 { font-size:clamp(40px,9vw,56px); }
+  .iv-info-banner .iv-inner-intro { margin-top:20px; }
+}
+{% endstylesheet %}
+{% schema %}
+{
+ "name":"iVitamin page banner",
+ "enabled_on":{"templates":["page"]},
+ "settings":[
+  {"type":"text","id":"eyebrow","label":"Eyebrow","default":"Get in touch"},
+  {"type":"text","id":"heading","label":"Heading","default":"We'd love to hear from you."},
+  {"type":"textarea","id":"description","label":"Description","default":"Call or text our team."},
+  {"type":"text","id":"button_label","label":"Button label"},
+  {"type":"url","id":"button_url","label":"Button URL"}
+ ],
+ "presets":[{"name":"iVitamin page banner"}]
+}
+{% endschema %}

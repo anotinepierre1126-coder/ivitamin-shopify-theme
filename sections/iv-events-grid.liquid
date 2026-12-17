@@ -1,0 +1,47 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-inner iv-event-list">
+ <div class="iv-event-wrap">
+  <h2 class="iv-event-label">{{ s.heading | escape }}</h2>
+  <div class="iv-event-grid">
+   {% for block in section.blocks %}
+    {% assign b = block.settings %}
+    <article class="iv-event-card" {{ block.shopify_attributes }}>
+     {% if b.category != blank %}<p class="iv-inner-kicker">{{ b.category | escape }}</p>{% endif %}
+     <h3>{% if b.url != blank %}<a href="{{ b.url | escape }}">{{ b.title | escape }}</a>{% else %}{{ b.title | escape }}{% endif %}</h3>
+     {% if b.details != blank %}<p class="iv-event-detail"><span class="iv-event-calendar" aria-hidden="true">▦</span>{{ b.details | escape }}</p>{% endif %}
+    </article>
+   {% endfor %}
+  </div>
+  {% if s.note != blank %}<p class="iv-event-note">{{ s.note | escape }}</p>{% endif %}
+ </div>
+</section>
+{% stylesheet %}
+.iv-event-list .iv-event-wrap { max-width:1152px; margin-inline:auto; padding:64px 24px 88px; }
+.iv-v.iv-inner.iv-event-list h2.iv-event-label { font-family:var(--iv-body); font-size:11px; font-weight:500; line-height:1.5; letter-spacing:.23em; text-transform:uppercase; color:#167b91; margin:0 0 22px; }
+.iv-event-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.iv-event-card { border:1px solid #e0e2e3; border-radius:20px; padding:24px; min-width:0; background:#fff; }
+.iv-event-list .iv-event-card .iv-inner-kicker { margin-bottom:7px; font-size:11px; font-weight:500; }
+.iv-v.iv-event-list .iv-event-card h3 { font-size:24px; line-height:1.2; margin:0 0 10px; }
+.iv-event-list p.iv-event-detail { display:flex; align-items:flex-start; gap:10px; font-size:14px; line-height:1.5; color:#52666c; }
+.iv-event-calendar { font-size:17px; line-height:1.1; flex:none; color:#52666c; }
+.iv-event-list .iv-event-note { margin-top:26px; font-size:14px; }
+@media(max-width:767px) { .iv-event-list .iv-event-wrap { padding-block:48px 64px; } .iv-event-grid { grid-template-columns:1fr; } .iv-event-card { padding:22px; } }
+{% endstylesheet %}
+{% schema %}
+{
+ "name":"iVitamin event cards",
+ "enabled_on":{"templates":["page"]},
+ "settings":[
+  {"type":"text","id":"heading","label":"Heading","default":"Events we support"},
+  {"type":"text","id":"note","label":"Schedule note","default":"Contact our events team for availability and confirmed dates."}
+ ],
+ "blocks":[{"type":"event","name":"Event","settings":[
+  {"type":"text","id":"category","label":"Event category","default":"Corporate"},
+  {"type":"text","id":"title","label":"Event title","default":"Wellness day"},
+  {"type":"text","id":"details","label":"Date, location or description","default":"Date and location to be arranged"},
+  {"type":"url","id":"url","label":"Optional details or booking URL"}
+ ]}],
+ "max_blocks":24,
+ "presets":[{"name":"iVitamin event cards","blocks":[{"type":"event"},{"type":"event"},{"type":"event"},{"type":"event"}]}]
+}
+{% endschema %}

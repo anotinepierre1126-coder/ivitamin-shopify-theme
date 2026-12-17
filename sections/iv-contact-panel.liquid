@@ -1,0 +1,134 @@
+{% assign s = section.settings %}
+{% assign phone_href = s.phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' %}
+{% assign form_id = 'IvBusinessContact-' | append: section.id %}
+<section class="iv-v iv-inner iv-contact-panel">
+ <div class="iv-inner-wrap iv-contact-grid">
+  <div class="iv-contact-info">
+   <h2 class="iv-contact-label">{{ s.reach_label | escape }}</h2>
+   {% if s.phone != blank %}<a class="iv-contact-line" href="tel:{{ phone_href | escape }}"><span class="iv-contact-symbol" aria-hidden="true">☎</span>{{ s.phone | escape }}</a>{% endif %}
+   {% if s.email != blank %}<a class="iv-contact-line" href="mailto:{{ s.email | escape }}"><span class="iv-contact-symbol" aria-hidden="true">✉</span>{{ s.email | escape }}</a>{% endif %}
+   <h2 class="iv-contact-label iv-contact-location-label">{{ s.clinics_label | escape }}</h2>
+   <div class="iv-contact-clinics">
+    {% for block in section.blocks %}
+     {% assign b = block.settings %}
+     <article class="iv-contact-clinic" {{ block.shopify_attributes }}>
+      <h3>{% if b.location_url != blank %}<a href="{{ b.location_url | escape }}">{{ b.title | escape }}</a>{% else %}{{ b.title | escape }}{% endif %}</h3>
+      {% if b.address != blank %}<p class="iv-contact-detail"><span class="iv-contact-symbol" aria-hidden="true">⌖</span>{% if b.directions_url != blank %}<a href="{{ b.directions_url | escape }}">{{ b.address | escape }}</a>{% else %}{{ b.address | escape }}{% endif %}</p>{% endif %}
+      {% if b.hours != blank %}<p class="iv-contact-detail"><span class="iv-contact-symbol" aria-hidden="true">◷</span><span>{{ b.hours | escape }}</span></p>{% endif %}
+      {% if b.email != blank %}<p class="iv-contact-detail"><span class="iv-contact-symbol" aria-hidden="true">✉</span><a href="mailto:{{ b.email | escape }}">{{ b.email | escape }}</a></p>{% endif %}
+     </article>
+    {% endfor %}
+   </div>
+   {% if s.locations_note != blank %}<p class="iv-contact-note">{{ s.locations_note | escape }}</p>{% endif %}
+  </div>
+  <div class="iv-contact-card">
+   <p class="iv-inner-kicker">{{ s.note_label | escape }}</p>
+   <h2>{{ s.note_heading | escape }}</h2>
+   {% if s.enable_form %}
+    {% form 'contact', id: form_id, class: 'iv-contact-form' %}
+     {% if form.posted_successfully? %}
+      <p class="iv-contact-status" role="status">{{ s.success_text | escape }}</p>
+     {% else %}
+      {% if form.errors %}<div class="iv-contact-status iv-contact-error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+      <p class="iv-contact-note">{{ s.form_notice | escape }}</p>
+      <div class="iv-contact-fields">
+       <div class="iv-contact-field"><label for="{{ form_id }}-first">{{ s.first_label | escape }}</label><input id="{{ form_id }}-first" name="contact[First name]" autocomplete="given-name" type="text" required maxlength="80" placeholder="{{ s.first_label | escape }}"></div>
+       <div class="iv-contact-field"><label for="{{ form_id }}-last">{{ s.last_label | escape }}</label><input id="{{ form_id }}-last" name="contact[Last name]" autocomplete="family-name" type="text" required maxlength="80" placeholder="{{ s.last_label | escape }}"></div>
+       <div class="iv-contact-field iv-contact-field-wide"><label for="{{ form_id }}-email">{{ s.email_label | escape }}</label><input id="{{ form_id }}-email" name="contact[email]" autocomplete="email" type="email" required maxlength="150" placeholder="{{ s.email_label | escape }}"{% if form.email %} value="{{ form.email | escape }}"{% endif %}></div>
+       <div class="iv-contact-field iv-contact-field-wide"><label for="{{ form_id }}-phone">{{ s.phone_label | escape }}</label><input id="{{ form_id }}-phone" name="contact[phone]" autocomplete="tel" type="tel" maxlength="40" placeholder="{{ s.phone_label | escape }}"></div>
+       <div class="iv-contact-field iv-contact-field-wide"><label for="{{ form_id }}-topic">{{ s.topic_label | escape }}</label><select id="{{ form_id }}-topic" name="contact[body]" required><option value="" disabled selected>{{ s.topic_label | escape }}</option><option>{{ s.option_one | escape }}</option><option>{{ s.option_two | escape }}</option><option>{{ s.option_three | escape }}</option></select></div>
+      </div>
+      <label class="iv-contact-check"><input type="checkbox" required><span>{{ s.confirm_text | escape }}</span></label>
+      <button type="submit" class="iv-btn iv-btn--primary">{{ s.send_label | escape }}</button>
+     {% endif %}
+    {% endform %}
+   {% else %}
+    <p class="iv-contact-intro">{{ s.disabled_text | escape }}</p>
+    {% if s.email != blank %}<a class="iv-btn iv-btn--primary" href="mailto:{{ s.email | escape }}?subject=General%20business%20inquiry">{{ s.email_button | escape }}</a>{% endif %}
+   {% endif %}
+   <div class="iv-contact-booking">
+    <h3>{{ s.booking_heading | escape }}</h3>
+    <p>{{ s.booking_note | escape }}</p>
+    {% if s.booking_url != blank %}<a class="iv-btn iv-btn--outline" href="{{ s.booking_url | escape }}">{{ s.booking_label | escape }}</a>{% endif %}
+   </div>
+  </div>
+ </div>
+</section>
+{% stylesheet %}
+.iv-inner .iv-contact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:48px; padding-block:64px 80px; }
+.iv-contact-info,.iv-contact-card { min-width:0; }
+.iv-v.iv-contact-panel .iv-contact-label { font-family:var(--iv-body); font-size:11px; font-weight:500; line-height:1.5; letter-spacing:.22em; text-transform:uppercase; color:#167b91; margin:0 0 14px; }
+.iv-v.iv-contact-panel .iv-contact-location-label { margin-top:46px; }
+.iv-contact-panel .iv-contact-line { display:flex; gap:12px; margin:0 0 13px; align-items:center; font-size:15px; color:#182629; overflow-wrap:anywhere; }
+.iv-contact-symbol { font-size:20px; line-height:1; display:inline-flex; align-items:center; justify-content:center; flex:0 0 20px; color:#167b91; }
+.iv-contact-clinics { display:grid; gap:24px; }
+.iv-contact-clinic { border:1px solid #e0e2e3; border-radius:24px; background:#fff; padding:24px; min-width:0; }
+.iv-contact-clinic h3 { margin:0 0 11px; }
+.iv-contact-panel .iv-contact-detail { display:flex; align-items:flex-start; gap:8px; font-size:14px; margin-top:5px; overflow-wrap:anywhere; }
+.iv-contact-detail .iv-contact-symbol { font-size:17px; flex-basis:18px; color:#52666c; margin-top:3px; }
+.iv-contact-panel .iv-contact-note { margin-top:16px; font-size:13px; line-height:1.55; }
+.iv-contact-card { padding:40px; border:1px solid #e0e2e3; border-radius:32px; background:#fff; }
+.iv-v.iv-contact-panel .iv-contact-card h2 { font-size:clamp(26px,3vw,30px); margin-bottom:20px; }
+.iv-contact-card .iv-contact-intro { margin-bottom:26px; }
+.iv-contact-card .iv-btn--primary { color:#fff; background:#ed6526; border-color:#ed6526; cursor:pointer; }
+.iv-contact-form .iv-contact-note { margin:0 0 18px; }
+.iv-contact-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.iv-contact-field { min-width:0; }
+.iv-contact-field-wide { grid-column:1/-1; }
+.iv-contact-field label { display:block; font-size:13px; color:#354b54; margin-bottom:6px; }
+.iv-contact-field input,.iv-contact-field select { display:block; width:100%; min-width:0; min-height:49px; border:1px solid #dce2e4; color:#233d48; border-radius:16px; padding:12px 14px; font:inherit; font-size:14px; background:#fff; }
+.iv-contact-field input:focus-visible,.iv-contact-field select:focus-visible,.iv-contact-check input:focus-visible { outline:2px solid var(--iv-teal); outline-offset:2px; }
+.iv-contact-check { display:flex; align-items:flex-start; gap:10px; line-height:1.5; font-size:13px; margin:18px 0; color:#4d5962; }
+.iv-contact-check input { flex:none; width:16px; height:16px; margin-top:3px; }
+.iv-contact-panel .iv-contact-status { background:#e5f5fa; border-radius:12px; padding:14px; margin:12px 0; color:var(--iv-deep); }
+.iv-contact-panel .iv-contact-error { background:#ffede7; color:#7f321f; }
+.iv-contact-booking { border-top:1px solid #e0e7e9; padding-top:26px; margin-top:30px; }
+.iv-contact-booking h3 { margin-bottom:8px; }
+.iv-contact-booking p { margin-bottom:18px; font-size:14px; }
+@media(max-width:1023px) { .iv-inner .iv-contact-grid { gap:30px; } .iv-contact-card { padding:30px; } }
+@media(max-width:767px) { .iv-inner .iv-contact-grid { grid-template-columns:1fr; padding-block:48px 64px; gap:36px; } .iv-contact-card { padding:24px; border-radius:24px; } .iv-contact-clinic { padding:20px; } .iv-contact-fields { grid-template-columns:1fr; } .iv-v.iv-contact-panel .iv-contact-location-label { margin-top:32px; } }
+{% endstylesheet %}
+{% schema %}
+{
+ "name":"iVitamin contact details",
+ "enabled_on":{"templates":["page"]},
+ "settings":[
+  {"type":"text","id":"reach_label","label":"Contact heading","default":"Reach us"},
+  {"type":"text","id":"phone","label":"Phone","default":"512-275-6448"},
+  {"type":"text","id":"email","label":"General email","default":"soco@ivitaminatx.com"},
+  {"type":"text","id":"clinics_label","label":"Clinics heading","default":"Our clinics"},
+  {"type":"textarea","id":"locations_note","label":"Location note","default":"The last lounge appointment is seated 15 minutes before closing."},
+  {"type":"text","id":"note_label","label":"Contact card eyebrow","default":"Send us a note"},
+  {"type":"text","id":"note_heading","label":"Contact card heading","default":"Tell us how we can help."},
+  {"type":"textarea","id":"disabled_text","label":"Text while form is off","default":"For general business questions, reach out to our team. Please do not send patient details or medical information by email."},
+  {"type":"text","id":"email_button","label":"Email button","default":"Email our team"},
+  {"type":"checkbox","id":"enable_form","label":"Enable general business inquiry form","default":false,"info":"Leave off until the client approves data handling. Never use for appointments or health information."},
+  {"type":"textarea","id":"form_notice","label":"Form privacy note","default":"Business inquiries only. Do not provide medical information or patient details here."},
+  {"type":"text","id":"first_label","label":"First name label","default":"First name"},
+  {"type":"text","id":"last_label","label":"Last name label","default":"Last name"},
+  {"type":"text","id":"email_label","label":"Email label","default":"Business email"},
+  {"type":"text","id":"phone_label","label":"Phone label","default":"Phone (optional)"},
+  {"type":"text","id":"topic_label","label":"Topic label","default":"Select an inquiry topic"},
+  {"type":"text","id":"option_one","label":"Inquiry option 1","default":"Press and partnerships"},
+  {"type":"text","id":"option_two","label":"Inquiry option 2","default":"Careers"},
+  {"type":"text","id":"option_three","label":"Inquiry option 3","default":"Corporate event logistics"},
+  {"type":"text","id":"confirm_text","label":"Confirmation label","default":"I confirm this is a general business inquiry and contains no medical information."},
+  {"type":"text","id":"send_label","label":"Submit button","default":"Send message"},
+  {"type":"text","id":"success_text","label":"Success message","default":"Thank you. Your inquiry has been sent."},
+  {"type":"text","id":"booking_heading","label":"Booking heading","default":"Appointments & treatment questions"},
+  {"type":"textarea","id":"booking_note","label":"Booking note","default":"Use our booking portal or call the clinic for appointment and treatment-related questions."},
+  {"type":"text","id":"booking_label","label":"Booking button","default":"Book your appointment"},
+  {"type":"url","id":"booking_url","label":"Booking link"}
+ ],
+ "blocks":[{"type":"clinic","name":"Clinic or mobile service","settings":[
+  {"type":"text","id":"title","label":"Name","default":"South Congress"},
+  {"type":"text","id":"address","label":"Address or service area"},
+  {"type":"text","id":"hours","label":"Hours"},
+  {"type":"text","id":"email","label":"Clinic email"},
+  {"type":"url","id":"location_url","label":"Location page"},
+  {"type":"url","id":"directions_url","label":"Directions link"}
+ ]}],
+ "max_blocks":6,
+ "presets":[{"name":"iVitamin contact details","blocks":[{"type":"clinic"},{"type":"clinic"}]}]
+}
+{% endschema %}
