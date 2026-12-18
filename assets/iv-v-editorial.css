@@ -336,7 +336,7 @@
 .iv-v.iv-region--hero .iv-hero-note p { color: #f5e9e7; }
 .iv-v.iv-region--hero .iv-hero-note strong { color: #fffefa; }
 .iv-v.iv-region--press .iv-press { background: #f7f6ef; border: 0; margin-top: 25px; padding-block: 30px; }
-.iv-v.iv-region--press .iv-press img { filter: brightness(0) saturate(100%) invert(26%) sepia(22%) saturate(850%) hue-rotate(25deg); opacity: .75; }
+.iv-v.iv-region--press .iv-press img { background: transparent; padding: 0; filter: brightness(0) saturate(100%) invert(26%) sepia(22%) saturate(850%) hue-rotate(25deg); opacity: .9; }
 .iv-v.iv-region--trust .iv-tint { margin-top: 0; }
 .iv-v.iv-region--trust .iv-icon { background: #eeefc9; color: #4b4a25; }
 .iv-v.iv-story { --iv-story-bg: #fffefa; --iv-story-text: #4b4a25; --iv-story-muted: #696953; --iv-story-line: #dcd9c8; --iv-story-accent: #756b3d; }
