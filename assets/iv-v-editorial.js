@@ -77,12 +77,33 @@
   // Keep the original header in layout and slide it away only on downward scroll.
   const scrollContainer = () => document.querySelector('#header-group')?.closest('.page-wrapper');
   const scrollPosition = () => Math.max(0, scrollContainer()?.scrollTop || 0, window.scrollY || 0, document.scrollingElement?.scrollTop || 0);
+  const backToTop = document.createElement('button');
+  backToTop.type = 'button';
+  backToTop.className = 'iv-back-to-top';
+  backToTop.setAttribute('aria-label', 'Back to top');
+  backToTop.title = 'Back to top';
+  backToTop.textContent = '↑';
+  backToTop.hidden = true;
+  document.body.appendChild(backToTop);
+  backToTop.addEventListener('click', (event) => {
+    const behavior = motion.matches ? 'instant' : 'smooth';
+    const container = scrollContainer();
+    if (container && container.scrollTop > 0) {
+      container.scrollTo({ top: 0, behavior });
+    } else {
+      window.scrollTo({ top: 0, behavior });
+    }
+    if (event.detail === 0) {
+      document.querySelector('.iv-v-header .iv-brand')?.focus({ preventScroll: true });
+    }
+  });
   let lastY = scrollPosition();
   let direction = 0;
   let travel = 0;
   let scheduled = false;
   const setHeader = () => {
     const y = scrollPosition();
+    backToTop.hidden = y < 400;
     const delta = y - lastY;
     const nextDirection = Math.sign(delta);
     if (nextDirection && nextDirection !== direction) {

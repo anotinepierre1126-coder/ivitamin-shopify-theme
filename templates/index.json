@@ -24,19 +24,7 @@
         "note": "4.9 star Google reviews",
         "image": "shopify://shop_images/ivitamin-vercel-hero-team.png",
         "use_editorial_portrait": true
-      },
-      "blocks": {
-        "item0": {
-          "type": "item",
-          "settings": {
-            "title": "Built by Austin locals.",
-            "body": "A pharmacist-led wellness team. Care that meets you where you are."
-          }
-        }
-      },
-      "block_order": [
-        "item0"
-      ]
+      }
     },
     "iv_trust": {
       "type": "iv-v-region",
