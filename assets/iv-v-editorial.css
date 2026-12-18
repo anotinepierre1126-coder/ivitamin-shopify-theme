@@ -55,8 +55,13 @@
   outline: 2px solid #8d793b;
   outline-offset: 4px;
 }
-/* Luxury navigation scrolls with the page; preserve dropdown stacking. */
-#header-group:has(.iv-v-header) { position: relative; top: auto; z-index: 35; background: transparent; }
+/* Reveal the global header on upward scroll, preserving its place in the document. */
+#header-group:has(.iv-v-header) { position: sticky; top: 0; z-index: 35; background: transparent; transition: transform .28s ease; }
+#header-group.iv-header-hidden:has(.iv-v-header) { transform: translateY(-100%); pointer-events: none; }
+#header-group.iv-header-hidden:has(.iv-v-header):has(:focus-visible) { transform: none; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  #header-group:has(.iv-v-header) { transition: none; }
+}
 .iv-v.iv-v-header { position: relative; top: auto; border: 0; box-shadow: none; background: var(--iv-paper); --iv-header-row: 76px; }
 .iv-v-header .iv-top {
   padding: 8px 16px;

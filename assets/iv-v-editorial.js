@@ -74,11 +74,33 @@
       }
     });
   }
+  // Keep the original header in layout and slide it away only on downward scroll.
+  const scrollPosition = () => Math.max(0, window.scrollY || document.scrollingElement?.scrollTop || 0);
+  let lastY = scrollPosition();
+  let direction = 0;
+  let travel = 0;
   let scheduled = false;
   const setHeader = () => {
-    document.querySelectorAll('.iv-v-header').forEach((header) => {
-      header.classList.toggle('is-scrolled', window.scrollY > 48);
-    });
+    const y = scrollPosition();
+    const delta = y - lastY;
+    const nextDirection = Math.sign(delta);
+    if (nextDirection && nextDirection !== direction) {
+      direction = nextDirection;
+      travel = 0;
+    }
+    travel += Math.abs(delta);
+    const group = document.querySelector('#header-group:has(.iv-v-header)');
+    if (group) {
+      const header = group.querySelector('.iv-v-header');
+      header.classList.toggle('is-scrolled', y > 48);
+      const interacting = header.querySelector('details[open], :focus-visible');
+      if (y <= 8 || interacting || (direction < 0 && travel >= 4)) {
+        group.classList.remove('iv-header-hidden');
+      } else if (direction > 0 && travel >= 6 && y > group.offsetHeight) {
+        group.classList.add('iv-header-hidden');
+      }
+    }
+    lastY = y;
     scheduled = false;
   };
   window.addEventListener('scroll', () => {
@@ -87,6 +109,12 @@
       requestAnimationFrame(setHeader);
     }
   }, { passive: true });
+  document.addEventListener('focusin', (event) => {
+    event.target.closest?.('#header-group')?.classList.remove('iv-header-hidden');
+  });
+  document.addEventListener('shopify:section:select', (event) => {
+    event.target.closest?.('#header-group')?.classList.remove('iv-header-hidden');
+  });
   setHeader();
   const observer = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
