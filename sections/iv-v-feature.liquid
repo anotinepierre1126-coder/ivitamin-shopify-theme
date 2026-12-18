@@ -1,0 +1,109 @@
+{% assign s = section.settings %}
+{% assign image = s.image %}
+<div class="iv-v iv-story iv-story--{{ s.tone }} iv-story--{{ s.kind }}" data-iv-region>
+  <section class="iv-wrap iv-pad" {% if s.anchor != blank %}id="{{ s.anchor | escape }}"{% endif %}>
+    {% if s.kind == 'cards' %}
+      <div class="iv-story-heading" data-iv-reveal>
+        {% if s.kicker != blank %}<p class="iv-kicker">{{ s.kicker | escape }}</p>{% endif %}
+        <h2>{{ s.heading | escape }}{% if s.accent != blank %} <em>{{ s.accent | escape }}</em>{% endif %}</h2>
+        {% if s.body != blank %}<p class="iv-lead">{{ s.body | escape }}</p>{% endif %}
+      </div>
+      <iv-card-rail class="iv-rail" data-prev="{{ 'iv_editorial.previous' | t | escape }}" data-next="{{ 'iv_editorial.next' | t | escape }}">
+        <div class="iv-rail-track iv-story-rail" data-iv-track role="group" aria-label="{{ s.heading | escape }}">
+          {% for block in section.blocks %}
+            <article class="iv-story-card" {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                <div class="iv-story-card-media">{{ block.settings.image | image_url: width: 800 | image_tag: widths: '320, 480, 640, 800', sizes: '(max-width: 740px) 80vw, (max-width: 1023px) 44vw, 30vw', loading: 'lazy', alt: block.settings.title }}</div>
+              {% endif %}
+              <div class="iv-story-card-content">
+                {% if block.settings.tag != blank %}<p class="iv-kicker">{{ block.settings.tag | escape }}</p>{% endif %}
+                <h3>{{ block.settings.title | escape }}</h3>
+                {% if block.settings.body != blank %}<p>{{ block.settings.body | escape }}</p>{% endif %}
+                {% if block.settings.url != blank and block.settings.cta != blank %}<a class="iv-story-link" href="{{ block.settings.url }}">{{ block.settings.cta | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </iv-card-rail>
+      {% if s.url != blank and s.cta != blank %}<div class="iv-story-end"><a class="iv-btn" href="{{ s.url }}">{{ s.cta | escape }} <span aria-hidden="true">↗</span></a></div>{% endif %}
+    {% else %}
+      <div class="iv-story-panel{% if s.image_first %} iv-story-panel--reverse{% endif %}">
+        <div class="iv-story-copy" data-iv-reveal>
+          {% if s.kicker != blank %}<p class="iv-kicker">{{ s.kicker | escape }}</p>{% endif %}
+          <h2>{{ s.heading | escape }}{% if s.accent != blank %} <em>{{ s.accent | escape }}</em>{% endif %}</h2>
+          {% if s.body != blank %}<p class="iv-lead">{{ s.body | escape | newline_to_br }}</p>{% endif %}
+          {% if s.kind == 'benefits' %}
+            <div class="iv-benefit-list">
+              {% for block in section.blocks %}
+                <details class="iv-benefit-item"{% if forloop.first %} open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title | escape }} <span aria-hidden="true"></span></summary>
+                  <p>{{ block.settings.body | escape }}</p>
+                </details>
+              {% endfor %}
+            </div>
+          {% elsif section.blocks.size > 0 %}
+            <div class="iv-story-points">
+              {% for block in section.blocks %}
+                <div {{ block.shopify_attributes }}>
+                  <h3>{{ block.settings.title | escape }}</h3>
+                  {% if block.settings.body != blank %}<p>{{ block.settings.body | escape }}</p>{% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if s.cta != blank and s.url != blank %}<div class="iv-actions"><a class="iv-btn iv-btn--primary" href="{{ s.url }}">{{ s.cta | escape }} <span aria-hidden="true">↗</span></a>{% if s.cta2 != blank and s.url2 != blank %}<a class="iv-btn" href="{{ s.url2 }}">{{ s.cta2 | escape }}</a>{% endif %}</div>{% endif %}
+        </div>
+        <div class="iv-story-media" data-iv-reveal>
+          {% if s.hosted_video != blank %}
+            {{ s.hosted_video | video_tag: controls: true, preload: 'none', image_size: '1000x' }}
+          {% elsif s.video_file != blank %}
+            <video controls playsinline preload="none" {% if image != blank %}poster="{{ image | image_url: width: 1000 }}"{% endif %} aria-label="{{ s.media_alt | escape }}"><source src="{{ s.video_file }}" type="video/mp4"><a href="{{ s.video_file }}">{{ 'iv_editorial.watch_video' | t }}</a></video>
+          {% elsif s.video_link != blank %}
+            <a class="iv-story-film" href="{{ s.video_link }}" target="_blank" rel="noopener noreferrer">
+              {% if image != blank %}{{ image | image_url: width: 1300 | image_tag: widths: '400, 640, 900, 1300', sizes: '(max-width: 740px) 95vw, 48vw', loading: 'lazy', alt: s.media_alt }}{% endif %}
+              <span class="iv-story-play" aria-hidden="true">▶</span><span class="iv-story-play-label">{{ 'iv_editorial.watch_video' | t }}</span>
+            </a>
+          {% elsif image != blank %}
+            {{ image | image_url: width: 1400 | image_tag: widths: '400, 640, 900, 1200, 1400', sizes: '(max-width: 740px) 95vw, 48vw', loading: 'lazy', alt: s.media_alt }}
+          {% endif %}
+          {% if s.caption != blank %}<span class="iv-story-caption">{{ s.caption | escape }}</span>{% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </section>
+</div>
+{% schema %}
+{
+  "name": "iVitamin editorial",
+  "settings": [
+    {"type":"select","id":"kind","label":"Layout","default":"split","options":[{"value":"split","label":"Editorial split"},{"value":"benefits","label":"Expandable benefit topics"},{"value":"cards","label":"Sliding cards"}]},
+    {"type":"select","id":"tone","label":"Color palette","default":"paper","options":[{"value":"paper","label":"Warm ivory"},{"value":"olive","label":"Olive gradient"},{"value":"lemon","label":"Soft lemon gradient"},{"value":"wine","label":"Burgundy gradient"}]},
+    {"type":"checkbox","id":"image_first","label":"Image on left","default":false},
+    {"type":"text","id":"anchor","label":"Section anchor"},
+    {"type":"text","id":"kicker","label":"Small heading"},
+    {"type":"text","id":"heading","label":"Heading","default":"Discover wellness"},
+    {"type":"text","id":"accent","label":"Accent heading"},
+    {"type":"textarea","id":"body","label":"Description"},
+    {"type":"image_picker","id":"image","label":"Image or video poster"},
+    {"type":"text","id":"media_alt","label":"Image or video description"},
+    {"type":"text","id":"caption","label":"Image caption"},
+    {"type":"video","id":"hosted_video","label":"Shopify-hosted video"},
+    {"type":"url","id":"video_link","label":"Video watch-page link"},
+    {"type":"url","id":"video_file","label":"Video MP4 URL (fallback)"},
+    {"type":"text","id":"cta","label":"Primary button"},
+    {"type":"url","id":"url","label":"Primary link"},
+    {"type":"text","id":"cta2","label":"Secondary button"},
+    {"type":"url","id":"url2","label":"Secondary link"}
+  ],
+  "blocks":[{"type":"item","name":"Feature item","settings":[
+    {"type":"image_picker","id":"image","label":"Image"},
+    {"type":"text","id":"tag","label":"Category"},
+    {"type":"text","id":"title","label":"Title","default":"Feature"},
+    {"type":"textarea","id":"body","label":"Description"},
+    {"type":"text","id":"cta","label":"Button label"},
+    {"type":"url","id":"url","label":"Link"}
+  ]}],
+  "presets":[{"name":"iVitamin editorial"}],
+  "enabled_on":{"templates":["index"]}
+}
+{% endschema %}

@@ -9,6 +9,8 @@
  */
 {
   "iv_editorial": {
+    "watch_video": "Watch the film",
+    "founders_portrait": "AI-edited editorial portrait of the iVitamin founders",
     "previous": "Previous cards",
     "next": "Next cards"
   },

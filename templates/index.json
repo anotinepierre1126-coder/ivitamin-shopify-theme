@@ -13,23 +13,24 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "hero",
-        "kicker": "IV therapy & personalized wellness · Austin",
-        "heading": "Wellness for",
-        "accent": "the way you live.",
-        "body": "Discover an individual approach to IV therapy, wellness and longevity in our Austin lounges, or wherever life takes you.",
+        "kicker": "Austin’s premier IV therapy & wellness lounges",
+        "heading": "Live well.",
+        "accent": "Find your flow.",
+        "body": "Personalized IV therapy, body contouring, wellness consultations and concierge care—at our two Austin lounges or wherever life takes you.",
         "cta": "Book your visit",
         "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
-        "cta2": "Discover treatments",
+        "cta2": "Explore our treatments",
         "url2": "#menu",
         "note": "4.9 star Google reviews",
-        "image": "shopify://shop_images/ivitamin-vercel-loc-south-congress.png"
+        "image": "shopify://shop_images/ivitamin-vercel-hero-team.png",
+        "use_editorial_portrait": true
       },
       "blocks": {
         "item0": {
           "type": "item",
           "settings": {
-            "title": "Care designed around you",
-            "body": "A pharmacist-led team and licensed providers guide your visit."
+            "title": "Built by Austin locals.",
+            "body": "A pharmacist-led wellness team. Care that meets you where you are."
           }
         }
       },
@@ -89,14 +90,14 @@
         "kind": "menu",
         "anchor": "menu",
         "kicker": "Explore our treatments",
-        "heading": "Wellness, tailored",
-        "accent": "to you.",
+        "heading": "Find your",
+        "accent": "signature drip.",
         "suffix": "",
         "body": "Discover our existing treatment categories and discuss your individual needs with our licensed team.",
         "categories": "Signature Drips|NAD+ Therapy|Weight Loss|Body Sculpting|Vitamin Injections",
         "note": "Not sure which is right for you?",
         "cta": "Talk to our medical team.",
-        "url": "https://ivitamintherapy.com/contact/"
+        "url": "/pages/contact"
       },
       "blocks": {
         "item0": {
@@ -108,7 +109,7 @@
             "category": "Signature Drips",
             "tag": "Foundational",
             "url": "https://ivitamintherapy.com/iv-irenew/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item1": {
@@ -120,7 +121,7 @@
             "category": "Signature Drips",
             "tag": "Signature",
             "url": "https://ivitamintherapy.com/menu-2/irevive/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item2": {
@@ -132,7 +133,7 @@
             "category": "Signature Drips",
             "tag": "Beauty",
             "url": "https://ivitamintherapy.com/iv-irejuvenate/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item3": {
@@ -144,7 +145,7 @@
             "category": "Signature Drips",
             "tag": "Hydration",
             "url": "https://ivitamintherapy.com/menu-2/irehydrate/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item4": {
@@ -156,7 +157,7 @@
             "category": "Signature Drips",
             "tag": "Performance",
             "url": "https://ivitamintherapy.com/menu-2/iregenerate/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item5": {
@@ -168,7 +169,7 @@
             "category": "Signature Drips",
             "tag": "",
             "url": "https://ivitamintherapy.com/menu-2/ireduce/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item6": {
@@ -180,7 +181,7 @@
             "category": "Signature Drips",
             "tag": "",
             "url": "https://ivitamintherapy.com/menu-2/irevitalize/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item7": {
@@ -192,7 +193,7 @@
             "category": "Signature Drips",
             "tag": "Premium",
             "url": "https://ivitamintherapy.com/iv-iwantitall/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item8": {
@@ -204,7 +205,7 @@
             "category": "Signature Drips",
             "tag": "Recovery",
             "url": "https://ivitamintherapy.com/menu-2/irecover/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item9": {
@@ -216,7 +217,7 @@
             "category": "NAD+ Therapy",
             "tag": "",
             "url": "https://ivitamintherapy.com/nad-plus/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item10": {
@@ -228,7 +229,7 @@
             "category": "Weight Loss",
             "tag": "Consultation",
             "url": "https://ivitamintherapy.com/weight-loss-program/",
-            "cta": "Book this treatment"
+            "cta": "Explore treatment"
           }
         },
         "item11": {
@@ -236,7 +237,6 @@
           "settings": {
             "title": "Emsculpt NEO",
             "body": "Ask about our body contouring services.",
-            "image": "shopify://shop_images/ivitamin-image-24.png",
             "category": "Body Sculpting",
             "tag": "Consultation",
             "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
@@ -260,7 +260,6 @@
           "settings": {
             "title": "Vitamin injections",
             "body": "Discuss available vitamin injections with your licensed provider.",
-            "image": "shopify://shop_images/ivitamin-image-24.png",
             "category": "Vitamin Injections",
             "tag": "",
             "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
@@ -292,7 +291,7 @@
         "kicker": "Mobile concierge",
         "heading": "Wellness, wherever",
         "accent": "you are.",
-        "body": "From private homes and hotel suites to corporate offices, weddings, and festivals, explore the iVitamin experience wherever you are in Austin.",
+        "body": "From your home or hotel to a private suite or office, our concierge team brings the iVitamin experience to your location. Explore mobile appointments and group services across Austin.",
         "cta": "Explore Mobile IV",
         "url": "/pages/mobile-iv",
         "cta2": "512-275-6448",
@@ -337,56 +336,54 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "reviews",
-        "kicker": "The iVitamin experience",
-        "heading": "A part of Austin,",
-        "accent": "a part of your life.",
-        "note": "4.9 star Google reviews"
+        "kicker": "Guest experiences",
+        "heading": "Word on the",
+        "accent": "wellness street.",
+        "note": "4.9 star Google reviews · shown on original website",
+        "body": "A few words from guest reviews previously published on our website.",
+        "cta": "Read more on Google",
+        "url": "https://www.google.com/maps/search/?api=1&query=iVitamin+Hydration+Lounge+Austin"
       },
       "blocks": {
         "item0": {
           "type": "item",
           "settings": {
-            "title": "South Congress",
-            "body": "Visit our downtown Austin lounge."
+            "title": "“The facilitators were very nice.”",
+            "body": "Originally shared in October 2024.",
+            "tag": "Google review excerpt"
           }
         },
         "item1": {
           "type": "item",
           "settings": {
-            "title": "Corporate & events",
-            "body": "Explore IV services for your next event."
+            "title": "“The team is professional and quick.”",
+            "body": "Originally shared in October 2024.",
+            "tag": "Google review excerpt"
           }
         },
         "item2": {
           "type": "item",
           "settings": {
-            "title": "Anderson Lane",
-            "body": "Visit our North Austin lounge."
-          }
-        },
-        "item3": {
-          "type": "item",
-          "settings": {
-            "title": "Mobile concierge",
-            "body": "Explore appointment options at your location."
+            "title": "“The staff and services are excellent.”",
+            "body": "Originally shared in September 2024.",
+            "tag": "Google review excerpt"
           }
         }
       },
       "block_order": [
         "item0",
         "item1",
-        "item2",
-        "item3"
+        "item2"
       ]
     },
     "iv_steps": {
       "type": "iv-v-region",
       "settings": {
         "kind": "steps",
-        "kicker": "Our approach",
+        "kicker": "How it works",
         "heading": "Your care.",
         "accent": "Your pace.",
-        "body": "Start with your goals. Explore the options with our team and discover a visit that feels right for you."
+        "body": "Choose a location and book your visit. A licensed provider will discuss your needs and, when appropriate, prepare your treatment in a welcoming lounge setting or at your location."
       },
       "blocks": {
         "item0": {
@@ -466,11 +463,23 @@
             "url": "/pages/anderson-lane",
             "image": "shopify://shop_images/ivitamin-vercel-loc-anderson.jpg"
           }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Mobile service",
+            "tag": "Concierge · Austin",
+            "body": "Private homes, hotels, offices and events.",
+            "image": "shopify://shop_images/ivitamin-vercel-mobile.png",
+            "url": "/pages/mobile-iv",
+            "cta": "Explore mobile"
+          }
         }
       },
       "block_order": [
         "item0",
-        "item1"
+        "item1",
+        "item2"
       ]
     },
     "iv_membership": {
@@ -526,7 +535,7 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "press",
-        "kicker": "Trusted by Austin’s community",
+        "kicker": "Trusted by Austin’s best and brightest",
         "image": "shopify://shop_images/ivitamin-image-4.png"
       }
     },
@@ -599,20 +608,298 @@
         "cta2": "Call 512-275-6448",
         "url2": "tel:5122756448"
       }
+    },
+    "iv_austin_story": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "split",
+        "tone": "paper",
+        "image_first": true,
+        "kicker": "The iVitamin story",
+        "heading": "Rooted in Austin.",
+        "accent": "Designed for life.",
+        "body": "Austin is home. Our team created two welcoming IV wellness lounges and offers mobile and concierge services for private and corporate events. We are proud to have been Austin’s first IV therapy lounge.",
+        "image": "shopify://shop_images/ivitamin-image-42.png",
+        "media_alt": "A tour of the original iVitamin Austin lounge",
+        "video_link": "https://www.youtube.com/watch?v=Nwpd7gPKAPw",
+        "caption": "Discover the iVitamin experience",
+        "cta": "Meet our team",
+        "url": "/pages/about"
+      },
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "title": "100,000+",
+            "body": "IV treatments delivered, as reported by iVitamin."
+          }
+        }
+      },
+      "block_order": [
+        "item0"
+      ]
+    },
+    "iv_rethink": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "split",
+        "tone": "olive",
+        "image_first": false,
+        "kicker": "Why iVitamin",
+        "heading": "Rethink the way",
+        "accent": "you care for yourself.",
+        "body": "Our routines, travel and training place different demands on our bodies. Our pharmacist-formulated IV options and individualized consultations help you explore the care that makes sense for your goals. Whether you are preparing for a busy week, returning from travel or taking time for yourself, our team can guide your visit.",
+        "image": "shopify://shop_images/ivitamin-image-40.png",
+        "media_alt": "iVitamin team member welcoming a guest at the lounge",
+        "cta": "Discover your options",
+        "url": "#menu"
+      }
+    },
+    "iv_goals": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "benefits",
+        "tone": "paper",
+        "image_first": true,
+        "kicker": "Your wellness goals",
+        "heading": "Personal care",
+        "accent": "with purpose.",
+        "body": "Explore the goals that bring people to iVitamin. Your provider can help assess whether an IV treatment is suitable for you; individual outcomes vary.",
+        "image": "shopify://shop_images/ivitamin-image-14.png",
+        "media_alt": "iVitamin provider consulting with a guest",
+        "cta": "Explore signature drips",
+        "url": "#menu"
+      },
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "title": "Hydration",
+            "body": "Talk with your provider about fluid replacement and your individual hydration needs."
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Immune wellness",
+            "body": "Explore vitamin and nutrient options with a licensed provider."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Athletic recovery",
+            "body": "Discuss hydration and recovery options that fit your training and lifestyle."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Focus and everyday wellness",
+            "body": "Share your goals and discuss appropriate wellness options with our team."
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "Skin and beauty",
+            "body": "Explore hydration, nutritional support and our beauty-focused service offerings."
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "iv_elite_editorial": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "cards",
+        "tone": "lemon",
+        "kicker": "IV Elite services",
+        "heading": "A deeper approach",
+        "accent": "to wellness.",
+        "body": "Explore services that complement our signature IV menu. A consultation helps determine which options are appropriate for you."
+      },
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "title": "Personalized weight management",
+            "body": "Discuss available medically supervised programs with our clinical team.",
+            "image": "shopify://shop_images/ivitamin-image-25.png",
+            "url": "https://ivitamintherapy.com/weight-loss-program/",
+            "cta": "Explore consultations"
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "NAD+ IV therapy",
+            "body": "Learn about this service and ask your provider about suitability.",
+            "image": "shopify://shop_images/ivitamin-image-9-1.png",
+            "url": "https://ivitamintherapy.com/nad-plus/",
+            "cta": "Explore NAD+"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Micronutrient testing",
+            "body": "Discuss whether nutrient testing is appropriate for your individual needs.",
+            "image": "shopify://shop_images/ivitamin-image-24.png",
+            "url": "https://ivitamintherapy.com/micronutrient-testing/",
+            "cta": "Learn about testing"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Leg compression therapy",
+            "body": "Explore our Normatec compression service and discuss availability.",
+            "image": "shopify://shop_images/ivitamin-image-26.png",
+            "url": "https://ivitamintherapy.com/leg-compression/",
+            "cta": "Explore compression"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "iv_events_film": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "split",
+        "tone": "wine",
+        "image_first": true,
+        "kicker": "IV pop-up events",
+        "heading": "Wellness for",
+        "accent": "every occasion.",
+        "body": "From weddings and bachelorette celebrations to corporate retreats and Austin festival weekends, explore on-site IV services for your group. Our team can help coordinate a private wellness experience for guests.",
+        "image": "shopify://shop_images/ivitamin-editorial-events-poster.png",
+        "media_alt": "iVitamin pop-up events and mobile services film",
+        "video_file": "https://ivitamintherapy.com/wp-content/uploads/2024/12/Events-Video-Created-by-Mylen.mp4",
+        "cta": "Explore events",
+        "url": "/pages/events",
+        "cta2": "Corporate services",
+        "url2": "/pages/corporate"
+      }
+    },
+    "iv_founders": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "split",
+        "tone": "lemon",
+        "image_first": true,
+        "kicker": "A personal invitation",
+        "heading": "Make time for",
+        "accent": "your vitality.",
+        "body": "You deserve care that fits your life. Discover a personalized wellness experience with iVitamin’s team—at our Austin lounges or through concierge visits.",
+        "image": "shopify://shop_images/ivitamin-image-36-1024x938.png",
+        "media_alt": "Original portrait of the iVitamin founders",
+        "cta": "Book your appointment",
+        "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "cta2": "Meet our team",
+        "url2": "/pages/about"
+      }
+    },
+    "iv_franchise_editorial": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "split",
+        "tone": "olive",
+        "image_first": false,
+        "kicker": "Own the next chapter",
+        "heading": "Bring iVitamin+",
+        "accent": "to your community.",
+        "body": "Explore the iVitamin+ fractional IV therapy franchise opportunity for existing businesses and practices. Learn how the branded wellness concept could fit your business.",
+        "image": "shopify://shop_images/ivitamin-franchise-images.png",
+        "media_alt": "Original iVitamin franchise location imagery",
+        "cta": "Franchise with us",
+        "url": "/pages/franchise"
+      }
+    },
+    "iv_journal": {
+      "type": "iv-v-feature",
+      "settings": {
+        "kind": "cards",
+        "tone": "paper",
+        "kicker": "The wellness journal",
+        "heading": "A dose of",
+        "accent": "wellness wisdom.",
+        "body": "Explore articles from the original iVitamin blog.",
+        "cta": "Read our blog",
+        "url": "https://ivitamintherapy.com/purewellness/"
+      },
+      "blocks": {
+        "item0": {
+          "type": "item",
+          "settings": {
+            "title": "Micronutrient testing",
+            "body": "Learn what this kind of testing can tell you about nutrient status.",
+            "image": "shopify://shop_images/ivitamin-microtesting.jpg",
+            "url": "https://ivitamintherapy.com/micronutrient-testing-blog/",
+            "cta": "Read article",
+            "tag": "Testing"
+          }
+        },
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "What is NAD+?",
+            "body": "An introduction to NAD+ and the discussion around wellness therapies.",
+            "image": "shopify://shop_images/ivitamin-Untitled-design-66.png",
+            "url": "https://ivitamintherapy.com/what-is-nad/",
+            "cta": "Read article",
+            "tag": "Longevity"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Explore EMFACE",
+            "body": "Learn about iVitamin’s noninvasive facial treatment offering.",
+            "image": "shopify://shop_images/ivitamin-Emface_PIC_A012-C067_ENUS100.jpg",
+            "url": "https://ivitamintherapy.com/emface-the-noninvasive-face-lift/",
+            "cta": "Read article",
+            "tag": "Aesthetics"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
     }
   },
   "order": [
     "iv_hero",
+    "iv_press",
     "iv_trust",
+    "iv_austin_story",
+    "iv_rethink",
     "iv_steps",
-    "iv_mobile",
+    "iv_goals",
     "iv_menu",
+    "iv_elite_editorial",
+    "iv_reviews",
+    "iv_mobile",
+    "iv_events_film",
     "iv_locations",
     "iv_membership",
-    "iv_reviews",
-    "iv_press",
+    "iv_founders",
+    "iv_franchise_editorial",
+    "iv_journal",
     "iv_faq",
     "iv_cta"
   ]
 }
-

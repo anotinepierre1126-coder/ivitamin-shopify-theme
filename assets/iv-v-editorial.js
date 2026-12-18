@@ -97,7 +97,7 @@
   }, { threshold: .12 }) : null;
   const registerMotion = (root = document) => {
     if (!observer || motion.matches || window.Shopify?.designMode) return;
-    root.querySelectorAll('[data-iv-region]:not(.iv-region--hero) .iv-wrap > :first-child, [data-iv-region] .iv-mobile-copy, [data-iv-region] .iv-final').forEach((element) => {
+    root.querySelectorAll('[data-iv-reveal], [data-iv-region]:not(.iv-region--hero) .iv-wrap > :first-child, [data-iv-region] .iv-mobile-copy, [data-iv-region] .iv-final').forEach((element) => {
       if (!element.classList.contains('iv-motion-enter')) observer.observe(element);
     });
   };
