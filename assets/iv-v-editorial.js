@@ -74,6 +74,71 @@
       }
     });
   }
+
+  // Desktop hover uses real disclosure state so links remain focusable and clickable.
+  // Touch/mobile and keyboard retain the native details/summary behavior.
+  const desktopMenu = window.matchMedia('(min-width: 1024px)');
+  const dropSelector = '.iv-v-header .iv-desktop-nav > .iv-drop';
+  const closeTimers = new WeakMap();
+  const hoverOpened = new WeakSet();
+  const clearDropTimer = (drop) => {
+    clearTimeout(closeTimers.get(drop));
+    closeTimers.delete(drop);
+  };
+  const closeDrop = (drop) => {
+    clearDropTimer(drop);
+    hoverOpened.delete(drop);
+    drop.open = false;
+  };
+  const isInside = (drop, related) => related instanceof Node && drop.contains(related);
+  document.addEventListener('pointerover', (event) => {
+    if (!desktopMenu.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+    const drop = event.target.closest(dropSelector);
+    if (!drop) return;
+    clearDropTimer(drop);
+    if (isInside(drop, event.relatedTarget)) return;
+    document.querySelectorAll(dropSelector + '[open]').forEach((other) => {
+      if (other !== drop) closeDrop(other);
+    });
+    if (!drop.open) hoverOpened.add(drop);
+    drop.open = true;
+  });
+  document.addEventListener('pointerout', (event) => {
+    if (!desktopMenu.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+    const drop = event.target.closest(dropSelector);
+    if (!drop || isInside(drop, event.relatedTarget)) return;
+    clearDropTimer(drop);
+    closeTimers.set(drop, setTimeout(() => {
+      if (!drop.matches(':hover') && !drop.querySelector(':focus-visible')) closeDrop(drop);
+    }, 180));
+  });
+  // The first mouse click on an already hover-open menu keeps it open.
+  // Subsequent clicks, keyboard activation, and touch use the native toggle.
+  document.addEventListener('click', (event) => {
+    if (!desktopMenu.matches || event.detail === 0 || !(event.target instanceof Element)) return;
+    const summary = event.target.closest(dropSelector + ' > summary');
+    const drop = summary?.parentElement;
+    if (drop?.open && hoverOpened.has(drop)) {
+      hoverOpened.delete(drop);
+      event.preventDefault();
+    }
+  }, true);
+  document.addEventListener('focusout', (event) => {
+    if (!desktopMenu.matches || !(event.target instanceof Element)) return;
+    const drop = event.target.closest(dropSelector);
+    if (drop && !isInside(drop, event.relatedTarget) && !drop.matches(':hover')) closeDrop(drop);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !desktopMenu.matches) return;
+    document.querySelectorAll(dropSelector + '[open]').forEach((drop) => {
+      if (drop.contains(document.activeElement)) drop.querySelector('summary')?.focus();
+      closeDrop(drop);
+    });
+  });
+  desktopMenu.addEventListener('change', () => {
+    if (!desktopMenu.matches) document.querySelectorAll(dropSelector).forEach(closeDrop);
+  });
+
   // Keep the original header in layout and slide it away only on downward scroll.
   const scrollContainer = () => document.querySelector('#header-group')?.closest('.page-wrapper');
   const scrollPosition = () => Math.max(0, scrollContainer()?.scrollTop || 0, window.scrollY || 0, document.scrollingElement?.scrollTop || 0);

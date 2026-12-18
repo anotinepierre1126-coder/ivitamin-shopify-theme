@@ -469,3 +469,26 @@
 @media (prefers-reduced-motion: reduce) {
   .iv-back-to-top { transition: none; }
 }
+
+/* Match the first section while at the top; retain the floating transparent header on scroll. */
+.iv-v-header:not(.is-scrolled) .iv-nav-shell { background: var(--iv-paper); }
+.page-wrapper:has(#MainContent > .shopify-section:first-child .iv-inner-radial) .iv-v-header:not(.is-scrolled) .iv-nav-shell { background: var(--iv-pale); }
+/* Keep the hero's top margin within its own paper-colored section. */
+.iv-v.iv-region--hero { display: flow-root; }
+
+@media (min-width: 1024px) {
+  .iv-v-header .iv-nav-shell,
+  .iv-v-header .iv-nav,
+  .iv-v-header .iv-nav-capsule,
+  .iv-v-header .iv-desktop-nav { overflow: visible; }
+  .iv-v-header .iv-desktop-nav > a,
+  .iv-v-header .iv-drop > summary { padding-block: 10px; }
+  .iv-v-header .iv-desktop-nav > a:is(:hover, :focus-visible) { text-decoration: none; }
+  .iv-v-header .iv-desktop-nav > a::after,
+  .iv-v-header .iv-drop > summary::before { bottom: 3px; }
+  .iv-v-header .iv-drop[open] > .iv-menu-children {
+    top: 100%;
+    margin-top: 0;
+    z-index: 10;
+  }
+}
