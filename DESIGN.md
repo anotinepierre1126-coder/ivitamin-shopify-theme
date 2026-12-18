@@ -28,3 +28,10 @@ Spacing and composition: full-width architectural hero with split dark copy and 
 Components: deep green primary/outline buttons and cream buttons on dark sections; image-led location cards with merchant-editable image settings; two-column editorial wellness-process section before the treatment catalogue; existing menu tabs, FAQ disclosures and mobile header breakpoint remain intact; warm global navigation and footer; inner page color treatments only, not complete inner-page redesigns.
 Do: use existing clinic photography, actual service data, responsive image sizes, readable focus states, and editable copy. Do not copy competitor assets or layouts, fabricate patient claims, add health-data collection, introduce new fonts from third parties, or publish without approval.
 Motion: no new animation or autoplay. Preserve native disclosures and keyboard controls.
+
+
+## 2026-12-17 — Luxury editorial revision
+- Design inspiration: user-supplied Marque screenshots, not a clone; olive ink, pale lemon, warm white and burgundy accent, using iVitamin's own logo, Shopify-hosted images and existing copy.
+- Floating rounded global navigation with separate booking button; native menus and 1024px breakpoint retained. Sticky header gains a subtle shadow on scroll.
+- Inset editorial hero and original four-step care cards, treatment tabs, location, membership and review rails. Touch scroll, keyboard arrows, previous/next controls and progress indicators; no autoplay.
+- Lightweight reveal effects respect reduced-motion preferences. Existing Shopify section and block IDs retained; no changes to booking data, orders or live theme.

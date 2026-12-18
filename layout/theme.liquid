@@ -30,6 +30,8 @@
 
     {{ content_for_header }}
       {{ 'iv-v-home.css' | asset_url | stylesheet_tag }}
+      {{ 'iv-v-editorial.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'iv-v-editorial.js' | asset_url }}" defer="defer"></script>
       {% style %}
         {{ settings.iv_v_body | font_face: font_display: 'swap' }}
         {{ settings.iv_v_display | font_face: font_display: 'swap' }}
@@ -171,3 +173,4 @@
     {% endif %}
   </body>
 </html>
+

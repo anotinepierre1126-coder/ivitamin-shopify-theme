@@ -8,6 +8,10 @@
  * ------------------------------------------------------------
  */
 {
+  "iv_editorial": {
+    "previous": "Previous cards",
+    "next": "Next cards"
+  },
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",
@@ -402,3 +406,4 @@
     }
   }
 }
+

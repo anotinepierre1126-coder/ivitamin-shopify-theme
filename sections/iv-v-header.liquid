@@ -13,6 +13,7 @@
   </div>
   <div class="iv-nav-shell">
     <div class="iv-wrap iv-nav">
+      <div class="iv-nav-capsule">
       <a class="iv-brand" href="{{ routes.root_url }}" aria-label="iVitamin home">
         {% if iv_logo != blank %}
           {{ iv_logo | image_url: width: 250 | image_tag: widths: '125, 250', sizes: '125px', loading: 'eager', alt: 'iVitamin Hydration Lounge' }}
@@ -23,14 +24,10 @@
       <nav aria-label="Main navigation" class="iv-desktop-nav">
         {% render 'iv-header-menu', menu: iv_menu, mode: 'desktop' %}
       </nav>
-      <div class="iv-header-actions">
         <a class="iv-search" href="{{ routes.search_url }}" aria-label="Search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
         </a>
-        <a class="iv-btn iv-btn--primary" href="{{ iv_book_url | escape }}">{{ iv_book_label | escape }}</a>
-      </div>
-    </div>
-    <details class="iv-mnav">
+        <details class="iv-mnav">
       <summary class="iv-menu-toggle" aria-label="Toggle main navigation">
         <svg class="iv-menu-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg class="iv-menu-close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -41,7 +38,12 @@
           <a class="iv-btn iv-btn--primary iv-mobile-book" href="{{ iv_book_url | escape }}">{{ iv_book_label | escape }}</a>
         </div>
       </nav>
-    </details>
+        </details>
+      </div>
+      <div class="iv-header-actions">
+        <a class="iv-btn iv-btn--primary iv-nav-book" href="{{ iv_book_url | escape }}">{{ iv_book_label | escape }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
   </div>
 </div>
 {% javascript %}
@@ -50,6 +52,9 @@ document.addEventListener('click', (event) => {
   const header = event.target.closest('.iv-v-header');
   document.querySelectorAll('.iv-v-header .iv-drop[open]').forEach((drop) => {
     if (!drop.contains(event.target) || event.target.closest('a')) drop.open = false;
+  });
+  document.querySelectorAll('.iv-v-header .iv-mnav[open]').forEach((menu) => {
+    if (!menu.contains(event.target)) menu.open = false;
   });
   if (header && event.target.closest('.iv-mpanel a')) {
     const mobile = header.querySelector('.iv-mnav');
@@ -110,3 +115,4 @@ ivDesktop.addEventListener('change', (event) => {
   ]
 }
 {% endschema %}
+

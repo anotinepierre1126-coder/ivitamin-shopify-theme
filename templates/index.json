@@ -13,13 +13,13 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "hero",
-        "kicker": "Personalized wellness · Austin, TX",
-        "heading": "Wellness, more",
-        "accent": "personal.",
+        "kicker": "IV therapy & personalized wellness · Austin",
+        "heading": "Wellness for",
+        "accent": "the way you live.",
         "body": "Discover an individual approach to IV therapy, wellness and longevity in our Austin lounges, or wherever life takes you.",
-        "cta": "Book Your Visit",
+        "cta": "Book your visit",
         "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
-        "cta2": "Explore Our Services",
+        "cta2": "Discover treatments",
         "url2": "#menu",
         "note": "4.9 star Google reviews",
         "image": "shopify://shop_images/ivitamin-vercel-loc-south-congress.png"
@@ -384,8 +384,8 @@
       "settings": {
         "kind": "steps",
         "kicker": "Our approach",
-        "heading": "Your wellness,",
-        "accent": "thoughtfully considered.",
+        "heading": "Your care.",
+        "accent": "Your pace.",
         "body": "Start with your goals. Explore the options with our team and discover a visit that feels right for you."
       },
       "blocks": {
@@ -615,3 +615,4 @@
     "iv_cta"
   ]
 }
+
