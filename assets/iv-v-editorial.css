@@ -55,8 +55,9 @@
   outline: 2px solid #8d793b;
   outline-offset: 4px;
 }
-#header-group:has(.iv-v-header) { position: sticky; top: 0; z-index: 35; background: transparent; }
-.iv-v.iv-v-header { position: relative; border: 0; box-shadow: none; background: var(--iv-paper); --iv-header-row: 76px; }
+/* Luxury navigation scrolls with the page; preserve dropdown stacking. */
+#header-group:has(.iv-v-header) { position: relative; top: auto; z-index: 35; background: transparent; }
+.iv-v.iv-v-header { position: relative; top: auto; border: 0; box-shadow: none; background: var(--iv-paper); --iv-header-row: 76px; }
 .iv-v-header .iv-top {
   padding: 8px 16px;
   color: var(--iv-deep);
