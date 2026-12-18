@@ -75,7 +75,8 @@
     });
   }
   // Keep the original header in layout and slide it away only on downward scroll.
-  const scrollPosition = () => Math.max(0, window.scrollY || document.scrollingElement?.scrollTop || 0);
+  const scrollContainer = () => document.querySelector('#header-group')?.closest('.page-wrapper');
+  const scrollPosition = () => Math.max(0, scrollContainer()?.scrollTop || 0, window.scrollY || 0, document.scrollingElement?.scrollTop || 0);
   let lastY = scrollPosition();
   let direction = 0;
   let travel = 0;
@@ -103,12 +104,17 @@
     lastY = y;
     scheduled = false;
   };
-  window.addEventListener('scroll', () => {
+  const onScroll = (event) => {
+    // Horizon may scroll its page wrapper; ignore carousels and dropdown scrolling.
+    const target = event.target;
+    if (target !== document && target !== window && target !== document.scrollingElement && target !== scrollContainer()) return;
     if (!scheduled) {
       scheduled = true;
       requestAnimationFrame(setHeader);
     }
-  }, { passive: true });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
   document.addEventListener('focusin', (event) => {
     event.target.closest?.('#header-group')?.classList.remove('iv-header-hidden');
   });
