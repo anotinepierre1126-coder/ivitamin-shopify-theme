@@ -13,23 +13,23 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "hero",
-        "kicker": "Austin’s leading wellness collective",
-        "heading": "Science-Led",
-        "accent": "Vitality.",
-        "body": "Personalized IV therapy and wellness services in Austin. From our welcoming lounges to mobile and corporate IV services, we bring wellness to you.",
-        "cta": "Book Your Session",
+        "kicker": "Personalized wellness · Austin, TX",
+        "heading": "Wellness, more",
+        "accent": "personal.",
+        "body": "Discover an individual approach to IV therapy, wellness and longevity in our Austin lounges, or wherever life takes you.",
+        "cta": "Book Your Visit",
         "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
-        "cta2": "Explore Treatments",
+        "cta2": "Explore Our Services",
         "url2": "#menu",
         "note": "4.9 star Google reviews",
-        "image": "shopify://shop_images/ivitamin-vercel-hero-team.png"
+        "image": "shopify://shop_images/ivitamin-vercel-loc-south-congress.png"
       },
       "blocks": {
         "item0": {
           "type": "item",
           "settings": {
-            "title": "Licensed care",
-            "body": "Our pharmacist-led team and licensed providers personalize your visit."
+            "title": "Care designed around you",
+            "body": "A pharmacist-led team and licensed providers guide your visit."
           }
         }
       },
@@ -88,11 +88,11 @@
       "settings": {
         "kind": "menu",
         "anchor": "menu",
-        "kicker": "The menu",
-        "heading": "Every formula,",
-        "accent": "hand-mixed",
-        "suffix": "for you.",
-        "body": "Browse by treatment category. Discuss your individual needs and treatment options with our licensed care team.",
+        "kicker": "Explore our treatments",
+        "heading": "Wellness, tailored",
+        "accent": "to you.",
+        "suffix": "",
+        "body": "Discover our existing treatment categories and discuss your individual needs with our licensed team.",
         "categories": "Signature Drips|NAD+ Therapy|Weight Loss|Body Sculpting|Vitamin Injections",
         "note": "Not sure which is right for you?",
         "cta": "Talk to our medical team.",
@@ -289,11 +289,11 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "mobile",
-        "kicker": "Mobile & corporate",
-        "heading": "We come",
-        "accent": "to you.",
+        "kicker": "Mobile concierge",
+        "heading": "Wellness, wherever",
+        "accent": "you are.",
         "body": "From private homes and hotel suites to corporate offices, weddings, and festivals, explore the iVitamin experience wherever you are in Austin.",
-        "cta": "Book Mobile Now",
+        "cta": "Explore Mobile IV",
         "url": "/pages/mobile-iv",
         "cta2": "512-275-6448",
         "url2": "tel:5122756448",
@@ -337,9 +337,9 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "reviews",
-        "kicker": "Reviews",
-        "heading": "Loved by Austin,",
-        "accent": "from ACL to the boardroom.",
+        "kicker": "The iVitamin experience",
+        "heading": "A part of Austin,",
+        "accent": "a part of your life.",
         "note": "4.9 star Google reviews"
       },
       "blocks": {
@@ -383,9 +383,10 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "steps",
-        "kicker": "How it works",
-        "heading": "Four steps to feeling",
-        "accent": "extraordinary."
+        "kicker": "Our approach",
+        "heading": "Your wellness,",
+        "accent": "thoughtfully considered.",
+        "body": "Start with your goals. Explore the options with our team and discover a visit that feels right for you."
       },
       "blocks": {
         "item0": {
@@ -393,8 +394,8 @@
           "settings": {
             "tag": "Step 01",
             "icon": "▣",
-            "title": "Book",
-            "body": "Choose a lounge appointment or ask about mobile services."
+            "title": "Connect",
+            "body": "Choose a lounge or explore mobile appointment options."
           }
         },
         "item1": {
@@ -411,8 +412,8 @@
           "settings": {
             "tag": "Step 03",
             "icon": "♡",
-            "title": "Infuse",
-            "body": "Relax in a welcoming lounge during your appointment."
+            "title": "Personalize",
+            "body": "Explore appropriate treatment options with your provider."
           }
         },
         "item3": {
@@ -420,8 +421,8 @@
           "settings": {
             "tag": "Step 04",
             "icon": "✧",
-            "title": "Thrive",
-            "body": "Speak with your provider about follow-up and your individual wellness goals."
+            "title": "Continue",
+            "body": "Talk with your team about follow-up and your wellness goals."
           }
         }
       },
@@ -438,10 +439,10 @@
         "kind": "locations",
         "anchor": "locations",
         "kicker": "Locations",
-        "heading": "Two lounges.",
-        "accent": "All of Austin.",
-        "cta": "Find Your Lounge",
-        "url": "https://ivitamintherapy.com/contact/"
+        "heading": "Find your",
+        "accent": "Austin retreat.",
+        "cta": "Connect with our team",
+        "url": "/pages/contact"
       },
       "blocks": {
         "item0": {
@@ -451,7 +452,8 @@
             "title": "South Congress",
             "body": "515 S Congress Ave, Suite 104, Austin, TX 78704",
             "cta": "Visit lounge",
-            "url": "/pages/south-congress"
+            "url": "/pages/south-congress",
+            "image": "shopify://shop_images/ivitamin-vercel-loc-south-congress.png"
           }
         },
         "item1": {
@@ -461,7 +463,8 @@
             "title": "Anderson Lane",
             "body": "2700 W Anderson Lane, Suite 227, Austin, TX 78757",
             "cta": "Visit lounge",
-            "url": "/pages/anderson-lane"
+            "url": "/pages/anderson-lane",
+            "image": "shopify://shop_images/ivitamin-vercel-loc-anderson.jpg"
           }
         }
       },
@@ -587,11 +590,11 @@
       "type": "iv-v-region",
       "settings": {
         "kind": "cta",
-        "kicker": "Austin’s wellness lounge",
-        "heading": "Your next best day",
-        "accent": "starts here.",
+        "kicker": "Begin your visit",
+        "heading": "Make time",
+        "accent": "for yourself.",
         "body": "Book your next visit or ask our team about private and mobile appointments.",
-        "cta": "Book Your Session",
+        "cta": "Book Your Visit",
         "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
         "cta2": "Call 512-275-6448",
         "url2": "tel:5122756448"
@@ -601,12 +604,12 @@
   "order": [
     "iv_hero",
     "iv_trust",
-    "iv_menu",
-    "iv_mobile",
-    "iv_reviews",
     "iv_steps",
+    "iv_mobile",
+    "iv_menu",
     "iv_locations",
     "iv_membership",
+    "iv_reviews",
     "iv_press",
     "iv_faq",
     "iv_cta"
