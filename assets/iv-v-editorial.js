@@ -93,6 +93,12 @@
     const group = document.querySelector('#header-group:has(.iv-v-header)');
     if (group) {
       const header = group.querySelector('.iv-v-header');
+      // The contact bar scrolls away normally; only the navigation sticks.
+      const contactBar = header.querySelector('.iv-top');
+      const contactHeight = (contactBar?.getBoundingClientRect().height || 0) + 'px';
+      if (group.style.getPropertyValue('--iv-contact-height') !== contactHeight) {
+        group.style.setProperty('--iv-contact-height', contactHeight);
+      }
       header.classList.toggle('is-scrolled', y > 48);
       const interacting = header.querySelector('details[open], :focus-visible');
       if (y <= 8 || interacting || (direction < 0 && travel >= 4)) {
@@ -115,6 +121,7 @@
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  window.addEventListener('resize', setHeader, { passive: true });
   document.addEventListener('focusin', (event) => {
     event.target.closest?.('#header-group')?.classList.remove('iv-header-hidden');
   });
