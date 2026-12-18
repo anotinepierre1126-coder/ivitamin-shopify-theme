@@ -17,3 +17,14 @@ Static layouts, no autoplay.
 
 # Vercel homepage draft (scope: index only)
 The supplied client mockup replaces the earlier homepage direction. Dark teal #1c4655, luminous cyan #078db6, pale ice #e5f5fa, orange #ff803c; DM Serif Display and DM Sans, 1248px rail, 96px section rhythm, rounded 34–62px cards, responsive grids. Homepage body typography is scoped; nested treatment tabs and FAQ disclosures use native controls with keyboard support. All content stays editable per section, no patient data collection. Preserve published clinic details and disclaimer; draft offers, pricing and review quotes need business approval. No autoplay.
+
+
+# Luxury concierge design concept (2026-12-17; isolated branch, pending client approval)
+Brand overview: iVitamin Austin, a wellness and IV therapy business exploring concierge longevity positioning. Keep services and treatment descriptions faithful to established offerings; do not imply new clinical services or guaranteed outcomes.
+Design thesis: Considered care in a warm, architectural editorial setting.
+Colors: botanical ink #243a35 (primary/dark background), warm paper #f9f7f2 (surface), limestone #f1ede5 (section tint), brass #795d38 (accessible editorial accent), champagne #e3cfad (accent on dark), #565d56 (body), #d7d0c4 (rule). The existing `--iv-*` tokens are remapped; original iVitamin logo remains unchanged.
+Typography: preserve Shopify-hosted DM Serif Display (regular) and DM Sans (body); editorial, upright serif display headings 43–88px, body 16–19px with 1.65–1.7 line height, labels 11–12px; Georgia and Arial same-class fallbacks.
+Spacing and composition: full-width architectural hero with split dark copy and real lounge photography, 1260px content rail, 18–40px mobile/desktop gutters, 64–120px vertical section spacing; straight edges and quiet rules instead of pills, blue gradients or heavy shadows.
+Components: deep green primary/outline buttons and cream buttons on dark sections; image-led location cards with merchant-editable image settings; two-column editorial wellness-process section before the treatment catalogue; existing menu tabs, FAQ disclosures and mobile header breakpoint remain intact; warm global navigation and footer; inner page color treatments only, not complete inner-page redesigns.
+Do: use existing clinic photography, actual service data, responsive image sizes, readable focus states, and editable copy. Do not copy competitor assets or layouts, fabricate patient claims, add health-data collection, introduce new fonts from third parties, or publish without approval.
+Motion: no new animation or autoplay. Preserve native disclosures and keyboard controls.
