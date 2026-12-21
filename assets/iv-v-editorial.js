@@ -139,6 +139,85 @@
     if (!desktopMenu.matches) document.querySelectorAll(dropSelector).forEach(closeDrop);
   });
 
+
+  let gradientSurface = null;
+  let backgroundFrame = 0;
+  let observedSurface = null;
+  let observedShell = null;
+  const isTransparent = (color) => !color || color === 'transparent' || /^rgba\([^)]*,\s*0(?:\.0+)?\)$/.test(color);
+  const gradientOnly = (image) => /^(?:repeating-)?(?:linear|radial|conic)-gradient\(/i.test(image) && !/\b(?:url|image-set|cross-fade|element)\(/i.test(image);
+  const resetGradientSurface = () => {
+    if (!gradientSurface) return;
+    gradientSurface.removeAttribute('data-iv-header-gradient');
+    gradientSurface.style.removeProperty('--iv-first-gradient-height');
+    gradientSurface.style.removeProperty('--iv-first-gradient-offset');
+    gradientSurface = null;
+  };
+  const scheduleHeaderBackground = () => {
+    if (!backgroundFrame) backgroundFrame = requestAnimationFrame(syncHeaderBackground);
+  };
+  const backgroundResize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleHeaderBackground) : null;
+  function syncHeaderBackground() {
+    backgroundFrame = 0;
+    resetGradientSurface();
+    const header = document.querySelector('.iv-v-header');
+    const shell = header?.querySelector('.iv-nav-shell');
+    const main = document.querySelector('#MainContent');
+    if (!header || !shell || !main) {
+      backgroundResize?.disconnect();
+      observedShell = observedSurface = null;
+      return;
+    }
+    const first = Array.from(main.children).find((el) => el.matches('.shopify-section') && !el.hidden && el.getBoundingClientRect().height > 0);
+    const candidates = first ? [
+      ...first.querySelectorAll(':scope > .iv-v, :scope > .section-background, :scope > .section'),
+      first
+    ] : [];
+    const shellRect = shell.getBoundingClientRect();
+    const fullWidth = (el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.height > 0 && rect.width >= shellRect.width - 3 && getComputedStyle(el).visibility !== 'hidden';
+    };
+    const surface = candidates.find((el) => {
+      if (!fullWidth(el)) return false;
+      const style = getComputedStyle(el);
+      return gradientOnly(style.backgroundImage) || !isTransparent(style.backgroundColor);
+    });
+    const source = surface ? getComputedStyle(surface) : null;
+    const colors = [source?.backgroundColor, getComputedStyle(main).backgroundColor, main.parentElement && getComputedStyle(main.parentElement).backgroundColor, getComputedStyle(document.body).backgroundColor];
+    const color = colors.find((value) => !isTransparent(value)) || '#fffefa';
+    const image = source && gradientOnly(source.backgroundImage) ? source.backgroundImage : 'none';
+    header.style.setProperty('--iv-first-bg-color', color);
+    header.style.setProperty('--iv-first-bg-image', image);
+    header.style.removeProperty('--iv-first-bg-size');
+    if (surface && image !== 'none' && shellRect.height > 0) {
+      const defaultSize = source.backgroundSize.split(',').every((size) => /^auto(?: auto)?$/.test(size.trim()));
+      const defaultPosition = source.backgroundPosition.split(',').every((position) => position.trim() === '0% 0%');
+      if (defaultSize && defaultPosition) {
+        const height = (surface.getBoundingClientRect().height + shellRect.height) + 'px';
+        header.style.setProperty('--iv-first-bg-size', '100% ' + height);
+        surface.style.setProperty('--iv-first-gradient-height', height);
+        surface.style.setProperty('--iv-first-gradient-offset', shellRect.height + 'px');
+        surface.setAttribute('data-iv-header-gradient', '');
+        gradientSurface = surface;
+      }
+    }
+    if (backgroundResize && (observedSurface !== (surface || first) || observedShell !== shell)) {
+      backgroundResize.disconnect();
+      observedShell = shell;
+      observedSurface = surface || first;
+      backgroundResize.observe(shell);
+      if (observedSurface) backgroundResize.observe(observedSurface);
+    }
+  }
+  syncHeaderBackground();
+  window.addEventListener('resize', scheduleHeaderBackground, { passive: true });
+  window.addEventListener('pageshow', scheduleHeaderBackground);
+  document.fonts?.ready.then(scheduleHeaderBackground);
+  ['shopify:section:load', 'shopify:section:unload', 'shopify:section:reorder'].forEach((name) => {
+    document.addEventListener(name, scheduleHeaderBackground);
+  });
+
   // Keep the original header in layout and slide it away only on downward scroll.
   const scrollContainer = () => document.querySelector('#header-group')?.closest('.page-wrapper');
   const scrollPosition = () => Math.max(0, scrollContainer()?.scrollTop || 0, window.scrollY || 0, document.scrollingElement?.scrollTop || 0);

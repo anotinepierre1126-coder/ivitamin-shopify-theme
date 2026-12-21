@@ -470,9 +470,19 @@
   .iv-back-to-top { transition: none; }
 }
 
-/* Match the first section while at the top; retain the floating transparent header on scroll. */
-.iv-v-header:not(.is-scrolled) .iv-nav-shell { background: var(--iv-paper); }
-.page-wrapper:has(#MainContent > .shopify-section:first-child .iv-inner-radial) .iv-v-header:not(.is-scrolled) .iv-nav-shell { background: var(--iv-pale); }
+.iv-v-header:not(.is-scrolled) .iv-nav-shell {
+  background-color: var(--iv-first-bg-color, var(--iv-first-bg-fallback, var(--iv-paper)));
+  background-image: var(--iv-first-bg-image, none);
+  background-size: var(--iv-first-bg-size, auto);
+  background-position: left top;
+  background-repeat: no-repeat;
+}
+.page-wrapper:has(#MainContent > .shopify-section:first-child .iv-inner-radial) .iv-v-header { --iv-first-bg-fallback: var(--iv-pale); }
+#MainContent [data-iv-header-gradient] {
+  background-size: 100% var(--iv-first-gradient-height) !important;
+  background-position: left calc(-1 * var(--iv-first-gradient-offset)) !important;
+  background-repeat: no-repeat !important;
+}
 /* Keep the hero's top margin within its own paper-colored section. */
 .iv-v.iv-region--hero { display: flow-root; }
 
