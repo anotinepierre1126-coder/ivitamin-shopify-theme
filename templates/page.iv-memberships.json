@@ -1,0 +1,203 @@
+{
+  "sections": {
+    "hero": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "hero",
+        "heading": "Perks of being an IVIP member",
+        "description": "<p>IVIP members enjoy preferential pricing, membership benefits and a supportive wellness community.</p>",
+        "kicker": "iVitamin Memberships",
+        "button_label": "Ask about membership",
+        "button_url": "/pages/contact",
+        "note": "<p>Annual savings available. Contact iVitamin for details.</p>"
+      }
+    },
+    "plans": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "plans",
+        "heading": "Special IVIP Monthly Pricing"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Base Performance",
+            "category": "Monthly membership",
+            "price": "$140/mo",
+            "body": "<ul><li>IRehydrate</li><li>IRecover</li></ul>",
+            "link_label": "Contact us to join",
+            "url": "/pages/contact"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Boost Performance",
+            "category": "Most popular",
+            "featured": true,
+            "price": "$180/mo",
+            "body": "<ul><li>IRegenerate</li><li>IRevitalize</li><li>IRejuvenate</li><li>IRevive</li><li>IRenew</li><li>IRelief</li></ul>",
+            "link_label": "Contact us to join",
+            "url": "/pages/contact"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Peak Performance Concierge",
+            "category": "Concierge",
+            "price": "$275/mo",
+            "body": "<ul><li>IWantItAll</li></ul>",
+            "link_label": "Contact us to join",
+            "url": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "compare": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "compare",
+        "heading": "Compare membership benefits",
+        "note": "<p>Annual paid-in-full savings up to $441. Guest passes require the member to accompany guests.</p>"
+      },
+      "blocks": {
+        "item0": {
+          "type": "benefit",
+          "settings": {
+            "title": "1 monthly IV",
+            "body": "<p>One drip monthly in your selected tier.</p>",
+            "base": true,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item1": {
+          "type": "benefit",
+          "settings": {
+            "title": "Special member rates",
+            "body": "<p>Additional drips and mobile services.</p>",
+            "base": true,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item2": {
+          "type": "benefit",
+          "settings": {
+            "title": "Up to 20% off boosters",
+            "body": "<p>Member pricing on boosters.</p>",
+            "base": true,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item3": {
+          "type": "benefit",
+          "settings": {
+            "title": "10% off IV Elite and supplements",
+            "body": "<p>Includes NAD+, Niagen and baseline testing.</p>",
+            "base": true,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item4": {
+          "type": "benefit",
+          "settings": {
+            "title": "6 annual guest passes",
+            "body": "<p>A complimentary IRehydrate IV for each guest; member must accompany them.</p>",
+            "base": true,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item5": {
+          "type": "benefit",
+          "settings": {
+            "title": "15% annual paid-in-full discount",
+            "body": "<p>Available when membership is paid annually.</p>",
+            "base": true,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item6": {
+          "type": "benefit",
+          "settings": {
+            "title": "Monthly non-premium booster",
+            "body": "<p>One included booster each month.</p>",
+            "base": false,
+            "boost": true,
+            "peak": true
+          }
+        },
+        "item7": {
+          "type": "benefit",
+          "settings": {
+            "title": "Red light or compression",
+            "body": "<p>Available with each drip visit.</p>",
+            "base": false,
+            "boost": false,
+            "peak": true
+          }
+        },
+        "item8": {
+          "type": "benefit",
+          "settings": {
+            "title": "Monthly booster of choice",
+            "body": "<p>Premium options included.</p>",
+            "base": false,
+            "boost": false,
+            "peak": true
+          }
+        },
+        "item9": {
+          "type": "benefit",
+          "settings": {
+            "title": "Mobile drip credit",
+            "body": "<p>Use the monthly drip for a mobile visit.</p>",
+            "base": false,
+            "boost": false,
+            "peak": true
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7",
+        "item8",
+        "item9"
+      ]
+    },
+    "experience": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "cta",
+        "heading": "The membership experience",
+        "description": "<p>iVitamin’s team works with members to support their wellness goals.</p>",
+        "button_label": "Contact us about membership",
+        "button_url": "/pages/contact",
+        "note": "<p>Membership enrollment and questions are handled by iVitamin. Prices and terms are those displayed on the original membership page.</p>"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "plans",
+    "compare",
+    "experience"
+  ]
+}

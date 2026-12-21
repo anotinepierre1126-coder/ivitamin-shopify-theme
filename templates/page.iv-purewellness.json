@@ -1,0 +1,156 @@
+{
+  "sections": {
+    "hero": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "hero",
+        "heading": "Pure Wellness",
+        "description": "<p>Health, beauty, community news and wellness articles from iVitamin.</p>",
+        "kicker": "Pure Wellness Blog",
+        "image": "shopify://shop_images/iv-about-micro.jpg"
+      }
+    },
+    "journal": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "journal",
+        "heading": "Latest articles"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Micronutrient Testing Blog",
+            "category": "Health",
+            "body": "<p>An introduction to micronutrient testing.</p>",
+            "image": "shopify://shop_images/iv-about-micro.jpg",
+            "meta": "January 4, 2024 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/micronutrient-testing-blog/",
+            "link_label": "Read article"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "What is NAD+?",
+            "category": "Health",
+            "body": "<p>Learn about nicotinamide adenine dinucleotide.</p>",
+            "image": "shopify://shop_images/iv-about-nad.png",
+            "meta": "June 1, 2023 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/what-is-nad/",
+            "link_label": "Read article"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "EMFACE The Noninvasive Face Lift",
+            "category": "Beauty",
+            "body": "<p>An overview of EMFACE at iVitamin Austin.</p>",
+            "image": "shopify://shop_images/iv-about-emface.jpg",
+            "meta": "May 30, 2023 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/emface-the-noninvasive-face-lift/",
+            "link_label": "Read article"
+          }
+        },
+        "item3": {
+          "type": "card",
+          "settings": {
+            "title": "IVitamin CEO on the cover of Austin Fit Magazine",
+            "category": "PR",
+            "body": "<p>Jordan Cobb featured on Austin Fit Magazine’s cover.</p>",
+            "image": "shopify://shop_images/iv-about-austin-fit.jpg",
+            "meta": "May 1, 2023 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/ivitamin-ceo-on-the-cover-of-austin-fit-magazine/",
+            "link_label": "Read article"
+          }
+        },
+        "item4": {
+          "type": "card",
+          "settings": {
+            "title": "IVitamin at mackjackmcconaughey 2023",
+            "category": "PR",
+            "body": "<p>iVitamin sponsorship at the Austin events.</p>",
+            "image": "shopify://shop_images/iv-about-mjm.jpg",
+            "meta": "April 27, 2023 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/ivitamin-at-mackjackmcconaughey-2023/",
+            "link_label": "Read article"
+          }
+        },
+        "item5": {
+          "type": "card",
+          "settings": {
+            "title": "What is Glutathione?",
+            "category": "Health",
+            "body": "<p>An article introducing glutathione.</p>",
+            "image": "shopify://shop_images/iv-about-glutathione.jpg",
+            "meta": "September 13, 2022 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/what-is-glutathione/",
+            "link_label": "Read article"
+          }
+        },
+        "item6": {
+          "type": "card",
+          "settings": {
+            "title": "What Is MIC?",
+            "category": "Health",
+            "body": "<p>Learn about methionine, inositol and choline.</p>",
+            "image": "shopify://shop_images/iv-about-mic.jpg",
+            "meta": "July 13, 2022 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/what-is-mic/",
+            "link_label": "Read article"
+          }
+        },
+        "item7": {
+          "type": "card",
+          "settings": {
+            "title": "What is Emsculpt Neo®?",
+            "category": "Health",
+            "body": "<p>An introduction to the Emsculpt Neo device.</p>",
+            "image": "shopify://shop_images/iv-about-emsculpt.jpg",
+            "meta": "June 1, 2022 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/what-is-emsculpt-neo/",
+            "link_label": "Read article"
+          }
+        },
+        "item8": {
+          "type": "card",
+          "settings": {
+            "title": "What is Vitamin D3?",
+            "category": "Health",
+            "body": "<p>An introduction to vitamin D3.</p>",
+            "image": "shopify://shop_images/iv-about-d3.jpg",
+            "meta": "June 1, 2022 · Jordan Cobb",
+            "url": "https://ivitamintherapy.com/what-is-vitamin-d3/",
+            "link_label": "Read article"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7",
+        "item8"
+      ]
+    },
+    "archive": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "cta",
+        "heading": "Pure Wellness — All Articles",
+        "button_label": "Explore the full original archive",
+        "button_url": "https://ivitamintherapy.com/purewellness/"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "journal",
+    "archive"
+  ]
+}

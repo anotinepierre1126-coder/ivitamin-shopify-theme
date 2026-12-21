@@ -1,0 +1,174 @@
+{
+  "sections": {
+    "hero": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "hero",
+        "heading": "Meet Our Team",
+        "description": "<p>Founded by licensed pharmacist Jana Gavin and wellness business strategist Jordan Cobb, iVitamin brings together 50 years of healthcare and business experience. The team serves Austin through two lounges, mobile IV services and corporate events across Central Texas.</p>",
+        "kicker": "About iVitamin",
+        "image": "shopify://shop_images/ivitamin-vercel-hero-team.png"
+      }
+    },
+    "founders": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "founders",
+        "heading": "Meet Our Founders"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Jana Gavin",
+            "category": "Founding Member · CMO",
+            "body": "<p>Licensed pharmacist with 16 years of healthcare experience across pharmaceutical sales, pharmacy ownership and operations, with a focus on wellness.</p>",
+            "image": "shopify://shop_images/iv-about-jana.jpg",
+            "details_label": "Q & A with Jana",
+            "details": "<p>Healthy living: prioritizes eight or more hours of sleep and moderation.</p><p>On the go: phone charger, lip gloss, lotion and baby wipes.</p><p>Favorite afternoon snack: unsalted nuts.</p>"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Jordan Cobb",
+            "category": "Founding Member · CEO",
+            "body": "<p>Jordan brings 16 years in health and wellness, with medical-device training and a background in sales, business and business administration.</p>",
+            "image": "shopify://shop_images/iv-about-jordan.jpg",
+            "details_label": "Q & A with Jordan",
+            "details": "<p>Healthy living: considers an active lifestyle and balanced eating important.</p><p>On the go: Larabar, phone and lip gloss.</p><p>Favorite afternoon snack: almonds and cashews.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1"
+      ]
+    },
+    "staff": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "team",
+        "heading": "Meet the care team"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Dr. Screven Edgerton",
+            "category": "Medical Director",
+            "body": "<p>Board-certified physician practicing in Austin since 2005; owner and physician at Premier Health and Wellness.</p>",
+            "image": "shopify://shop_images/iv-about-screven.jpg",
+            "url": "https://ivitamintherapy.com/dt_team/dr-screven-t-edgerton-m-d/",
+            "link_label": "View details"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Kourtlyn James",
+            "category": "Office Manager",
+            "body": "<p>Originally from Amarillo, Texas, Kourtlyn graduated from Texas Tech University in marketing and management.</p>",
+            "image": "shopify://shop_images/iv-about-kourtlyn.jpg",
+            "url": "https://ivitamintherapy.com/dt_team/kourtlyn-james/",
+            "link_label": "View details"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Courtney (CoCo) Jackson",
+            "category": "FNP-C Provider · South Congress",
+            "body": "<p>Originally from Pittsburgh, Pennsylvania, Courtney studied nursing at Kent State.</p>",
+            "image": "shopify://shop_images/iv-about-courtney.jpg",
+            "url": "https://ivitamintherapy.com/dt_team/courtney-coco-jackson/",
+            "link_label": "View details"
+          }
+        },
+        "item3": {
+          "type": "card",
+          "settings": {
+            "title": "Bailey Leach",
+            "category": "RN · Lead IVS, Congress",
+            "body": "<p>Bailey was born and raised in Austin.</p>",
+            "image": "shopify://shop_images/iv-about-bailey.webp",
+            "url": "https://ivitamintherapy.com/dt_team/bailey-leach/",
+            "link_label": "View details"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "difference": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "steps",
+        "heading": "What Sets IVitamin Apart"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Medical integrity",
+            "category": null,
+            "body": "<p>Pharmacist-founded and led, supported by nurse practitioners, paramedics and a physician medical director.</p>"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Proprietary formulations",
+            "category": null,
+            "body": "<p>Nine pharmacist-crafted IV cocktails and personalized care options, including nutrient testing.</p>"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Mobile & corporate care",
+            "category": null,
+            "body": "<p>From lounge visits to mobile bookings and corporate wellness events across Central Texas.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "franchise": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "cta",
+        "heading": "IVitamin+ — The fractional franchise model",
+        "description": "<p>An opportunity for wellness business owners to add IV hydration services to existing practices, with training, clinical protocols, operations and marketing support.</p>",
+        "button_label": "Explore franchise opportunities",
+        "button_url": "/pages/franchise"
+      }
+    },
+    "community": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "steps",
+        "heading": "Ambassador Program",
+        "description": "<p>iVitamin’s Wellness Warriors prioritize an active lifestyle and giving back to the community.</p>",
+        "button_label": "Contact us",
+        "button_url": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "founders",
+    "staff",
+    "difference",
+    "franchise",
+    "community"
+  ]
+}

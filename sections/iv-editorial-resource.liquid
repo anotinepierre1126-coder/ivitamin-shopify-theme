@@ -1,0 +1,336 @@
+{% assign s = section.settings %}
+<section class="iv-v iv-resource iv-resource--{{ s.layout }}" data-iv-resource="{{ section.id }}">
+  <div class="iv-resource-wrap">
+    {% if s.heading != blank or s.kicker != blank %}
+    <header class="iv-resource-title">
+      {% if s.kicker != blank %}<p class="iv-resource-kicker">{{ s.kicker | escape }}</p>{% endif %}
+      {% if s.layout == 'hero' %}<h1>{{ s.heading | escape }}</h1>{% else %}<h2>{{ s.heading | escape }}</h2>{% endif %}
+      {% if s.description != blank %}<div class="iv-resource-intro">{{ s.description }}</div>{% endif %}
+      {% if s.button_label != blank and s.button_url != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.button_url }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </header>
+    {% endif %}
+    {% case s.layout %}
+    {% when 'hero' %}
+      {% if s.image != blank %}
+        <div class="iv-resource-hero-image">{{ s.image | image_url: width: 1500 | image_tag: widths: '480, 760, 1100, 1500', sizes: '(min-width: 1000px) 48vw, 95vw', loading: 'eager' }}</div>
+      {% endif %}
+    {% when 'compare' %}
+      <div class="iv-resource-table" tabindex="0" role="region" aria-label="{{ s.heading | escape }}">
+        <table><thead><tr><th scope="col">Benefit</th><th scope="col">Base Performance</th><th scope="col">Boost Performance</th><th scope="col">Peak Performance Concierge</th></tr></thead>
+        <tbody>{% for block in section.blocks %}<tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.title | escape }}{% if block.settings.body != blank %}<div class="iv-resource-table-detail">{{ block.settings.body }}</div>{% endif %}</th>
+        <td>{% if block.settings.base %}<span aria-label="Included">✓</span>{% else %}<span aria-label="Not included">—</span>{% endif %}</td>
+        <td>{% if block.settings.boost %}<span aria-label="Included">✓</span>{% else %}<span aria-label="Not included">—</span>{% endif %}</td>
+        <td>{% if block.settings.peak %}<span aria-label="Included">✓</span>{% else %}<span aria-label="Not included">—</span>{% endif %}</td></tr>{% endfor %}</tbody></table>
+      </div>
+    {% when 'cta' %}
+      {% if s.image != blank %}<div class="iv-resource-cta-image">{{ s.image | image_url: width: 1000 | image_tag: widths: '400, 700, 1000', sizes: '(min-width: 900px) 36vw, 90vw', loading: 'lazy' }}</div>{% endif %}
+    {% else %}
+      {% if s.layout == 'journal' %}
+        <div class="iv-resource-filters" role="group" aria-label="Filter wellness articles">
+          <button type="button" data-iv-filter="all" aria-pressed="true">All articles</button>
+          <button type="button" data-iv-filter="health" aria-pressed="false">Health</button>
+          <button type="button" data-iv-filter="beauty" aria-pressed="false">Beauty</button>
+          <button type="button" data-iv-filter="pr" aria-pressed="false">PR</button>
+        </div>
+      {% endif %}
+      <div class="iv-resource-grid">
+        {% for block in section.blocks %}
+          {% assign b = block.settings %}
+          <article class="iv-resource-card{% if b.featured %} iv-resource-card--featured{% endif %}" data-iv-category="{{ b.category | handleize }}" {{ block.shopify_attributes }}>
+            {% if b.image != blank %}
+              {% if b.url != blank %}<a class="iv-resource-media" href="{{ b.url }}" aria-label="{{ b.title | escape }}">{% else %}<div class="iv-resource-media">{% endif %}
+              {{ b.image | image_url: width: 900 | image_tag: widths: '280, 420, 640, 900', sizes: '(min-width: 1100px) 30vw, (min-width: 650px) 48vw, 94vw', loading: 'lazy', alt: b.title }}
+              {% if b.url != blank %}</a>{% else %}</div>{% endif %}
+            {% endif %}
+            <div class="iv-resource-card-body">
+              {% if b.category != blank or b.meta != blank %}<p class="iv-resource-kicker">{{ b.category | escape }}{% if b.category != blank and b.meta != blank %} · {% endif %}{{ b.meta | escape }}</p>{% endif %}
+              <h3>{{ b.title | escape }}</h3>
+              {% if b.price != blank %}<p class="iv-resource-price">{{ b.price | escape }}</p>{% endif %}
+              {% if b.body != blank %}<div class="iv-resource-body">{{ b.body }}</div>{% endif %}
+              {% if b.details != blank %}<details class="iv-resource-details"><summary>{{ b.details_label | default: 'Read more' | escape }}</summary><div>{{ b.details }}</div></details>{% endif %}
+              {% if b.url != blank and b.link_label != blank %}<a class="iv-resource-link" href="{{ b.url }}">{{ b.link_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endcase %}
+    {% if s.note != blank %}<div class="iv-resource-note">{{ s.note }}</div>{% endif %}
+  </div>
+</section>
+{% stylesheet %}
+.iv-resource { --iv-r-olive:#4b4a25; --iv-r-deep:#383719; --iv-r-cream:#eeefc9; --iv-r-paper:#fffefa; --iv-r-muted:#65634e; --iv-r-line:#deded0; --iv-r-wine:#572c37; color:var(--iv-r-olive); background:var(--iv-r-paper); padding:clamp(48px,6.3vw,100px) 0; }
+.iv-resource .iv-resource-wrap{width:min(1250px,calc(100% - 72px));margin:auto}
+.iv-resource .iv-resource-title{max-width:855px;margin:0 0 36px}
+.iv-resource .iv-resource-kicker{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:650;line-height:1.5;margin:0 0 14px;color:inherit}
+.iv-resource .iv-resource-title h1,.iv-resource .iv-resource-title h2{font-size:clamp(37px,5.25vw,74px);font-weight:500;letter-spacing:-.045em;line-height:1.04;margin:0 0 22px}
+.iv-resource .iv-resource-title h2{font-size:clamp(30px,4.2vw,57px)}
+.iv-resource .iv-resource-intro{font-size:clamp(16px,1.3vw,20px);line-height:1.6;max-width:68ch;color:var(--iv-r-muted)}
+.iv-resource .iv-resource-intro p{margin:0 0 14px}
+.iv-resource .iv-resource-title .iv-btn{margin-top:20px;display:inline-flex;align-items:center;gap:18px;text-decoration:none}
+.iv-resource--hero{background:#f8f7ed;padding:clamp(34px,4.3vw,72px) 0}
+.iv-resource--hero:has(.iv-resource-hero-image) .iv-resource-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center}
+.iv-resource--hero .iv-resource-title{margin:0;position:relative;padding:clamp(10px,3vw,36px) 0}
+.iv-resource-hero-image{overflow:hidden;border-radius:4px 36px 4px 36px;background:#e6e5d6;aspect-ratio:4/3}
+.iv-resource-hero-image img{width:100%;height:100%;display:block;object-fit:cover}
+.iv-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.iv-resource-card{min-width:0;background:var(--iv-r-paper);border:1px solid var(--iv-r-line);border-radius:6px 24px 6px 24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.iv-resource-card:hover{transform:translateY(-4px);border-color:#aaa786;box-shadow:0 15px 34px #3d3b1710}
+.iv-resource-card[hidden]{display:none!important}
+.iv-resource-media{display:block;aspect-ratio:4/3;overflow:hidden;background:#f2f0e5}
+.iv-resource-media img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+.iv-resource-card:hover .iv-resource-media img{transform:scale(1.035)}
+.iv-resource-card-body{padding:clamp(19px,2.5vw,30px);display:flex;align-items:flex-start;flex-direction:column;flex:1}
+.iv-resource-card h3{font-size:clamp(21px,2vw,30px);line-height:1.17;letter-spacing:-.025em;font-weight:500;margin:0 0 13px}
+.iv-resource-card .iv-resource-kicker{font-size:10px;color:var(--iv-r-muted);margin-bottom:12px}
+.iv-resource-body,.iv-resource-details{font-size:15px;line-height:1.7;color:var(--iv-r-muted);width:100%}
+.iv-resource-body p{margin:0 0 12px}
+.iv-resource-body ul{padding-left:18px;margin:5px 0 15px}
+.iv-resource-body li{margin:5px 0}
+.iv-resource-link{color:var(--iv-r-olive);font-weight:600;font-size:13px;text-decoration:none;border-bottom:1px solid currentColor;padding:5px 0;display:inline-flex;align-items:center;gap:12px;margin-top:auto}
+.iv-resource-link:hover{color:var(--iv-r-wine)}
+.iv-resource-details{border-top:1px solid var(--iv-r-line);margin:12px 0 6px}
+.iv-resource-details summary{cursor:pointer;padding:12px 0;font-weight:600;color:var(--iv-r-olive)}
+.iv-resource-details p{margin:0 0 12px}
+.iv-resource--founders .iv-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.iv-resource--founders .iv-resource-media{aspect-ratio:1.4}
+.iv-resource--team .iv-resource-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.iv-resource--team .iv-resource-media{aspect-ratio:1}
+.iv-resource--team .iv-resource-card h3{font-size:22px}
+.iv-resource--plans{background:linear-gradient(135deg,#f8f7ed,#eeefc9 64%,#f8f3ea)}
+.iv-resource--plans .iv-resource-card{border-radius:18px;min-height:330px}
+.iv-resource--plans .iv-resource-card--featured{background:var(--iv-r-deep);color:var(--iv-r-paper);border-color:var(--iv-r-deep)}
+.iv-resource--plans .iv-resource-card--featured :is(.iv-resource-kicker,.iv-resource-body,.iv-resource-link){color:#f0efd9}
+.iv-resource-price{font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-.05em;margin:0 0 22px;font-weight:500}
+.iv-resource-table{overflow:auto;border:1px solid var(--iv-r-line);border-radius:14px}
+.iv-resource-table table{border-collapse:collapse;width:100%;min-width:650px;font-size:14px}
+.iv-resource-table th,.iv-resource-table td{padding:19px 18px;border-bottom:1px solid var(--iv-r-line);text-align:center;vertical-align:middle}
+.iv-resource-table th:first-child{text-align:left;width:43%}
+.iv-resource-table thead th{background:var(--iv-r-deep);color:var(--iv-r-paper);font-weight:500}
+.iv-resource-table tbody th{font-weight:550}
+.iv-resource-table td:nth-child(3){background:#f6f6e5}
+.iv-resource-table tr:last-child>*{border-bottom:0}
+.iv-resource-table-detail{font-size:12px;line-height:1.45;font-weight:400;color:var(--iv-r-muted);margin-top:6px}
+.iv-resource-table-detail p{margin:0}
+.iv-resource-table td span{font-size:18px}
+.iv-resource-note{max-width:850px;color:var(--iv-r-muted);font-size:14px;line-height:1.6;margin-top:26px}
+.iv-resource--press .iv-resource-media{aspect-ratio:4/3}
+.iv-resource--press .iv-resource-media img{object-fit:contain;background:#f5f3ea}
+.iv-resource--journal .iv-resource-media{aspect-ratio:16/10}
+.iv-resource-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.iv-resource-filters button{appearance:none;cursor:pointer;border:1px solid var(--iv-r-line);color:var(--iv-r-olive);background:transparent;border-radius:24px;padding:9px 19px;font-size:13px;font-family:inherit}
+.iv-resource-filters button[aria-pressed=true]{background:var(--iv-r-deep);color:var(--iv-r-paper);border-color:var(--iv-r-deep)}
+.iv-resource--steps{background:var(--iv-r-paper)}
+.iv-resource--steps .iv-resource-card{border-radius:0;border-width:0 1px 0 0;box-shadow:none;background:transparent}
+.iv-resource--steps .iv-resource-card:last-child{border:0}
+.iv-resource--steps .iv-resource-card:hover{transform:none}
+.iv-resource--cta{background:linear-gradient(126deg,var(--iv-r-deep),#595734);color:#fffefa}
+.iv-resource--cta .iv-resource-title{margin:0}
+.iv-resource--cta .iv-resource-title h2{color:#fffefa}
+.iv-resource--cta .iv-resource-intro,.iv-resource--cta .iv-resource-note{color:#f1efdc}
+.iv-resource--cta:has(.iv-resource-cta-image) .iv-resource-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.iv-resource-cta-image img{width:100%;max-height:650px;object-fit:contain;display:block}
+.iv-resource :is(a,button,summary,[tabindex]):focus-visible{outline:2px solid #a28848;outline-offset:4px}
+@media(max-width:989px){.iv-resource--team .iv-resource-grid,.iv-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.iv-resource--plans .iv-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.iv-resource--plans .iv-resource-card-body{padding:15px}}
+@media(max-width:649px){.iv-resource .iv-resource-wrap{width:calc(100% - 36px)}.iv-resource--hero:has(.iv-resource-hero-image) .iv-resource-wrap,.iv-resource--cta:has(.iv-resource-cta-image) .iv-resource-wrap,.iv-resource--founders .iv-resource-grid,.iv-resource--plans .iv-resource-grid,.iv-resource-grid{grid-template-columns:1fr;gap:16px}.iv-resource--team .iv-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.iv-resource--team .iv-resource-card-body{padding:14px}.iv-resource--team .iv-resource-card h3{font-size:18px}.iv-resource--steps .iv-resource-card{border-width:0 0 1px}.iv-resource--hero .iv-resource-title{padding:0}.iv-resource-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.iv-resource-card,.iv-resource-media img{transition:none!important}}
+{% endstylesheet %}
+{% javascript %}
+document.addEventListener('click',function(event){
+  const button=event.target instanceof Element ? event.target.closest('[data-iv-filter]') : null;
+  if(!button)return;
+  const section=button.closest('[data-iv-resource]');
+  if(!section)return;
+  const key=button.dataset.ivFilter;
+  section.querySelectorAll('[data-iv-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  section.querySelectorAll('[data-iv-category]').forEach(card=>{card.hidden=key!=='all'&&card.dataset.ivCategory!==key;});
+});
+{% endjavascript %}
+{% schema %}
+{
+  "name": "iVitamin editorial page",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "founders",
+          "label": "Founders"
+        },
+        {
+          "value": "team",
+          "label": "Team"
+        },
+        {
+          "value": "plans",
+          "label": "Plans"
+        },
+        {
+          "value": "compare",
+          "label": "Compare"
+        },
+        {
+          "value": "press",
+          "label": "Press"
+        },
+        {
+          "value": "journal",
+          "label": "Journal"
+        },
+        {
+          "value": "steps",
+          "label": "Steps"
+        },
+        {
+          "value": "cta",
+          "label": "Cta"
+        }
+      ],
+      "default": "hero"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Note"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Editorial card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "Category / role"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Date / byline"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price"
+        },
+        {
+          "type": "checkbox",
+          "id": "featured",
+          "label": "Featured",
+          "default": false
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "details_label",
+          "label": "Expandable label"
+        },
+        {
+          "type": "richtext",
+          "id": "details",
+          "label": "Expandable content"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "benefit",
+      "name": "Membership benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Benefit"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Details"
+        },
+        {
+          "type": "checkbox",
+          "id": "base",
+          "label": "Base",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "boost",
+          "label": "Boost",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "peak",
+          "label": "Peak",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "iVitamin editorial page"
+    }
+  ]
+}
+{% endschema %}

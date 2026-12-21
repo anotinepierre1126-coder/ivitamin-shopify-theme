@@ -1,0 +1,71 @@
+{
+  "sections": {
+    "hero": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "hero",
+        "heading": "Refer a Friend. Earn $10.",
+        "description": "<p>Earn $10 when your friend books an appointment and receives a service. Exclusions apply.</p>",
+        "kicker": "iVitamin Referral Program",
+        "button_label": "Download the iVitamin app",
+        "button_url": "https://ivitamintherapy.com/app",
+        "note": "<p>Download the official iVitamin app to use your referral code.</p>"
+      }
+    },
+    "steps": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "steps",
+        "heading": "How it works"
+      },
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "Download the iVitamin app",
+            "category": "Step 1",
+            "url": "https://ivitamintherapy.com/app",
+            "link_label": "Download now"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Open your account",
+            "category": "Step 2",
+            "body": "<p>In the app, select Account, then Referral.</p>"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Share your code",
+            "category": "Step 3",
+            "body": "<p>Share your referral code and check your earnings in the app.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ]
+    },
+    "cta": {
+      "type": "iv-editorial-resource",
+      "settings": {
+        "layout": "cta",
+        "heading": "Start earning",
+        "description": "<p>Use the official app to access your referral code and track qualifying referrals.</p>",
+        "button_label": "Get the iVitamin app",
+        "button_url": "https://ivitamintherapy.com/app",
+        "note": "<p>Earn $10 when your friend books an appointment and receives a service. Exclusions apply.</p>"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "steps",
+    "cta"
+  ]
+}
