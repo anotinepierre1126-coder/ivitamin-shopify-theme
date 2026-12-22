@@ -1,0 +1,46 @@
+{{ 'iv-service-catalog.css' | asset_url | stylesheet_tag }}
+{% assign category_count = 0 %}
+{% capture category_links %}
+  {% for tag in collection.all_tags %}
+    {% assign prefix = tag | slice: 0, 8 %}
+    {% if prefix == 'service:' %}
+      {% assign category_count = category_count | plus: 1 %}
+      {% assign label = tag | remove_first: 'service:' | strip %}
+      {% assign tag_handle = tag | handleize %}
+      <a href="{{ collection.url }}/{{ tag_handle }}"{% if current_tags contains tag %} aria-current="true"{% endif %}>{{ label | escape }}</a>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+<section class="iv-v iv-svc iv-svc-collection-grid">
+  <div class="iv-svc-wrap">
+    {% if category_count > 0 %}
+      <nav class="iv-svc-filters" aria-label="{{ 'ivitamin_service.categories' | t }}">
+        <a href="{{ collection.url }}"{% if current_tags == blank %} aria-current="true"{% endif %}>{{ 'ivitamin_service.all_services' | t }}</a>
+        {{ category_links }}
+      </nav>
+    {% endif %}
+    {% paginate collection.products by 12 %}
+      {% if collection.products_count > 0 %}
+        <div class="iv-svc-grid{% if collection.products_count == 1 %} iv-svc-grid--single{% endif %}">
+          {% for item in collection.products %}
+            {% render 'iv-service-card', item: item, booking_fallback: section.settings.booking_url %}
+          {% endfor %}
+        </div>
+        {% if paginate.pages > 1 %}
+          <nav class="iv-svc-pagination" aria-label="{{ 'ivitamin_service.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+        {% endif %}
+      {% else %}
+        <div class="iv-svc-empty"><p>{{ 'ivitamin_service.empty' | t }}</p>{% if current_tags != blank %}<a class="iv-svc-text-link" href="{{ collection.url }}">{{ 'ivitamin_service.all_services' | t }} <span aria-hidden="true">↗</span></a>{% endif %}</div>
+      {% endif %}
+    {% endpaginate %}
+    {% if section.settings.memberships_url != blank %}
+      <div class="iv-svc-membership" data-iv-reveal>
+        <div><p class="iv-svc-eyebrow">{{ 'ivitamin_service.ivip' | t }}</p><h2>{{ 'ivitamin_service.member_heading' | t }}</h2><p>{{ 'ivitamin_service.membership_intro' | t }}</p></div>
+        <a class="iv-svc-btn" href="{{ section.settings.memberships_url }}">{{ 'ivitamin_service.memberships' | t }} <span aria-hidden="true">↗</span></a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"iVitamin service catalog","enabled_on":{"templates":["collection"]},"settings":[{"type":"url","id":"booking_url","label":"General booking URL"},{"type":"url","id":"memberships_url","label":"Membership page URL"}],"presets":[{"name":"iVitamin service catalog"}]}
+{% endschema %}

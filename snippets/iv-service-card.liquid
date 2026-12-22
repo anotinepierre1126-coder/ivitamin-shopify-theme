@@ -1,0 +1,35 @@
+{% doc %}
+  Renders an editorial service card for a Shopify service product.
+  @param {product} item - Service product
+  @param {string} [booking_fallback] - General Zenoti booking link
+{% enddoc %}
+{% liquid
+  assign details = item.metafields.ivitamin
+  assign summary = details.service_summary.value | default: item.description | strip_html | truncate: 135
+  assign booking = details.booking_link.value | default: booking_fallback
+%}
+<article class="iv-svc-card" data-iv-reveal>
+  <a class="iv-svc-card-media" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
+    {% if item.featured_image != blank %}
+      {{ item.featured_image | image_url: width: 1000 | image_tag: widths: '360, 520, 760, 1000', sizes: '(min-width: 1000px) 32vw, (min-width: 650px) 48vw, 95vw', loading: 'lazy', alt: item.featured_image.alt }}
+    {% else %}
+      <div class="iv-svc-image-fallback"><span>{{ item.title | escape }}</span></div>
+    {% endif %}
+  </a>
+  <div class="iv-svc-card-body">
+    {% if item.type != blank %}<p class="iv-svc-eyebrow">{{ item.type | escape }}</p>{% endif %}
+    <h3><a href="{{ item.url }}">{{ item.title | escape }}</a></h3>
+    {% if summary != blank %}<p class="iv-svc-copy">{{ summary | escape }}</p>{% endif %}
+    {% if details.public_price.value != blank or details.duration.value != blank %}
+      <div class="iv-svc-card-meta">
+        {% if details.public_price.value != blank %}<strong>{{ details.public_price.value | escape }}</strong>{% endif %}
+        {% if details.duration.value != blank %}<span>{{ details.duration.value | escape }}</span>{% endif %}
+      </div>
+    {% endif %}
+    {% if details.member_price.value != blank %}<div class="iv-svc-member-rate">{{ details.member_price.value | escape }}</div>{% endif %}
+    <div class="iv-svc-card-actions">
+      <a class="iv-svc-text-link" href="{{ item.url }}">{{ 'ivitamin_service.explore' | t }} <span aria-hidden="true">↗</span></a>
+      {% if booking != blank %}<a class="iv-svc-small-btn" href="{{ booking | escape }}">{{ 'ivitamin_service.book_now' | t }} <span aria-hidden="true">↗</span></a>{% endif %}
+    </div>
+  </div>
+</article>

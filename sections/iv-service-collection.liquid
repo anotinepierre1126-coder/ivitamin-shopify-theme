@@ -1,0 +1,21 @@
+{{ 'iv-service-catalog.css' | asset_url | stylesheet_tag }}
+{% assign hero_photo = section.settings.image | default: collection.image %}
+<section class="iv-v iv-svc iv-svc-collection-hero">
+  <div class="iv-svc-wrap">
+    <nav class="iv-svc-crumbs" aria-label="{{ 'ivitamin_service.breadcrumbs' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'ivitamin_service.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ collection.title | escape }}</span>
+    </nav>
+    <div class="iv-svc-collection-heading{% if hero_photo != blank %} iv-svc-collection-heading--image{% endif %}">
+      <div data-iv-reveal>
+        <h1>{{ collection.title | escape }}</h1>
+        {% if collection.description != blank %}<div class="iv-svc-collection-intro">{{ collection.description }}</div>{% endif %}
+      </div>
+      {% if hero_photo != blank %}
+        <div class="iv-svc-collection-media" data-iv-reveal>{{ hero_photo | image_url: width: 1000 | image_tag: widths: '360, 560, 760, 1000', sizes: '(min-width: 900px) 40vw, 94vw', loading: 'eager', alt: hero_photo.alt }}</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"iVitamin collection hero","enabled_on":{"templates":["collection"]},"settings":[{"type":"image_picker","id":"image","label":"Optional collection image"}],"presets":[{"name":"iVitamin collection hero"}]}
+{% endschema %}

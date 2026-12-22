@@ -1,0 +1,34 @@
+{{ 'iv-service-catalog.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign catalog = section.settings.collection
+  if catalog == blank
+    for candidate in product.collections
+      if candidate.handle != 'frontpage'
+        assign catalog = candidate
+        break
+      endif
+    endfor
+  endif
+  assign shown = 0
+%}
+{% capture related_cards %}
+  {% if catalog != blank %}
+    {% for item in catalog.products limit: 20 %}
+      {% if item.id != product.id and shown < 3 and item.tags contains 'ivitamin-service' %}
+        {% render 'iv-service-card', item: item, booking_fallback: section.settings.booking_url %}
+        {% assign shown = shown | plus: 1 %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+{% endcapture %}
+{% if shown > 0 %}
+  <section class="iv-v iv-svc iv-svc-related">
+    <div class="iv-svc-wrap">
+      <div class="iv-svc-section-head"><h2>{{ 'ivitamin_service.related' | t }}</h2>{% if catalog != blank %}<a class="iv-svc-text-link" href="{{ catalog.url }}">{{ 'ivitamin_service.all_services' | t }} <span aria-hidden="true">↗</span></a>{% endif %}</div>
+      <div class="iv-svc-grid{% if shown == 1 %} iv-svc-grid--single{% endif %}">{{ related_cards }}</div>
+    </div>
+  </section>
+{% endif %}
+{% schema %}
+{"name":"iVitamin related services","enabled_on":{"templates":["product"]},"settings":[{"type":"collection","id":"collection","label":"Related collection"},{"type":"url","id":"booking_url","label":"General booking URL"}],"presets":[{"name":"iVitamin related services"}]}
+{% endschema %}

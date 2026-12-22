@@ -8,6 +8,32 @@
  * ------------------------------------------------------------
  */
 {
+  "ivitamin_service": {
+    "breadcrumbs": "Breadcrumbs",
+    "home": "Home",
+    "services": "Services",
+    "explore": "Explore service",
+    "book_now": "Book now",
+    "book_experience": "Book your experience",
+    "price": "Service price",
+    "duration": "Visit duration",
+    "member_rate": "IVIP member benefit",
+    "memberships": "Explore memberships",
+    "about": "About this service",
+    "expect": "What to expect",
+    "plan_visit": "Plan your visit",
+    "locations": "Available locations",
+    "ivip": "IVIP membership",
+    "member_heading": "Make wellness a part of your life.",
+    "check_member_terms": "Confirm eligibility and current terms when booking.",
+    "membership_intro": "Explore membership benefits and preferential pricing across eligible services.",
+    "faq": "Frequently asked questions",
+    "related": "Explore related services",
+    "all_services": "All services",
+    "categories": "Filter services by category",
+    "pagination": "Service catalog pages",
+    "empty": "No services are available in this collection yet."
+  },
   "iv_editorial": {
     "watch_video": "Watch the film",
     "founders_portrait": "AI-edited editorial portrait of the iVitamin founders",
@@ -408,4 +434,5 @@
     }
   }
 }
+
 

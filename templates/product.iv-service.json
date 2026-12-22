@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "hero": {"type": "iv-service-hero", "settings": {"booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services", "catalog_url": "/collections/wellness-services", "memberships_url": "/pages/memberships"}},
+    "details": {"type": "iv-service-information", "settings": {"booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services", "memberships_url": "/pages/memberships"}, "blocks": {
+      "suitability": {"type": "question", "settings": {"question": "How do I know if this service is right for me?", "answer": "<p>Discuss your health goals, medical history and any questions with a licensed provider before treatment. They can advise on suitability, risks and alternatives.</p>"}},
+      "booking": {"type": "question", "settings": {"question": "How do I book a visit?", "answer": "<p>Choose Book Your Experience to select an available location, service and appointment time in our booking system. Confirm the final price when booking.</p>"}},
+      "membership": {"type": "question", "settings": {"question": "Do members receive special pricing?", "answer": "<p>IVIP membership benefits vary by plan and service. Visit the membership page or confirm your eligibility with the iVitamin team.</p>"}}
+    }, "block_order": ["suitability", "booking", "membership"]},
+    "related": {"type": "iv-service-related", "settings": {"booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services", "collection": "wellness-services"}}
+  },
+  "order": ["hero", "details", "related"]
+}

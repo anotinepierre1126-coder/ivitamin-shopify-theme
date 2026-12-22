@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "hero": {"type": "iv-service-collection", "settings": {}},
+    "catalog": {"type": "iv-service-grid", "settings": {"booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services", "memberships_url": "/pages/memberships"}}
+  },
+  "order": ["hero", "catalog"]
+}

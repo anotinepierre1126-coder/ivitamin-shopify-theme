@@ -1,0 +1,50 @@
+{{ 'iv-service-catalog.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign details = product.metafields.ivitamin
+  assign hero_photo = section.settings.image | default: product.featured_image
+  assign booking = details.booking_link.value | default: section.settings.booking_url
+  assign summary = details.service_summary.value
+%}
+<section class="iv-v iv-svc iv-svc-hero">
+  <div class="iv-svc-wrap">
+    <nav class="iv-svc-crumbs" aria-label="{{ 'ivitamin_service.breadcrumbs' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'ivitamin_service.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      {% if section.settings.catalog_url != blank %}<a href="{{ section.settings.catalog_url }}">{{ 'ivitamin_service.services' | t }}</a><span aria-hidden="true">/</span>{% endif %}
+      <span aria-current="page">{{ product.title | escape }}</span>
+    </nav>
+    <div class="iv-svc-hero-grid">
+      <div class="iv-svc-hero-content" data-iv-reveal>
+        {% if product.type != blank %}<p class="iv-svc-eyebrow">{{ product.type | escape }}</p>{% endif %}
+        <h1>{{ product.title | escape }}</h1>
+        {% if summary != blank %}<p class="iv-svc-lead">{{ summary | escape }}</p>{% endif %}
+        <div class="iv-svc-facts">
+          {% if details.public_price.value != blank %}
+            <div><span>{{ 'ivitamin_service.price' | t }}</span><strong>{{ details.public_price.value | escape }}</strong></div>
+          {% endif %}
+          {% if details.duration.value != blank %}
+            <div><span>{{ 'ivitamin_service.duration' | t }}</span><strong>{{ details.duration.value | escape }}</strong></div>
+          {% endif %}
+          {% if details.member_price.value != blank %}
+            <div><span>{{ 'ivitamin_service.member_rate' | t }}</span><strong>{{ details.member_price.value | escape }}</strong></div>
+          {% endif %}
+        </div>
+        <div class="iv-svc-actions">
+          {% if booking != blank %}<a class="iv-svc-btn" href="{{ booking | escape }}">{{ 'ivitamin_service.book_experience' | t }} <span aria-hidden="true">↗</span></a>{% endif %}
+          {% if section.settings.memberships_url != blank %}<a class="iv-svc-btn iv-svc-btn--outline" href="{{ section.settings.memberships_url }}">{{ 'ivitamin_service.memberships' | t }} <span aria-hidden="true">↗</span></a>{% endif %}
+        </div>
+        {% if details.booking_note.value != blank %}<p class="iv-svc-note">{{ details.booking_note.value | escape }}</p>{% endif %}
+      </div>
+      <div class="iv-svc-hero-media" data-iv-reveal>
+        {% if hero_photo != blank %}
+          {{ hero_photo | image_url: width: 1600 | image_tag: widths: '480, 760, 1100, 1600', sizes: '(min-width: 900px) 48vw, 94vw', loading: 'eager', fetchpriority: 'high', alt: hero_photo.alt }}
+        {% else %}
+          <div class="iv-svc-image-fallback"><span>{{ product.title | escape }}</span></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"iVitamin service hero","enabled_on":{"templates":["product"]},"settings":[{"type":"image_picker","id":"image","label":"Optional hero image"},{"type":"url","id":"booking_url","label":"General booking URL"},{"type":"url","id":"catalog_url","label":"Service collection URL"},{"type":"url","id":"memberships_url","label":"Membership page URL"}],"presets":[{"name":"iVitamin service hero"}]}
+{% endschema %}

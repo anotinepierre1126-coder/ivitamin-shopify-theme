@@ -1,0 +1,65 @@
+{{ 'iv-service-catalog.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign details = product.metafields.ivitamin
+  assign booking = details.booking_link.value | default: section.settings.booking_url
+  assign service_locations = details.service_locations.value
+%}
+<section class="iv-v iv-svc iv-svc-info">
+  <div class="iv-svc-wrap">
+    <div class="iv-svc-info-grid">
+      <div class="iv-svc-prose" data-iv-reveal>
+        {% if product.description != blank %}
+          <h2>{{ 'ivitamin_service.about' | t }}</h2>
+          <div class="iv-svc-rte">{{ product.description }}</div>
+        {% endif %}
+        {% if details.what_to_expect.value != blank %}
+          <h2>{{ 'ivitamin_service.expect' | t }}</h2>
+          <div class="iv-svc-rte">{{ details.what_to_expect | metafield_tag }}</div>
+        {% endif %}
+      </div>
+      <aside class="iv-svc-reserve" data-iv-reveal>
+        <h2>{{ 'ivitamin_service.plan_visit' | t }}</h2>
+        {% if service_locations != blank %}
+          <h3>{{ 'ivitamin_service.locations' | t }}</h3>
+          <ul class="iv-svc-location-list">
+            {% for location in service_locations %}
+              <li>{{ location | escape }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {% if details.public_price.value != blank %}<p class="iv-svc-reserve-price">{{ details.public_price.value | escape }}</p>{% endif %}
+        {% if details.duration.value != blank %}<p class="iv-svc-note">{{ details.duration.value | escape }}</p>{% endif %}
+        {% if booking != blank %}<a class="iv-svc-btn" href="{{ booking | escape }}">{{ 'ivitamin_service.book_experience' | t }} <span aria-hidden="true">↗</span></a>{% endif %}
+        {% if details.booking_note.value != blank %}<p class="iv-svc-note">{{ details.booking_note.value | escape }}</p>{% endif %}
+      </aside>
+    </div>
+    {% if section.settings.memberships_url != blank %}
+      <div class="iv-svc-membership" data-iv-reveal>
+        <div>
+          <p class="iv-svc-eyebrow">{{ 'ivitamin_service.ivip' | t }}</p>
+          <h2>{{ 'ivitamin_service.member_heading' | t }}</h2>
+          {% if details.member_price.value != blank %}<p>{{ details.member_price.value | escape }}. {{ 'ivitamin_service.check_member_terms' | t }}</p>{% else %}<p>{{ 'ivitamin_service.membership_intro' | t }}</p>{% endif %}
+        </div>
+        <a class="iv-svc-btn" href="{{ section.settings.memberships_url }}">{{ 'ivitamin_service.memberships' | t }} <span aria-hidden="true">↗</span></a>
+      </div>
+    {% endif %}
+    {% if section.blocks.size > 0 %}
+      <div class="iv-svc-faq">
+        <h2 data-iv-reveal>{{ 'ivitamin_service.faq' | t }}</h2>
+        <div>
+          {% for block in section.blocks %}
+            {% if block.settings.question != blank and block.settings.answer != blank %}
+              <details class="iv-svc-faq-item" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.question | escape }}<span aria-hidden="true">+</span></summary>
+                <div class="iv-svc-rte">{{ block.settings.answer }}</div>
+              </details>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{"name":"iVitamin service details","enabled_on":{"templates":["product"]},"settings":[{"type":"url","id":"booking_url","label":"General booking URL"},{"type":"url","id":"memberships_url","label":"Membership page URL"}],"blocks":[{"type":"question","name":"FAQ","settings":[{"type":"text","id":"question","label":"Question"},{"type":"richtext","id":"answer","label":"Answer"}]}],"presets":[{"name":"iVitamin service details"}]}
+{% endschema %}
