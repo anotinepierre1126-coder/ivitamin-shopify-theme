@@ -8,12 +8,16 @@
         <h2>{{ s.heading | escape }}{% if s.accent != blank %} <em>{{ s.accent | escape }}</em>{% endif %}</h2>
         {% if s.body != blank %}<p class="iv-lead">{{ s.body | escape }}</p>{% endif %}
       </div>
-      <iv-card-rail class="iv-rail" data-prev="{{ 'iv_editorial.previous' | t | escape }}" data-next="{{ 'iv_editorial.next' | t | escape }}">
-        <div class="iv-rail-track iv-story-rail" data-iv-track role="group" aria-label="{{ s.heading | escape }}">
+      {% if s.cards_grid %}
+        {% assign card_sizes = '(max-width: 540px) 95vw, (max-width: 1023px) 46vw, 23vw' %}
+      {% else %}
+        {% assign card_sizes = '(max-width: 740px) 80vw, (max-width: 1023px) 44vw, 30vw' %}
+      {% endif %}
+      {% capture cards_content %}
           {% for block in section.blocks %}
             <article class="iv-story-card" {{ block.shopify_attributes }}>
               {% if block.settings.image != blank %}
-                <div class="iv-story-card-media">{{ block.settings.image | image_url: width: 800 | image_tag: widths: '320, 480, 640, 800', sizes: '(max-width: 740px) 80vw, (max-width: 1023px) 44vw, 30vw', loading: 'lazy', alt: block.settings.title }}</div>
+                <div class="iv-story-card-media">{{ block.settings.image | image_url: width: 800 | image_tag: widths: '320, 480, 640, 800', sizes: card_sizes, loading: 'lazy', alt: block.settings.title }}</div>
               {% endif %}
               <div class="iv-story-card-content">
                 {% if block.settings.tag != blank %}<p class="iv-kicker">{{ block.settings.tag | escape }}</p>{% endif %}
@@ -23,8 +27,15 @@
               </div>
             </article>
           {% endfor %}
-        </div>
+      {% endcapture %}
+      {% if s.cards_grid %}
+        <div class="iv-story-grid" role="group" aria-label="{{ s.heading | escape }}">{{ cards_content }}</div>
+      {% else %}
+      <iv-card-rail class="iv-rail" data-prev="{{ 'iv_editorial.previous' | t | escape }}" data-next="{{ 'iv_editorial.next' | t | escape }}">
+        <div class="iv-rail-track iv-story-rail" data-iv-track role="group" aria-label="{{ s.heading | escape }}">{{ cards_content }}</div>
       </iv-card-rail>
+      {% endif %}
+
       {% if s.url != blank and s.cta != blank %}<div class="iv-story-end"><a class="iv-btn" href="{{ s.url }}">{{ s.cta | escape }} <span aria-hidden="true">↗</span></a></div>{% endif %}
     {% else %}
       <div class="iv-story-panel{% if s.image_first %} iv-story-panel--reverse{% endif %}">
@@ -77,6 +88,7 @@
   "name": "iVitamin editorial",
   "settings": [
     {"type":"select","id":"kind","label":"Layout","default":"split","options":[{"value":"split","label":"Editorial split"},{"value":"benefits","label":"Expandable benefit topics"},{"value":"cards","label":"Sliding cards"}]},
+    {"type":"checkbox","id":"cards_grid","label":"Show cards in a grid","default":false,"info":"Applies to the card layout only."},
     {"type":"select","id":"tone","label":"Color palette","default":"paper","options":[{"value":"paper","label":"Warm ivory"},{"value":"olive","label":"Olive gradient"},{"value":"lemon","label":"Soft lemon gradient"},{"value":"wine","label":"Burgundy gradient"}]},
     {"type":"checkbox","id":"image_first","label":"Image on left","default":false},
     {"type":"text","id":"anchor","label":"Section anchor"},
