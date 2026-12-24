@@ -707,6 +707,7 @@
       "type": "iv-v-feature",
       "settings": {
         "kind": "cards",
+        "cards_grid": true,
         "tone": "lemon",
         "kicker": "IV Elite services",
         "heading": "A deeper approach",
