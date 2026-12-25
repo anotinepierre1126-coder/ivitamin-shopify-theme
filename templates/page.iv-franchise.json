@@ -21,7 +21,7 @@
         "secondary_label": "Explore the opportunity",
         "secondary_href": "#iv-fr-resources",
         "note": "The original program materials identify $50,000 per month in additional revenue as a growth target, not a promise of individual results.",
-        "image": "shopify://shop_images/iv-fr-hero-original.png"
+        "image": "shopify://shop_images/iv-fr-checklist.webp"
       },
       "blocks": {
         "item1": {
@@ -69,7 +69,7 @@
           "settings": {
             "title": "The iVitamin fitness checklist",
             "text": "Assess whether your practice is positioned for the fractional franchise program. The checklist is available through iVitamin’s existing download form.",
-            "image": "shopify://shop_images/iv-fr-checklist.webp",
+            "image": "shopify://shop_images/iv-fr-hero-original.png",
             "label": "Get the fitness checklist",
             "href": "https://ivitamintherapy.com/franchise/#:~:text=Download%20our%20IVitamin%20Fitness%20Checklist",
             "new_tab": true
