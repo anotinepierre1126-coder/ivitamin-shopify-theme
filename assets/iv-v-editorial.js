@@ -112,6 +112,24 @@
       if (!drop.matches(':hover') && !drop.querySelector(':focus-visible')) closeDrop(drop);
     }, 180));
   });
+  // Desktop category hover opens one native disclosure; touch and keyboard use summary.
+  const subgroupSummary = '.iv-v-header .iv-desktop-nav .iv-multi-menu .iv-menu-subgroup > summary';
+  document.addEventListener('pointerover', (event) => {
+    if (!desktopMenu.matches || event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+    const summary = event.target.closest(subgroupSummary);
+    if (!summary || (event.relatedTarget instanceof Node && summary.contains(event.relatedTarget))) return;
+    const group = summary.parentElement;
+    group.closest('.iv-menu-children')?.querySelectorAll('.iv-menu-subgroup[open]').forEach((other) => {
+      if (other !== group) other.open = false;
+    });
+    group.open = true;
+  });
+  document.addEventListener('click', (event) => {
+    if (!desktopMenu.matches || event.detail === 0 || (event.pointerType && event.pointerType !== 'mouse') || !(event.target instanceof Element)) return;
+    const summary = event.target.closest(subgroupSummary);
+    if (summary?.parentElement.open) event.preventDefault();
+  }, true);
+
   // The first mouse click on an already hover-open menu keeps it open.
   // Subsequent clicks, keyboard activation, and touch use the native toggle.
   document.addEventListener('click', (event) => {
