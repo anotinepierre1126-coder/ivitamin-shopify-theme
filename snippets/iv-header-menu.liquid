@@ -9,7 +9,15 @@
 {% capture chevron %}<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>{% endcapture %}
 {% for link in menu.links %}
   {% if link.links != blank %}
-    <details class="{{ dropdown_class }}">
+    {% assign has_subgroups = false %}
+    {% for child in link.links %}
+      {% if child.links != blank %}
+        {% assign has_subgroups = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    {% assign subgroup_name = 'iv-menu-subgroup-' | append: mode | append: '-' | append: forloop.index %}
+    <details class="{{ dropdown_class }}{% if has_subgroups %} iv-multi-menu{% endif %}">
       <summary>{{ link.title | escape }} {{ chevron }}</summary>
       <ul class="iv-menu-children" role="list">
         {% if link.url != blank and link.url != '#' and link.url != '/#' %}
@@ -17,17 +25,22 @@
         {% endif %}
         {% for child in link.links %}
           <li>
-            {% if child.url != blank and child.url != '#' and child.url != '/#' %}
+            {% if child.links != blank %}
+              <details class="iv-menu-subgroup" name="{{ subgroup_name | escape }}"{% if mode == 'desktop' and forloop.first %} open{% endif %}>
+                <summary><span>{{ child.title | escape }}</span>{{ chevron }}</summary>
+                <ul class="iv-subgroup-links" role="list">
+                  {% if child.url != blank and child.url != '#' and child.url != '/#' %}
+                    <li><a href="{{ child.url | escape }}"{% if child.current %} aria-current="page"{% endif %}>View all {{ child.title | escape }}</a></li>
+                  {% endif %}
+                  {% for grandchild in child.links %}
+                    <li><a href="{{ grandchild.url | escape }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              </details>
+            {% elsif child.url != blank and child.url != '#' and child.url != '/#' %}
               <a href="{{ child.url | escape }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
             {% else %}
               <span class="iv-menu-group">{{ child.title | escape }}</span>
-            {% endif %}
-            {% if child.links != blank %}
-              <ul class="iv-nested-links" role="list">
-                {% for grandchild in child.links %}
-                  <li><a href="{{ grandchild.url | escape }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
-                {% endfor %}
-              </ul>
             {% endif %}
           </li>
         {% endfor %}
@@ -37,4 +50,3 @@
     <a class="{{ row_class }}" href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
   {% endif %}
 {% endfor %}
-
