@@ -203,17 +203,20 @@
 @media (max-width: 950px) { .iv-fr .iv-fr-apply-grid { grid-template-columns: minmax(0,1fr); gap: 26px; } }
 @media (max-width: 540px) { .iv-fr .iv-fr-field-grid { grid-template-columns: minmax(0,1fr); gap: 14px; } .iv-fr .iv-fr-application-form { gap: 19px; scroll-margin-top: 84px; } }
 
-/* Keep the original franchise clinic photograph and circular composition. */
-.iv-fr-hero-media:has(img[src*="iv-fr-hero-original"]) {
+/* Preserve the authentic NB Cryo team photo and its circular frame. */
+.iv-fr-hero-media:has(img[src*="iv-fr-checklist"]) {
   background: radial-gradient(circle at 50% 45%, #fffefa 0%, #f8f7ea 58%, #e7e5ca 100%);
   border: 1px solid #dedcc6;
 }
-.iv-fr-hero-media:has(img[src*="iv-fr-hero-original"])::after { display: none; }
-.iv-fr-hero-media img[src*="iv-fr-hero-original"] {
+.iv-fr-hero-media:has(img[src*="iv-fr-checklist"])::after { display: none; }
+.iv-fr-hero-media img[src*="iv-fr-checklist"] {
   object-fit: contain;
   object-position: center;
-  scale: 1.42;
+  scale: 1.035;
 }
 @media (max-width: 680px) {
-  .iv-fr-hero-media:has(img[src*="iv-fr-hero-original"]) { aspect-ratio: 1.12; }
+  .iv-fr-hero-media:has(img[src*="iv-fr-checklist"]) { aspect-ratio: 1.12; }
 }
+
+/* Make the original lounge photo legible within its new checklist card. */
+.iv-fr-resource:first-child .iv-fr-resource-media img[src*="iv-fr-hero-original"] { scale: 1.42; }
