@@ -319,13 +319,12 @@
         "secondary_label": "Explore the online IV training alternative",
         "secondary_href": "https://vitaiv101.com/",
         "card_title": "Franchise application",
-        "card_text": "Prepare the business information below, then complete the existing iVitamin+ application. This keeps your inquiry connected to the original franchise team.",
-        "form_fields": "Full name\nPhone number\nEmail address\nBusiness name and location\nYears in business\nGross revenue\nAverage monthly patients\nLicensing and staffing information\nReferral source\nQualification and consent confirmations",
-        "button_label": "Open the franchise application",
-        "button_href": "https://ivitamintherapy.com/franchise/#form",
-        "note": "You’ll continue on the original iVitamin application form, which includes its privacy notice and communications consent. No application information is collected on this Shopify page.",
+        "card_text": "Complete the application below to help our franchise team learn about your business and review your eligibility.",
+        "button_label": "Submit franchise application",
+        "note": "Please provide business information only. Do not include patient names, medical records or other individual health information.",
         "social_label": "Follow iVitamin+ on Instagram",
-        "social_href": "https://www.instagram.com/ivitaminatx.plus/"
+        "social_href": "https://www.instagram.com/ivitaminatx.plus/",
+        "privacy_href": "https://ivitamintherapy.com/privacy-policy/"
       },
       "blocks": {
         "item1": {

@@ -144,13 +144,77 @@
           <div class="iv-fr-apply-card" data-iv-reveal>
             {% if s.card_title != blank %}<h3>{{ s.card_title | escape }}</h3>{% endif %}
             {% if s.card_text != blank %}<p>{{ s.card_text | escape }}</p>{% endif %}
-            {% if s.form_fields != blank %}
-              <ul class="iv-fr-field-list" role="list">
-                {% assign fields = s.form_fields | newline_to_br | split: '<br />' %}
-                {% for field in fields %}{% assign field_label = field | strip %}{% if field_label != blank %}<li>{{ field_label | escape }}</li>{% endif %}{% endfor %}
-              </ul>
-            {% endif %}
-            {% if s.button_label != blank and s.button_href != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.button_href | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+            {% assign form_id = 'iv-franchise-application-' | append: section.id %}
+            {% form 'contact', id: form_id, class: 'iv-fr-application-form' %}
+              {% if form.posted_successfully? %}
+                <div class="iv-fr-form-success" role="status" tabindex="-1">
+                  <span class="iv-fr-check" aria-hidden="true">✓</span>
+                  <div><strong>Application received.</strong><p>Thank you for your interest in iVitamin+. Our team will review your application and get in touch.</p></div>
+                </div>
+              {% else %}
+                {% if form.errors %}
+                  <div class="iv-fr-form-error" role="alert">
+                    <strong>Please check your application.</strong>
+                    {{ form.errors | default_errors }}
+                  </div>
+                {% endif %}
+                <input type="hidden" name="contact[body]" value="New iVitamin+ franchise application">
+                <p class="iv-fr-form-hint">Fields marked * are required.</p>
+                <div class="iv-fr-field-grid">
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-name">Full name <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name | escape }}">
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-phone">Phone number <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-phone" type="tel" name="contact[phone]" autocomplete="tel" required value="{{ form.phone | escape }}">
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-email">Email address <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email | escape }}">
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-business">Business name and location <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-business" type="text" name="contact[Business name and location]" required>
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-years">Years in business <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-years" type="number" name="contact[Years in business]" min="0" step="any" inputmode="decimal" required>
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-revenue">Annual gross revenue (USD) <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-revenue" type="number" name="contact[Annual gross revenue (USD)]" min="0" step="any" inputmode="decimal" required>
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-patients">Average monthly patients <span aria-hidden="true">*</span></label>
+                    <input id="{{ form_id }}-patients" type="number" name="contact[Average monthly patients]" min="0" step="1" inputmode="numeric" required>
+                  </div>
+                  <div class="iv-fr-input-field">
+                    <label for="{{ form_id }}-referral">Referred by (optional)</label>
+                    <input id="{{ form_id }}-referral" type="text" name="contact[Referred by]" >
+                  </div>
+                </div>
+                <fieldset class="iv-fr-form-group">
+                  <legend>Do you currently have a staff member licensed for IV therapy? <span aria-hidden="true">*</span></legend>
+                  <div class="iv-fr-radio-options">
+                    <label for="{{ form_id }}-licensed-yes"><input id="{{ form_id }}-licensed-yes" type="radio" name="contact[Licensed IV therapy staff]" value="Yes" required> Yes</label>
+                    <label for="{{ form_id }}-licensed-no"><input id="{{ form_id }}-licensed-no" type="radio" name="contact[Licensed IV therapy staff]" value="No" required> No</label>
+                  </div>
+                </fieldset>
+                <fieldset class="iv-fr-form-group iv-fr-qualifications">
+                  <legend>Qualification confirmations <span aria-hidden="true">*</span></legend>
+                  <label class="iv-fr-choice" for="{{ form_id }}-qual-years"><input id="{{ form_id }}-qual-years" type="checkbox" name="contact[Qualification - 2 years]" value="Confirmed" required><span>My business has been operating for at least two years.</span></label>
+                  <label class="iv-fr-choice" for="{{ form_id }}-qual-patients"><input id="{{ form_id }}-qual-patients" type="checkbox" name="contact[Qualification - patient volume]" value="Confirmed" required><span>My business sees approximately 400–600 patients each month.</span></label>
+                  <label class="iv-fr-choice" for="{{ form_id }}-qual-revenue"><input id="{{ form_id }}-qual-revenue" type="checkbox" name="contact[Qualification - annual revenue]" value="Confirmed" required><span>My business has at least $700,000 in annual revenue.</span></label>
+                </fieldset>
+                <fieldset class="iv-fr-form-group iv-fr-form-consent">
+                  <legend>Privacy and communications</legend>
+                  <label class="iv-fr-choice" for="{{ form_id }}-privacy"><input id="{{ form_id }}-privacy" type="checkbox" name="contact[Privacy acknowledgement]" value="Agreed" required><span>I agree to the <a href="{{ s.privacy_href | default: 'https://ivitamintherapy.com/privacy-policy/' | escape }}" target="_blank" rel="noopener noreferrer">iVitamin Privacy Policy</a> regarding this application. <span aria-hidden="true">*</span></span></label>
+                  <label class="iv-fr-choice" for="{{ form_id }}-marketing"><input id="{{ form_id }}-marketing" type="checkbox" name="contact[Marketing email and SMS consent]" value="Opted in"><span>I agree to receive promotional emails and texts from iVitamin (optional). Consent is not required to apply or purchase. Message frequency varies; message and data rates may apply. Reply STOP to opt out of texts or use the unsubscribe link in emails.</span></label>
+                </fieldset>
+                <button type="submit" class="iv-btn iv-btn--primary iv-fr-submit">{{ s.button_label | default: 'Submit franchise application' | escape }} <span aria-hidden="true">↗</span></button>
+              {% endif %}
+            {% endform %}
             {% if s.note != blank %}<p class="iv-fr-small">{{ s.note | escape }}</p>{% endif %}
             {% if s.social_label != blank and s.social_href != blank %}<a class="iv-fr-textlink" href="{{ s.social_href | escape }}">{{ s.social_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
           </div>
@@ -267,9 +331,9 @@
       "label": "Card text"
     },
     {
-      "type": "textarea",
-      "id": "form_fields",
-      "label": "Form fields"
+      "type": "text",
+      "id": "privacy_href",
+      "label": "Application privacy policy link"
     },
     {
       "type": "image_picker",
