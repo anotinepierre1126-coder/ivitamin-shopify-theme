@@ -10,61 +10,359 @@
 {
   "sections": {
     "hero": {
-      "type": "iv-franchise-hero",
+      "type": "iv-franchise-editorial",
       "settings": {
-        "eyebrow": "Franchise",
-        "heading": "Bring iVitamin to your city.",
-        "description": "We're partnering with operators who share our obsession for clinical rigor and five-star hospitality. If that sounds like you, let's talk.",
-        "button_label": "Request the franchise kit",
-        "button_url": "/pages/contact"
-      }
-    },
-    "benefits": {
-      "type": "iv-franchise-benefits",
-      "settings": {
-        "region_label": "Franchise benefits"
+        "region": "hero",
+        "eyebrow": "iVitamin+ fractional franchise · Texas",
+        "heading": "Grow your practice with iVitamin+.",
+        "description": "Applications are open for established Texas health and wellness clinic owners ready to introduce IV therapy through a supported fractional franchise model.",
+        "button_label": "Apply now",
+        "button_href": "#iv-fr-apply",
+        "secondary_label": "Explore the opportunity",
+        "secondary_href": "#iv-fr-resources",
+        "note": "The original program materials identify $50,000 per month in additional revenue as a growth target, not a promise of individual results.",
+        "media_caption": "The iVitamin founders • Austin, Texas"
       },
       "blocks": {
-        "item0": {
-          "type": "benefit",
-          "settings": {
-            "heading": "Proven playbook",
-            "description": "Operational, clinical, and marketing support designed to help you launch."
-          }
-        },
         "item1": {
-          "type": "benefit",
+          "type": "item",
           "settings": {
-            "heading": "Premium service model",
-            "description": "Explore a service model with recurring membership revenue opportunities."
+            "title": "Published launch timeframe",
+            "text": "",
+            "metric": "≤60 days"
           }
         },
         "item2": {
-          "type": "benefit",
+          "type": "item",
           "settings": {
-            "heading": "Brand you can be proud of",
-            "description": "A recognizable wellness brand loved by its community."
+            "title": "Published initial investment",
+            "text": "",
+            "metric": "≤$35K"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Monthly clients (target practice)",
+            "text": "",
+            "metric": "500+"
           }
         }
       },
       "block_order": [
-        "item0",
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "resources": {
+      "type": "iv-franchise-editorial",
+      "settings": {
+        "region": "resources",
+        "eyebrow": "The next step",
+        "heading": "Is your business ready to scale?",
+        "description": "If you own a Texas wellness or healthcare clinic and see approximately 500 clients a month, start by exploring the founder-led opportunity and fitness checklist."
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "The iVitamin fitness checklist",
+            "text": "Assess whether your practice is positioned for the fractional franchise program. The checklist is available through iVitamin’s existing download form.",
+            "image": "shopify://shop_images/iv-fr-checklist.webp",
+            "label": "Get the fitness checklist",
+            "href": "https://ivitamintherapy.com/franchise/#:~:text=Download%20our%20IVitamin%20Fitness%20Checklist",
+            "new_tab": true
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Watch the franchise overview",
+            "text": "Learn how iVitamin+ is structured for owners who already operate a health or wellness business.",
+            "image": "shopify://shop_images/iv-fr-video.webp",
+            "label": "Watch the video",
+            "href": "https://www.youtube.com/watch?v=r9XDP6Ao07M",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
         "item1",
         "item2"
       ]
     },
-    "cta": {
-      "type": "iv-franchise-cta",
+    "challenges": {
+      "type": "iv-franchise-editorial",
       "settings": {
-        "heading": "Ready to build the future of wellness with us?",
-        "button_label": "Start the conversation",
-        "button_url": "/pages/contact"
-      }
+        "region": "challenges",
+        "eyebrow": "The growth landscape",
+        "heading": "The challenges of growing a modern practice.",
+        "description": "From primary care and dentistry to medical spas, cryotherapy and fitness studios, established health and wellness businesses face a changing market.",
+        "image": "shopify://shop_images/iv-fr-growth.webp"
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Pressure on margins",
+            "text": "Insurance reimbursements can fall while the costs of keeping a practice running remain high."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Changing client demand",
+            "text": "Consumers are seeking more modern, cash-pay wellness services, including IV therapy."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "The complexity of new services",
+            "text": "Developing treatment processes, staffing and compliance systems takes time and attention."
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "Equipment and buildout costs",
+            "text": "Expensive new devices and renovations can bring substantial upfront costs without predictable returns."
+          }
+        },
+        "item5": {
+          "type": "item",
+          "settings": {
+            "title": "Clinical oversight and compliance",
+            "text": "Medical-service requirements can be especially challenging for owners outside clinical settings."
+          }
+        },
+        "item6": {
+          "type": "item",
+          "settings": {
+            "title": "Recruitment and staffing",
+            "text": "Finding and retaining qualified people makes traditional expansion more difficult."
+          }
+        },
+        "item7": {
+          "type": "item",
+          "settings": {
+            "title": "Growth that has plateaued",
+            "text": "Running an established business does not automatically translate into better margins, more momentum or greater flexibility."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7"
+      ]
+    },
+    "partnership": {
+      "type": "iv-franchise-editorial",
+      "settings": {
+        "region": "partnership",
+        "eyebrow": "Why iVitamin+",
+        "heading": "An established brand. A new way to expand.",
+        "description": "iVitamin+ brings the founders’ experience growing an Austin IV therapy business into a turnkey model for a limited number of qualified partner practices. The program is built to integrate with an existing operation, rather than require a separate full-scale clinic.",
+        "image": "shopify://shop_images/iv-fr-partnership.webp",
+        "button_label": "Become a franchise partner",
+        "button_href": "#iv-fr-apply",
+        "note": "The figures and implementation timelines are those stated in the original iVitamin franchise materials. They are not guarantees; costs, launch timelines, compliance responsibilities, revenue and payback depend on the actual franchise terms, approvals and individual circumstances. Review current franchise disclosures with iVitamin before making a decision."
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Launch support",
+            "text": "Operational and clinical support for launching the service model.",
+            "metric": "≤60 days"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Initial setup",
+            "text": "The original materials describe a total initial outlay of $35,000 or less.",
+            "metric": "≤$35K"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Fractional model",
+            "text": "Designed to fit into an established wellness or medical practice.",
+            "metric": "Integrated"
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "Industry experience",
+            "text": "The brand’s original franchise page reports 16 years of industry experience.",
+            "metric": "16 years"
+          }
+        },
+        "item5": {
+          "type": "item",
+          "settings": {
+            "title": "Reported annual growth",
+            "text": "Historical growth figure stated by iVitamin, not a forecast.",
+            "metric": "17%"
+          }
+        },
+        "item6": {
+          "type": "item",
+          "settings": {
+            "title": "Marketing systems",
+            "text": "Access to the brand’s established marketing playbook."
+          }
+        },
+        "item7": {
+          "type": "item",
+          "settings": {
+            "title": "Payback goal",
+            "text": "A model intended to shorten the path to recovering the initial outlay; timing varies."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6",
+        "item7"
+      ]
+    },
+    "solutions": {
+      "type": "iv-franchise-editorial",
+      "settings": {
+        "region": "solutions",
+        "eyebrow": "What comes with the program",
+        "heading": "The turnkey iVitamin+ solutions.",
+        "description": "A defined suite of operational resources, training and branded services designed to help partner businesses integrate IV therapy.",
+        "button_label": "Get started",
+        "button_href": "#iv-fr-apply"
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "IV menu and boosters",
+            "text": "Access the signature IV cocktail and booster menu.",
+            "image": "shopify://shop_images/iv-fr-solution-1.jpg"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Pharmacy and mixing room",
+            "text": "Guidelines for the pharmacy and treatment-preparation environment.",
+            "image": "shopify://shop_images/iv-fr-solution-2.jpg"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Standard operating procedures",
+            "text": "A documented operating framework for integrating the service.",
+            "image": "shopify://shop_images/iv-fr-solution-3.jpg"
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "Customized technology",
+            "text": "Technology resources that support daily operations.",
+            "image": "shopify://shop_images/iv-fr-solution-4.jpg"
+          }
+        },
+        "item5": {
+          "type": "item",
+          "settings": {
+            "title": "Hands-on training",
+            "text": "Practical instruction with the iVitamin training team.",
+            "image": "shopify://shop_images/iv-fr-solution-5.jpg"
+          }
+        },
+        "item6": {
+          "type": "item",
+          "settings": {
+            "title": "Branded membership program",
+            "text": "An established membership framework for partner practices.",
+            "image": "shopify://shop_images/iv-fr-solution-6.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4",
+        "item5",
+        "item6"
+      ]
+    },
+    "apply": {
+      "type": "iv-franchise-editorial",
+      "settings": {
+        "region": "apply",
+        "eyebrow": "Get started",
+        "heading": "Find out if your practice qualifies.",
+        "description": "The fractional franchise program is intended for established wellness and medical businesses. Review the original qualifications before completing the application.",
+        "secondary_label": "Explore the online IV training alternative",
+        "secondary_href": "https://vitaiv101.com/",
+        "card_title": "Franchise application",
+        "card_text": "Prepare the business information below, then complete the existing iVitamin+ application. This keeps your inquiry connected to the original franchise team.",
+        "form_fields": "Full name\nPhone number\nEmail address\nBusiness name and location\nYears in business\nGross revenue\nAverage monthly patients\nLicensing and staffing information\nReferral source\nQualification and consent confirmations",
+        "button_label": "Open the franchise application",
+        "button_href": "https://ivitamintherapy.com/franchise/#form",
+        "note": "You’ll continue on the original iVitamin application form, which includes its privacy notice and communications consent. No application information is collected on this Shopify page.",
+        "social_label": "Follow iVitamin+ on Instagram",
+        "social_href": "https://www.instagram.com/ivitaminatx.plus/"
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "At least 2 years in operation",
+            "text": "Your business has an established operating history."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Approximately 400–600 monthly patients",
+            "text": "The original application lists this volume range; its invitation is aimed at businesses seeing at least 500 clients a month."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "$700K minimum annual revenue",
+            "text": "The original application asks applicants to confirm this revenue threshold."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
     }
   },
   "order": [
     "hero",
-    "benefits",
-    "cta"
+    "resources",
+    "challenges",
+    "partnership",
+    "solutions",
+    "apply"
   ]
 }

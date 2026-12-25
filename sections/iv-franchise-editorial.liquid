@@ -1,0 +1,331 @@
+{{ 'iv-franchise-editorial.css' | asset_url | stylesheet_tag }}
+{% assign s = section.settings %}
+<section class="iv-v iv-fr iv-fr--{{ s.region }}" id="iv-fr-{{ s.region }}" aria-labelledby="iv-fr-title-{{ section.id }}">
+  <div class="iv-fr-wrap">
+    {% case s.region %}
+      {% when 'hero' %}
+        <div class="iv-fr-hero-grid">
+          <div class="iv-fr-hero-copy">
+            {% if s.eyebrow != blank %}<p class="iv-fr-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+            <h1 id="iv-fr-title-{{ section.id }}">{{ s.heading | escape }}</h1>
+            {% if s.description != blank %}<p class="iv-fr-lead">{{ s.description | escape }}</p>{% endif %}
+            <div class="iv-fr-actions">
+              {% if s.button_label != blank and s.button_href != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.button_href | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+              {% if s.secondary_label != blank and s.secondary_href != blank %}<a class="iv-btn iv-btn--outline iv-fr-outline" href="{{ s.secondary_href | escape }}">{{ s.secondary_label | escape }} <span aria-hidden="true">↓</span></a>{% endif %}
+            </div>
+            {% if s.note != blank %}<p class="iv-fr-small">{{ s.note | escape }}</p>{% endif %}
+          </div>
+          <div class="iv-fr-hero-media{% if s.image == blank %} iv-fr-hero-media--portrait{% endif %}">
+            {% if s.image != blank %}
+              {{ s.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 760, 1080, 1600', sizes: '(min-width: 1000px) 50vw, 100vw', class: 'iv-fr-hero-img' }}
+            {% else %}
+              <img src="{{ 'iv-founders-editorial.webp' | asset_url }}" width="1086" height="1448" loading="eager" fetchpriority="high" class="iv-fr-hero-img" alt="Editorial portrait of the iVitamin founders">
+            {% endif %}
+            {% if s.media_caption != blank %}<span class="iv-fr-image-caption">{{ s.media_caption | escape }}</span>{% endif %}
+          </div>
+        </div>
+        {% if section.blocks.size > 0 %}
+          <div class="iv-fr-hero-metrics" aria-label="Franchise opportunity overview">
+            {% for block in section.blocks %}
+              <div class="iv-fr-hero-metric" {{ block.shopify_attributes }}>
+                <strong>{{ block.settings.metric | escape }}</strong><span>{{ block.settings.title | escape }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% when 'resources' %}
+        <div class="iv-fr-section-heading" data-iv-reveal>
+          {% if s.eyebrow != blank %}<p class="iv-fr-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+          <h2 id="iv-fr-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          {% if s.description != blank %}<p class="iv-fr-lead">{{ s.description | escape }}</p>{% endif %}
+        </div>
+        <div class="iv-fr-resource-grid">
+          {% for block in section.blocks %}
+            <article class="iv-fr-resource{% if forloop.index == 2 %} iv-fr-resource--video{% endif %}" {{ block.shopify_attributes }} data-iv-reveal style="--fr-delay: {{ forloop.index0 | times: 90 }}ms">
+              {% if block.settings.image != blank %}
+                <div class="iv-fr-resource-media">
+                  {% if forloop.index == 2 and block.settings.href != blank %}<a href="{{ block.settings.href | escape }}"{% if block.settings.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="{{ block.settings.label | default: block.settings.title | escape }}">{% endif %}
+                  {{ block.settings.image | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '360, 600, 900, 1100', sizes: '(min-width: 900px) 50vw, 100vw' }}
+                  {% if forloop.index == 2 and block.settings.href != blank %}</a>{% endif %}
+                </div>
+              {% endif %}
+              <div class="iv-fr-resource-copy">
+                <h3>{{ block.settings.title | escape }}</h3>
+                {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+                {% if block.settings.label != blank and block.settings.href != blank %}<a class="iv-btn iv-btn--primary" href="{{ block.settings.href | escape }}"{% if block.settings.new_tab %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ block.settings.label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% when 'challenges' %}
+        <div class="iv-fr-challenges-grid">
+          <div class="iv-fr-challenge-intro" data-iv-reveal>
+            {% if s.eyebrow != blank %}<p class="iv-fr-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+            <h2 id="iv-fr-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+            {% if s.description != blank %}<p class="iv-fr-lead">{{ s.description | escape }}</p>{% endif %}
+            {% if s.image != blank %}
+              <div class="iv-fr-challenge-photo">{{ s.image | image_url: width: 940 | image_tag: loading: 'lazy', widths: '360, 600, 940', sizes: '(min-width: 900px) 40vw, 100vw' }}</div>
+            {% endif %}
+          </div>
+          <div class="iv-fr-challenge-list">
+            {% for block in section.blocks %}
+              <article class="iv-fr-challenge" {{ block.shopify_attributes }} data-iv-reveal style="--fr-delay: {{ forloop.index0 | modulo: 3 | times: 70 }}ms">
+                <h3>{{ block.settings.title | escape }}</h3>
+                {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% when 'partnership' %}
+        <div class="iv-fr-partner-grid">
+          <div class="iv-fr-partner-copy" data-iv-reveal>
+            {% if s.eyebrow != blank %}<p class="iv-fr-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+            <h2 id="iv-fr-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+            {% if s.description != blank %}<p class="iv-fr-lead">{{ s.description | escape }}</p>{% endif %}
+            {% if s.button_label != blank and s.button_href != blank %}<div class="iv-fr-actions"><a class="iv-btn iv-btn--primary" href="{{ s.button_href | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a></div>{% endif %}
+          </div>
+          {% if s.image != blank %}
+            <div class="iv-fr-partner-photo" data-iv-reveal>{{ s.image | image_url: width: 1080 | image_tag: loading: 'lazy', widths: '420, 720, 1080', sizes: '(min-width: 900px) 45vw, 100vw' }}</div>
+          {% endif %}
+        </div>
+        <div class="iv-fr-partner-metrics">
+          {% for block in section.blocks %}
+            {% if forloop.index <= 3 %}
+              <article class="iv-fr-partner-metric" {{ block.shopify_attributes }} data-iv-reveal style="--fr-delay: {{ forloop.index0 | times: 80 }}ms">
+                {% if block.settings.metric != blank %}<strong>{{ block.settings.metric | escape }}</strong>{% endif %}
+                <h3>{{ block.settings.title | escape }}</h3>
+                {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+              </article>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <div class="iv-fr-proof-grid">
+          {% for block in section.blocks %}
+            {% if forloop.index > 3 %}
+              <div class="iv-fr-proof" {{ block.shopify_attributes }} data-iv-reveal>
+                {% if block.settings.metric != blank %}<strong>{{ block.settings.metric | escape }}</strong>{% endif %}
+                <span>{{ block.settings.title | escape }}</span>
+                {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% if s.note != blank %}<p class="iv-fr-disclaimer">{{ s.note | escape }}</p>{% endif %}
+      {% when 'solutions' %}
+        <div class="iv-fr-section-heading iv-fr-solutions-heading" data-iv-reveal>
+          <div>
+            {% if s.eyebrow != blank %}<p class="iv-fr-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+            <h2 id="iv-fr-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          </div>
+          {% if s.description != blank %}<p class="iv-fr-lead">{{ s.description | escape }}</p>{% endif %}
+        </div>
+        <div class="iv-fr-solution-grid">
+          {% for block in section.blocks %}
+            <article class="iv-fr-solution" {{ block.shopify_attributes }} data-iv-reveal style="--fr-delay: {{ forloop.index0 | modulo: 3 | times: 85 }}ms">
+              {% if block.settings.image != blank %}<div class="iv-fr-solution-photo">{{ block.settings.image | image_url: width: 724 | image_tag: loading: 'lazy', widths: '260, 362, 540, 724', sizes: '(min-width: 1000px) 30vw, (min-width: 650px) 47vw, 100vw' }}</div>{% endif %}
+              <div class="iv-fr-solution-copy"><h3>{{ block.settings.title | escape }}</h3>{% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}</div>
+            </article>
+          {% endfor %}
+        </div>
+        {% if s.button_label != blank and s.button_href != blank %}<div class="iv-fr-actions iv-fr-center"><a class="iv-btn iv-btn--primary" href="{{ s.button_href | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a></div>{% endif %}
+      {% when 'apply' %}
+        <div class="iv-fr-apply-grid">
+          <div class="iv-fr-apply-copy" data-iv-reveal>
+            {% if s.eyebrow != blank %}<p class="iv-fr-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+            <h2 id="iv-fr-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+            {% if s.description != blank %}<p class="iv-fr-lead">{{ s.description | escape }}</p>{% endif %}
+            <div class="iv-fr-eligibility">
+              {% for block in section.blocks %}
+                <div {{ block.shopify_attributes }}><span class="iv-fr-check" aria-hidden="true">✓</span><div><strong>{{ block.settings.title | escape }}</strong>{% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}</div></div>
+              {% endfor %}
+            </div>
+            {% if s.secondary_label != blank and s.secondary_href != blank %}<a class="iv-fr-textlink" href="{{ s.secondary_href | escape }}">{{ s.secondary_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+          <div class="iv-fr-apply-card" data-iv-reveal>
+            {% if s.card_title != blank %}<h3>{{ s.card_title | escape }}</h3>{% endif %}
+            {% if s.card_text != blank %}<p>{{ s.card_text | escape }}</p>{% endif %}
+            {% if s.form_fields != blank %}
+              <ul class="iv-fr-field-list" role="list">
+                {% assign fields = s.form_fields | newline_to_br | split: '<br />' %}
+                {% for field in fields %}{% assign field_label = field | strip %}{% if field_label != blank %}<li>{{ field_label | escape }}</li>{% endif %}{% endfor %}
+              </ul>
+            {% endif %}
+            {% if s.button_label != blank and s.button_href != blank %}<a class="iv-btn iv-btn--primary" href="{{ s.button_href | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+            {% if s.note != blank %}<p class="iv-fr-small">{{ s.note | escape }}</p>{% endif %}
+            {% if s.social_label != blank and s.social_href != blank %}<a class="iv-fr-textlink" href="{{ s.social_href | escape }}">{{ s.social_label | escape }} <span aria-hidden="true">↗</span></a>{% endif %}
+          </div>
+        </div>
+    {% endcase %}
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Franchise editorial",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "region",
+      "label": "Section layout",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Franchise hero"
+        },
+        {
+          "value": "resources",
+          "label": "Checklist and video"
+        },
+        {
+          "value": "challenges",
+          "label": "Growth challenges"
+        },
+        {
+          "value": "partnership",
+          "label": "Partnership and benefits"
+        },
+        {
+          "value": "solutions",
+          "label": "Turnkey solutions"
+        },
+        {
+          "value": "apply",
+          "label": "Application"
+        }
+      ],
+      "default": "hero"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "media_caption",
+      "label": "Media caption"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label"
+    },
+    {
+      "type": "text",
+      "id": "button_href",
+      "label": "Button href"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary label"
+    },
+    {
+      "type": "text",
+      "id": "secondary_href",
+      "label": "Secondary href"
+    },
+    {
+      "type": "text",
+      "id": "card_title",
+      "label": "Card title"
+    },
+    {
+      "type": "text",
+      "id": "social_label",
+      "label": "Social label"
+    },
+    {
+      "type": "text",
+      "id": "social_href",
+      "label": "Social href"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "textarea",
+      "id": "card_text",
+      "label": "Card text"
+    },
+    {
+      "type": "textarea",
+      "id": "form_fields",
+      "label": "Form fields"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Section image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Content item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "metric",
+          "label": "Statistic or highlight"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Button label"
+        },
+        {
+          "type": "text",
+          "id": "href",
+          "label": "Button link"
+        },
+        {
+          "type": "checkbox",
+          "id": "new_tab",
+          "label": "Open link in new tab",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Franchise editorial"
+    }
+  ]
+}
+{% endschema %}
