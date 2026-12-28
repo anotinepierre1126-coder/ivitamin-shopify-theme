@@ -1,0 +1,81 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "iv-page-banner",
+      "settings": {
+        "eyebrow": "Get in touch",
+        "heading": "We'd love to hear from you.",
+        "description": "Call or text our Austin team. We're here to help you find a lounge, arrange mobile service, or connect with the right team."
+      }
+    },
+    "contact": {
+      "type": "iv-contact-panel",
+      "settings": {
+        "reach_label": "Reach us",
+        "phone": "512-275-6448",
+        "email": "soco@ivitaminatx.com",
+        "clinics_label": "Our clinics",
+        "locations_note": "The last lounge appointment is seated 15 minutes before closing.",
+        "note_label": "Send us a note",
+        "note_heading": "Tell us how we can help.",
+        "disabled_text": "For general business inquiries, reach out to our team. Please do not send patient details or medical information by email.",
+        "email_button": "Email our team",
+        "enable_form": false,
+        "booking_heading": "Appointments & treatment questions",
+        "booking_note": "Use our booking portal or call the clinic for appointment and treatment-related questions.",
+        "booking_label": "Book your appointment",
+        "booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+      },
+      "blocks": {
+        "south": {
+          "type": "clinic",
+          "settings": {
+            "title": "South Congress",
+            "address": "515 S Congress Ave, Suite 104, Austin, TX 78704",
+            "hours": "Tue–Thu 10am–4pm · Fri–Mon 10am–6pm",
+            "email": "soco@ivitaminatx.com",
+            "location_url": "/pages/south-congress"
+          }
+        },
+        "north": {
+          "type": "clinic",
+          "settings": {
+            "title": "Anderson Lane",
+            "address": "2700 W Anderson Lane, Suite 227, Austin, TX 78757",
+            "hours": "Tue–Thu 10am–4pm · Fri–Mon 10am–6pm",
+            "email": "anderson@ivitaminatx.com",
+            "location_url": "/pages/anderson-lane"
+          }
+        },
+        "mobile": {
+          "type": "clinic",
+          "settings": {
+            "title": "Mobile IV",
+            "address": "At home, at the office, a hotel or an event venue",
+            "hours": "Thu–Mon 9am–7pm · Tue–Wed 9am–4pm",
+            "email": "",
+            "location_url": "/pages/mobile-iv"
+          }
+        }
+      },
+      "block_order": [
+        "south",
+        "north",
+        "mobile"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "contact"
+  ]
+}
