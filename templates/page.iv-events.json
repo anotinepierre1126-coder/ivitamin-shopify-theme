@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -12,17 +21,14 @@
     },
     "events": {
       "type": "iv-events-grid",
-      "settings": {
-        "heading": "Events we support",
-        "note": "Contact our events team for availability and confirmed dates."
-      },
       "blocks": {
         "one": {
           "type": "event",
           "settings": {
             "category": "Corporate",
             "title": "Corporate wellness programs",
-            "details": "Offices, hotels and retreats in the Austin area"
+            "details": "Offices, hotels and retreats in the Austin area",
+            "url": ""
           }
         },
         "two": {
@@ -30,7 +36,8 @@
           "settings": {
             "category": "Community",
             "title": "Charity events",
-            "details": "Wellness services for guests and sponsors"
+            "details": "Wellness services for guests and sponsors",
+            "url": ""
           }
         },
         "three": {
@@ -38,7 +45,8 @@
           "settings": {
             "category": "On-site",
             "title": "Golf tournaments",
-            "details": "On-site hydration station coordination"
+            "details": "On-site hydration station coordination",
+            "url": ""
           }
         },
         "four": {
@@ -46,7 +54,8 @@
           "settings": {
             "category": "Activation",
             "title": "Conferences & private events",
-            "details": "Custom setup for conferences and special gatherings"
+            "details": "Custom setup for conferences and special gatherings",
+            "url": ""
           }
         }
       },
@@ -55,11 +64,65 @@
         "two",
         "three",
         "four"
-      ]
+      ],
+      "settings": {
+        "heading": "Events we support",
+        "note": "Contact our events team for availability and confirmed dates."
+      }
+    },
+    "iv_editorial_resource_W883R7": {
+      "type": "iv-editorial-resource",
+      "blocks": {
+        "card_AytTtz": {
+          "type": "card",
+          "settings": {
+            "title": "Pop-Up B12 Shot Station",
+            "category": "",
+            "meta": "",
+            "price": "",
+            "featured": false,
+            "body": "<p>Quick, energizing shots for guests on the go.</p>",
+            "details_label": "",
+            "details": "",
+            "link_label": "",
+            "url": ""
+          }
+        },
+        "card_LQ3iJH": {
+          "type": "card",
+          "settings": {
+            "title": "Event IV Hydration Station",
+            "category": "",
+            "meta": "",
+            "price": "",
+            "featured": false,
+            "body": "<p>A posh setup that turns any space into a luxury IV lounge.</p>",
+            "details_label": "",
+            "details": "",
+            "link_label": "",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "card_AytTtz",
+        "card_LQ3iJH"
+      ],
+      "name": "iVitamin editorial page",
+      "settings": {
+        "layout": "plans",
+        "kicker": "",
+        "heading": "On-site event services",
+        "description": "<p>From intimate groups of 10 to large-scale events with up to 250 IVs in a single day, we tailor the experience to your needs.</p>",
+        "button_label": "",
+        "button_url": "",
+        "note": ""
+      }
     }
   },
   "order": [
     "banner",
-    "events"
+    "events",
+    "iv_editorial_resource_W883R7"
   ]
 }
