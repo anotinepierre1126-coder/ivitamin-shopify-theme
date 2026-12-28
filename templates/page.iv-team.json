@@ -133,10 +133,10 @@
             "price": "",
             "featured": false,
             "body": "<p>Bailey was born and raised in Austin.</p>",
-            "details_label": "",
-            "details": "",
-            "link_label": "View details",
-            "url": "https://ivitamintherapy.com/dt_team/bailey-leach/"
+            "details_label": "View details",
+            "details": "<p>She grew up here and even attended The University of Texas at Austin where she received her Bachelors in Nursing. She is trained as a ER/Trauma nurse and discovered her passion for hydration/vitamins/wellness when she started working here part time between hospital shifts.</p>",
+            "link_label": "",
+            "url": ""
           }
         }
       },
