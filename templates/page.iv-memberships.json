@@ -201,6 +201,9 @@
         "item8",
         "item9"
       ],
+      "custom_css": [
+        "@media (max-width: 749px) {.iv-resource-table table {min-width: 500px; table-layout: fixed; } .iv-resource-table th:first-child {position: sticky; left: 0; z-index: 1; width: 34%; background: #faf9f3; } .iv-resource-table thead th:first-child {z-index: 2; background: #4b4a25; } }"
+      ],
       "settings": {
         "layout": "compare",
         "kicker": "",
