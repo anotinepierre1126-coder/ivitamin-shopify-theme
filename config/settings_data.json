@@ -234,7 +234,7 @@
             "settings": {
               "column": "company",
               "title": "Membership",
-              "url": "https://ivitamintherapy.com/memberships/"
+              "url": "/pages/memberships"
             }
           },
           "link15": {
