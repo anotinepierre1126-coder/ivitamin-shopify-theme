@@ -1,0 +1,303 @@
+{{ 'iv-nad-editorial.css' | asset_url | stylesheet_tag }}
+{% liquid
+  assign s = section.settings
+  assign book = s.button_href | default: 'https://ivitamintherapy.zenoti.com/webstoreNew/services'
+  assign consultation = 'https://ivitamintherapy.zenoti.com/webstoreNew/services/ac34005c-8a52-47c0-96ab-4f4357ad83e5?serviceid=5181892a-1411-44d3-bb16-a643af32800a'
+  assign photo = s.image
+%}
+<section class="iv-v iv-nad iv-nad--{{ s.region }}" {% if s.region == 'pricing' %}id="iv-nad-pricing"{% endif %} aria-labelledby="iv-nad-title-{{ section.id }}">
+  <div class="iv-wrap iv-nad-wrap">
+  {% case s.region %}
+    {% when 'hero' %}
+      <div class="iv-nad-hero-grid">
+        <div class="iv-nad-hero-copy">
+          {% if s.eyebrow != blank %}<p class="iv-nad-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+          <h1 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h1>
+          <p class="iv-nad-lead">{{ s.description | escape }}</p>
+          <div class="iv-nad-actions">
+            <a class="iv-btn iv-btn--primary iv-nad-btn" href="{{ book | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a>
+            <a class="iv-btn iv-nad-btn iv-nad-outline" href="#iv-nad-pricing">View pricing <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="iv-nad-note">{{ s.note | escape }}</p>
+        </div>
+        {% if photo != blank %}
+          <div class="iv-nad-hero-media">
+            {{ photo | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1400', sizes: '(min-width: 900px) 50vw, 90vw', loading: 'eager', fetchpriority: 'high', alt: photo.alt }}
+          </div>
+        {% endif %}
+      </div>
+      <div class="iv-nad-metrics">
+        {% for block in section.blocks %}
+          <div class="iv-nad-metric" {{ block.shopify_attributes }}><strong>{{ block.settings.title | escape }}</strong><span>{{ block.settings.text | escape }}</span></div>
+        {% endfor %}
+      </div>
+    {% when 'press' %}
+      <div class="iv-nad-press-row">
+        <h2 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <div class="iv-nad-press-logos" aria-label="Featured publications">
+          {% assign logos = 'iv-nad-press-abc.svg|iv-nad-press-two.svg|iv-nad-press-three.svg|iv-nad-press-four.svg|iv-nad-press-people.svg' | split: '|' %}
+          {% for logo in logos %}
+            {% assign logo_alt = 'Media outlet' %}
+            {% case forloop.index %}{% when 1 %}{% assign logo_alt = 'ABC News' %}{% when 2 %}{% assign logo_alt = 'FOX' %}{% when 3 %}{% assign logo_alt = 'CNN' %}{% when 4 %}{% assign logo_alt = 'TODAY' %}{% when 5 %}{% assign logo_alt = 'People Magazine' %}{% endcase %}
+            <img src="{{ logo | file_url }}" width="150" height="58" alt="{{ logo_alt }}" loading="lazy">
+          {% endfor %}
+        </div>
+        <a class="iv-nad-link" href="{{ s.button_href | escape }}">Explore our press <span aria-hidden="true">↗</span></a>
+      </div>
+    {% when 'goals', 'steps', 'difference' %}
+      <div class="iv-nad-heading" data-iv-reveal>
+        {% if s.eyebrow != blank %}<p class="iv-nad-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+        <h2 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        {% if s.description != blank %}<p class="iv-nad-lead">{{ s.description | escape }}</p>{% endif %}
+      </div>
+      <div class="iv-nad-cards" style="--nad-cols: {{ section.blocks.size | at_least: 1 | at_most: 4 }}">
+        {% for block in section.blocks %}
+          <article class="iv-nad-card" data-iv-reveal style="--nad-delay: {{ forloop.index0 | times: 70 }}ms" {{ block.shopify_attributes }}>
+            {% if s.region == 'steps' %}<p class="iv-nad-step-number">Step {{ forloop.index }}</p>{% endif %}
+            <h3>{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+          </article>
+        {% endfor %}
+      </div>
+      {% if s.button_label != blank %}<div class="iv-nad-actions"><a class="iv-btn iv-btn--primary iv-nad-btn" href="{{ book | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a></div>{% endif %}
+    {% when 'formula', 'about' %}
+      <div class="iv-nad-feature-grid">
+        {% if photo != blank %}<div class="iv-nad-feature-photo" data-iv-reveal>
+          {{ photo | image_url: width: 1200 | image_tag: widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 900px) 45vw, 90vw', loading: 'lazy', alt: photo.alt }}
+        </div>{% endif %}
+        <div class="iv-nad-feature-copy" data-iv-reveal>
+          {% if s.eyebrow != blank %}<p class="iv-nad-kicker">{{ s.eyebrow | escape }}</p>{% endif %}
+          <h2 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          <p class="iv-nad-lead">{{ s.description | escape }}</p>
+          {% if section.blocks.size > 0 %}
+            <div class="iv-nad-feature-list">
+              {% for block in section.blocks %}
+                <div {{ block.shopify_attributes }}><h3>{{ block.settings.title | escape }}</h3><p>{{ block.settings.text | escape }}</p></div>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if s.note != blank %}<p class="iv-nad-note">{{ s.note | escape }}</p>{% endif %}
+          {% if s.button_label != blank %}<div class="iv-nad-actions"><a class="iv-btn iv-btn--primary iv-nad-btn" href="{{ book | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a></div>{% endif %}
+        </div>
+      </div>
+    {% when 'pricing' %}
+      <div class="iv-nad-heading" data-iv-reveal>
+        <p class="iv-nad-kicker">{{ s.eyebrow | escape }}</p>
+        <h2 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+        <p class="iv-nad-lead">{{ s.description | escape }}</p>
+      </div>
+      <div class="iv-nad-price-groups">
+        {% assign price_groups = 'IV|IM' | split: '|' %}
+        {% for group in price_groups %}
+          <section class="iv-nad-price-group" data-iv-reveal aria-label="{% if group == 'IV' %}IV infusion pricing{% else %}IM injection pricing{% endif %}">
+            <div class="iv-nad-price-heading">
+              <h3>{% if group == 'IV' %}NAD+ IV infusion{% else %}NAD+ IM injection{% endif %}</h3>
+              <p>{% if group == 'IV' %}Allow approximately 2–4 hours, depending on your provider’s assessment.{% else %}A shorter intramuscular injection visit, subject to provider assessment.{% endif %}</p>
+            </div>
+            <div class="iv-nad-price-cards">
+              {% for block in section.blocks %}
+                {% if block.settings.group == group %}
+                  <div class="iv-nad-price-card" {{ block.shopify_attributes }}>
+                    <h4>{{ block.settings.title | escape }}</h4>
+                    <div class="iv-nad-price-row"><span>Single visit</span><strong>{{ block.settings.price | escape }}</strong></div>
+                    <div class="iv-nad-price-row"><span>4-pack</span><strong>{{ block.settings.pack | escape }}</strong></div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <a class="iv-btn iv-btn--primary iv-nad-btn iv-nad-price-book" href="{{ book | escape }}">Book NAD+ {{ group }} <span aria-hidden="true">↗</span></a>
+          </section>
+        {% endfor %}
+      </div>
+      <div class="iv-nad-members">
+        <div><strong>Members enjoy 10% off eligible NAD+ services.</strong><p>Explore membership benefits and confirm eligibility with our team.</p></div>
+        <a class="iv-nad-link" href="/pages/memberships">Explore memberships <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="iv-nad-note">{{ s.note | escape }}</p>
+    {% when 'faq' %}
+      <div class="iv-nad-faq-grid">
+        <div class="iv-nad-heading" data-iv-reveal>
+          <p class="iv-nad-kicker">{{ s.eyebrow | escape }}</p>
+          <h2 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          <p class="iv-nad-lead">{{ s.description | escape }}</p>
+          <a class="iv-nad-link" href="{{ consultation | escape }}">Schedule a consultation <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="iv-nad-faq-list">
+          {% for block in section.blocks %}
+            <details class="iv-nad-faq" {{ block.shopify_attributes }}>
+              <summary><span>{{ block.settings.title | escape }}</span><span class="iv-nad-plus" aria-hidden="true"></span></summary>
+              <div class="iv-nad-answer">{{ block.settings.text | escape | newline_to_br }}</div>
+            </details>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="iv-nad-disclaimer">
+        <p>{{ s.note | escape }} Read the <a href="https://www.fda.gov/drugs/human-drug-compounding/fda-reminds-compounders-use-ingredients-suitable-sterile-compounding">FDA safety notice</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13601825/">clinical evidence review</a>.</p>
+      </div>
+    {% when 'cta' %}
+      <div class="iv-nad-final" data-iv-reveal>
+        <div>
+          <p class="iv-nad-kicker">{{ s.eyebrow | escape }}</p>
+          <h2 id="iv-nad-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          <p class="iv-nad-lead">{{ s.description | escape }}</p>
+        </div>
+        <div class="iv-nad-actions">
+          <a class="iv-btn iv-btn--primary iv-nad-btn" href="{{ book | escape }}">{{ s.button_label | escape }} <span aria-hidden="true">↗</span></a>
+          <a class="iv-btn iv-nad-btn iv-nad-outline" href="{{ consultation | escape }}">Schedule a consultation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+  {% endcase %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "iVitamin NAD+ editorial",
+  "settings": [
+    {
+      "type": "select",
+      "id": "region",
+      "label": "Section layout",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero"
+        },
+        {
+          "value": "press",
+          "label": "Press"
+        },
+        {
+          "value": "goals",
+          "label": "Wellness goals"
+        },
+        {
+          "value": "steps",
+          "label": "Visit steps"
+        },
+        {
+          "value": "formula",
+          "label": "Formula"
+        },
+        {
+          "value": "difference",
+          "label": "What sets us apart"
+        },
+        {
+          "value": "about",
+          "label": "About NAD+"
+        },
+        {
+          "value": "pricing",
+          "label": "Pricing"
+        },
+        {
+          "value": "faq",
+          "label": "FAQ"
+        },
+        {
+          "value": "cta",
+          "label": "Final call to action"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "NAD+ IV therapy"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Original photograph"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_href",
+      "label": "Button link"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Supporting note"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Content card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description"
+        }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price option",
+      "settings": [
+        {
+          "type": "select",
+          "id": "group",
+          "label": "Treatment",
+          "options": [
+            {
+              "value": "IV",
+              "label": "IV infusion"
+            },
+            {
+              "value": "IM",
+              "label": "IM injection"
+            }
+          ],
+          "default": "IV"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Dose label"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Single visit price"
+        },
+        {
+          "type": "text",
+          "id": "pack",
+          "label": "4-pack price"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "iVitamin NAD+ editorial"
+    }
+  ]
+}
+{% endschema %}
