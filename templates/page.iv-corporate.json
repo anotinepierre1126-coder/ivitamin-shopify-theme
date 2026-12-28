@@ -118,8 +118,8 @@
         "heading": "Ready to feel",
         "accent": "your best?",
         "description": "Talk to our team about your next corporate wellness event or private gathering.",
-        "primary_label": "Request an event quote",
-        "primary_url": "https://ivitamintherapy.com/events/",
+        "primary_label": "Contact us about your event",
+        "primary_url": "shopify://pages/contact",
         "phone": "512-275-6448",
         "tinted": true
       }
