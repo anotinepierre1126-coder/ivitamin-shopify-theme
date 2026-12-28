@@ -13,12 +13,15 @@
   "sections": {
     "iv_v_header": {
       "type": "iv-v-header",
+      "custom_css": [
+        ".iv-desktop-nav > a, .iv-desktop-nav .iv-drop > summary, .iv-desktop-nav .iv-drop a {font-size: 15px; }"
+      ],
       "settings": {
         "logo": "shopify://shop_images/ivitamin-vercel-logo-color.png",
+        "main_menu": "ivitamin-luxury-navigation",
         "phone": "512-275-6448",
         "book_label": "Book Now",
-        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
-        "main_menu": "ivitamin-luxury-navigation"
+        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
       }
     }
   },
