@@ -27,7 +27,7 @@
           "settings": {
             "column": "services",
             "title": "NAD+ Therapy",
-            "url": "https://ivitamintherapy.com/nad-plus/"
+            "url": "shopify://products/nad-plus-iv-therapy"
           }
         },
         "link2": {
@@ -35,7 +35,7 @@
           "settings": {
             "column": "services",
             "title": "Weight Loss",
-            "url": "https://ivitamintherapy.com/weight-loss-program/"
+            "url": "shopify://products/weight-management-consultation"
           }
         },
         "link3": {
@@ -115,7 +115,7 @@
           "settings": {
             "column": "company",
             "title": "Blog",
-            "url": "https://ivitamintherapy.com/purewellness/"
+            "url": "shopify://pages/purewellness"
           }
         },
         "link13": {
@@ -131,7 +131,7 @@
           "settings": {
             "column": "company",
             "title": "Events",
-            "url": "https://ivitamintherapy.com/events/"
+            "url": "shopify://pages/events"
           }
         }
       },
