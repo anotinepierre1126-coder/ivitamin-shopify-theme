@@ -14,7 +14,7 @@
       "settings": {
         "eyebrow": "Austin · Crestview · North Loop",
         "heading": "Anderson Lane",
-        "description": "Our North Austin lounge is a quiet, welcoming place for your IV hydration and wellness appointments.",
+        "description": "Our North Austin lounge is a quiet, welcoming place for your IV hydration and wellness appointments. Located next to Cover 3.",
         "address": "2700 W Anderson Lane, Suite 227, Austin, TX 78757",
         "phone": "512-275-6448",
         "hours": "Tue–Thu · 10am – 4pm\nFri–Mon · 10am – 6pm\nLast patient seated 15 minutes before close.",
@@ -28,10 +28,6 @@
     },
     "amenities": {
       "type": "iv-location-amenities",
-      "settings": {
-        "eyebrow": "The lounge",
-        "heading": "What to expect on-site."
-      },
       "blocks": {
         "item0": {
           "type": "amenity",
@@ -63,7 +59,11 @@
         "item1",
         "item2",
         "item3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "The lounge",
+        "heading": "What to expect on-site."
+      }
     }
   },
   "order": [
