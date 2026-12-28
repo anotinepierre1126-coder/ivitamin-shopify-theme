@@ -1,119 +1,172 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "iv-editorial-resource",
       "settings": {
         "layout": "hero",
+        "kicker": "Press",
         "heading": "IVitamin in the News",
         "description": "<p>Explore iVitamin’s press coverage, community events, interviews and media features.</p>",
-        "kicker": "Press",
-        "image": "shopify://shop_images/iv-about-austin-fit.jpg"
+        "image": "shopify://shop_images/iv-about-community.jpg",
+        "button_label": "",
+        "button_url": "",
+        "note": ""
       }
     },
     "stories": {
       "type": "iv-editorial-resource",
-      "settings": {
-        "layout": "press",
-        "heading": "Press coverage"
-      },
       "blocks": {
         "item0": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-austin-fit.jpg",
             "title": "IVitamin CEO on the cover of Austin Fit Magazine",
             "category": "Austin Fit Magazine · May 2023",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>Jordan Cobb featured on the cover of the magazine’s annual swimsuit issue.</p>",
-            "image": "shopify://shop_images/iv-about-austin-fit.jpg",
-            "url": "https://ivitamintherapy.com/ivitamin-ceo-on-the-cover-of-austin-fit-magazine/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/ivitamin-ceo-on-the-cover-of-austin-fit-magazine/"
           }
         },
         "item1": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-mjm.jpg",
             "title": "IVitamin at mackjackmcconaughey 2023",
             "category": "Community · April 2023",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>iVitamin sponsored the 2023 Mack, Jack &amp; McConaughey Austin events.</p>",
-            "image": "shopify://shop_images/iv-about-mjm.jpg",
-            "url": "https://ivitamintherapy.com/ivitamin-at-mackjackmcconaughey-2023/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/ivitamin-at-mackjackmcconaughey-2023/"
           }
         },
         "item2": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-austin-woman.webp",
             "title": "IVitamin is reinventing proactive wellness treatments one IV at a time",
             "category": "Austin Woman Magazine · May 2022",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>A profile of founders Jordan Cobb and Jana Gavin.</p>",
-            "image": "shopify://shop_images/iv-about-austin-woman.webp",
-            "url": "https://ivitamintherapy.com/ivitamin-is-reinventing-proactive-wellness-treatments-one-iv-at-a-time-may-1-2022-austin-woman-magazine/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/ivitamin-is-reinventing-proactive-wellness-treatments-one-iv-at-a-time-may-1-2022-austin-woman-magazine/"
           }
         },
         "item3": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-spring.jpg",
             "title": "IG Live with Andra Liemnandt: A Wellness Spring Cleaning Live Chat",
             "category": "Wellness",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>A spring conversation about self-care and wellness.</p>",
-            "image": "shopify://shop_images/iv-about-spring.jpg",
-            "url": "https://ivitamintherapy.com/ig-live-with-andraliemnandt-a-wellness-spring-cleaning-live-chat/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/ig-live-with-andraliemnandt-a-wellness-spring-cleaning-live-chat/"
           }
         },
         "item4": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-north-austin.jpg",
             "title": "IVitamin Hydration Lounge to open second location in North Austin",
             "category": "Community Impact · January 2022",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>Coverage of the opening at 2700 W. Anderson Lane.</p>",
-            "image": "shopify://shop_images/iv-about-north-austin.jpg",
-            "url": "https://ivitamintherapy.com/ivitamin-hydration-lounge-to-open-second-location-in-north-austin-jan-19-2022-community-impact/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/ivitamin-hydration-lounge-to-open-second-location-in-north-austin-jan-19-2022-community-impact/"
           }
         },
         "item5": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-community.jpg",
             "title": "Austin’s IVitamin IV Therapy Hydration Lounges",
             "category": "Community news",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>The story behind the founders and the growth of their Austin lounges.</p>",
-            "image": "shopify://shop_images/iv-about-community.jpg",
-            "url": "https://ivitamintherapy.com/austins-ivitamin-hydration-lounge-infuses-instant-lasting-health-benefits/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/austins-ivitamin-hydration-lounge-infuses-instant-lasting-health-benefits/"
           }
         },
         "item6": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-podcast.jpg",
             "title": "IVitamin Therapy of Austin on Vitamin C and more",
             "category": "Amy Edwards Podcast",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>A conversation with iVitamin's team about IV services and wellness.</p>",
-            "image": "shopify://shop_images/iv-about-podcast.jpg",
-            "url": "https://ivitamintherapy.com/ivitamin-therapy-of-austin-on-immune-boosting-vitamin-c-and-more-jordan-jana-on-amy-edwards-podcast/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/ivitamin-therapy-of-austin-on-immune-boosting-vitamin-c-and-more-jordan-jana-on-amy-edwards-podcast/"
           }
         },
         "item7": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-austin-monthly.jpg",
             "title": "What Happened When I Tried IV Vitamin Drips",
             "category": "Austin Monthly · May 2018",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>A first-person account featured in Austin Monthly.</p>",
-            "image": "shopify://shop_images/iv-about-austin-monthly.jpg",
-            "url": "https://ivitamintherapy.com/what-happened-when-i-tried-iv-vitamin-drips-may-2018-austin-monthly/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/what-happened-when-i-tried-iv-vitamin-drips-may-2018-austin-monthly/"
           }
         },
         "item8": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/iv-about-fox.jpg",
             "title": "South Austin hydration therapy clinic sees increase in flu patients",
             "category": "Fox 7 Austin",
+            "meta": "",
+            "price": "",
+            "featured": false,
             "body": "<p>Local reporting featuring iVitamin owner Jordan Cobb.</p>",
-            "image": "shopify://shop_images/iv-about-fox.jpg",
-            "url": "https://ivitamintherapy.com/south-austin-hydration-therapy-clinic-sees-increase-in-flu-patients/",
-            "link_label": "Read more"
+            "details_label": "",
+            "details": "",
+            "link_label": "Read more",
+            "url": "https://ivitamintherapy.com/south-austin-hydration-therapy-clinic-sees-increase-in-flu-patients/"
           }
         }
       },
@@ -127,15 +180,27 @@
         "item6",
         "item7",
         "item8"
-      ]
+      ],
+      "settings": {
+        "layout": "press",
+        "kicker": "",
+        "heading": "Press coverage",
+        "description": "",
+        "button_label": "",
+        "button_url": "",
+        "note": ""
+      }
     },
     "cta": {
       "type": "iv-editorial-resource",
       "settings": {
         "layout": "cta",
+        "kicker": "",
         "heading": "Contact iVitamin",
+        "description": "",
         "button_label": "Contact us",
-        "button_url": "/pages/contact"
+        "button_url": "/pages/contact",
+        "note": ""
       }
     }
   },
