@@ -1,12 +1,21 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "iv-editorial-resource",
       "settings": {
         "layout": "hero",
+        "kicker": "iVitamin Memberships",
         "heading": "Perks of being an IVIP member",
         "description": "<p>IVIP members enjoy preferential pricing, membership benefits and a supportive wellness community.</p>",
-        "kicker": "iVitamin Memberships",
         "button_label": "Ask about membership",
         "button_url": "/pages/contact",
         "note": "<p>Annual savings available. Contact iVitamin for details.</p>"
@@ -14,18 +23,18 @@
     },
     "plans": {
       "type": "iv-editorial-resource",
-      "settings": {
-        "layout": "plans",
-        "heading": "Special IVIP Monthly Pricing"
-      },
       "blocks": {
         "item0": {
           "type": "card",
           "settings": {
             "title": "Base Performance",
             "category": "Monthly membership",
+            "meta": "",
             "price": "$140/mo",
+            "featured": false,
             "body": "<ul><li>IRehydrate</li><li>IRecover</li></ul>",
+            "details_label": "",
+            "details": "",
             "link_label": "Contact us to join",
             "url": "/pages/contact"
           }
@@ -35,9 +44,12 @@
           "settings": {
             "title": "Boost Performance",
             "category": "Most popular",
-            "featured": true,
+            "meta": "",
             "price": "$180/mo",
+            "featured": true,
             "body": "<ul><li>IRegenerate</li><li>IRevitalize</li><li>IRejuvenate</li><li>IRevive</li><li>IRenew</li><li>IRelief</li></ul>",
+            "details_label": "",
+            "details": "",
             "link_label": "Contact us to join",
             "url": "/pages/contact"
           }
@@ -47,8 +59,12 @@
           "settings": {
             "title": "Peak Performance Concierge",
             "category": "Concierge",
+            "meta": "",
             "price": "$275/mo",
+            "featured": false,
             "body": "<ul><li>IWantItAll</li></ul>",
+            "details_label": "",
+            "details": "",
             "link_label": "Contact us to join",
             "url": "/pages/contact"
           }
@@ -58,15 +74,19 @@
         "item0",
         "item1",
         "item2"
-      ]
+      ],
+      "settings": {
+        "layout": "plans",
+        "kicker": "",
+        "heading": "Special IVIP Monthly Pricing",
+        "description": "",
+        "button_label": "",
+        "button_url": "",
+        "note": ""
+      }
     },
     "compare": {
       "type": "iv-editorial-resource",
-      "settings": {
-        "layout": "compare",
-        "heading": "Compare membership benefits",
-        "note": "<p>Annual paid-in-full savings up to $441. Guest passes require the member to accompany guests.</p>"
-      },
       "blocks": {
         "item0": {
           "type": "benefit",
@@ -180,12 +200,22 @@
         "item7",
         "item8",
         "item9"
-      ]
+      ],
+      "settings": {
+        "layout": "compare",
+        "kicker": "",
+        "heading": "Compare membership benefits",
+        "description": "<p>On smaller screens, swipe across to compare all plans.</p>",
+        "button_label": "",
+        "button_url": "",
+        "note": "<p>Annual paid-in-full savings up to $441. Guest passes require the member to accompany guests.</p>"
+      }
     },
     "experience": {
       "type": "iv-editorial-resource",
       "settings": {
         "layout": "cta",
+        "kicker": "",
         "heading": "The membership experience",
         "description": "<p>iVitamin’s team works with members to support their wellness goals.</p>",
         "button_label": "Contact us about membership",
