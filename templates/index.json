@@ -537,10 +537,10 @@
             "category": "Weight Loss",
             "price": "",
             "icon": "",
-            "cta": "Book a Consult",
+            "cta": "Explore weight management",
             "features": "",
             "body": "Book a consultation to discuss available physician-supervised programs.",
-            "url": "https://ivitamintherapy.com/weight-loss-program/",
+            "url": "shopify://products/weight-management-consultation",
             "image": "shopify://shop_images/ivitamin-image-25.png",
             "featured": false
           }
