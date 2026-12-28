@@ -11,8 +11,6 @@
   "current": {
     "logo_height": 36,
     "logo_height_mobile": 28,
-    "page_background_color": "{{ settings.color_palette.background }}",
-    "page_width": "narrow",
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "type_body_font": "inter_n4",
     "type_subheading_font": "inter_n5",
@@ -44,6 +42,8 @@
     "type_font_h6": "subheading",
     "type_size_h6": "12",
     "type_line_height_h6": "display-loose",
+    "page_background_color": "{{ settings.color_palette.background }}",
+    "page_width": "narrow",
     "page_transition_enabled": false,
     "transition_to_main_product": false,
     "card_hover_effect": "none",
@@ -102,12 +102,6 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
-    "color_palette": {
-      "background": "#ffffff",
-      "foreground": "#000000",
-      "color1": "#333333",
-      "color2": "#DFDFDF"
-    },
     "iv_v_body": "dm_sans_n4",
     "iv_v_display": "dm_serif_display_n4",
     "sections": {
@@ -117,27 +111,11 @@
           "logo": "shopify://shop_images/ivitamin-vercel-logo-color.png",
           "phone": "512-275-6448",
           "book_label": "Book Now",
-          "services_label": "Services",
-          "locations_label": "Locations",
-          "about_label": "About Us",
-          "events_label": "Events",
-          "franchise_label": "Franchise",
-          "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
-          "about_url": "https://ivitamintherapy.com/about/ivitamin-team/",
-          "events_url": "https://ivitamintherapy.com/events/",
-          "franchise_url": "https://ivitamintherapy.com/franchise/",
-          "contact_url": "https://ivitamintherapy.com/contact/"
+          "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
         }
       },
       "iv-v-footer": {
         "type": "iv-v-footer",
-        "settings": {
-          "brand": "iVitamin",
-          "description": "Austin’s premier IV therapy and wellness lounge. Personalized drips and licensed providers, delivered in-clinic or wherever you are.",
-          "disclaimer": "Some ingredients used in our IV therapies may be compounded and are not reviewed or approved by the FDA. Compounded medications are prepared by licensed 503A or 503B compounding pharmacies. These therapies have not been evaluated by the FDA for safety or effectiveness and are not intended to diagnose, treat, cure, or prevent any disease.",
-          "location_text": "Austin, TX · South Congress · Anderson · Mobile",
-          "copyright": "© 2026 iVitamin Hydration Lounge. All rights reserved."
-        },
         "blocks": {
           "link0": {
             "type": "link",
@@ -303,8 +281,22 @@
           "link15",
           "link16",
           "link17"
-        ]
+        ],
+        "settings": {
+          "brand": "iVitamin",
+          "description": "Austin’s premier IV therapy and wellness lounge. Personalized drips and licensed providers, delivered in-clinic or wherever you are.",
+          "disclaimer": "Some ingredients used in our IV therapies may be compounded and are not reviewed or approved by the FDA. Compounded medications are prepared by licensed 503A or 503B compounding pharmacies. These therapies have not been evaluated by the FDA for safety or effectiveness and are not intended to diagnose, treat, cure, or prevent any disease.",
+          "location_text": "Austin, TX · South Congress · Anderson · Mobile",
+          "copyright": "© 2026 iVitamin Hydration Lounge. All rights reserved."
+        }
       }
+    },
+    "content_for_index": [],
+    "color_palette": {
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "color1": "#333333",
+      "color2": "#DFDFDF"
     }
   },
   "presets": {
