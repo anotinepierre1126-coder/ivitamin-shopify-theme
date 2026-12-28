@@ -21,7 +21,7 @@
       <summary>{{ link.title | escape }} {{ chevron }}</summary>
       <ul class="iv-menu-children" role="list">
         {% if link.url != blank and link.url != '#' and link.url != '/#' %}
-          <li><a href="{% if link.url == '/products/nad-plus-iv-therapy' or link.url == 'https://ivitamintherapy.com/nad-plus/' %}/pages/nad-plus{% else %}{{ link.url | escape }}{% endif %}"{% if link.current %} aria-current="page"{% elsif request.path == '/pages/nad-plus' %}{% if link.url == '/products/nad-plus-iv-therapy' or link.url == 'https://ivitamintherapy.com/nad-plus/' %} aria-current="page"{% endif %}{% endif %}>View all {{ link.title | escape }}</a></li>
+          <li><a href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>View all {{ link.title | escape }}</a></li>
         {% endif %}
         {% for child in link.links %}
           <li>
@@ -30,15 +30,15 @@
                 <summary><span>{{ child.title | escape }}</span>{{ chevron }}</summary>
                 <ul class="iv-subgroup-links" role="list">
                   {% if child.url != blank and child.url != '#' and child.url != '/#' %}
-                    <li><a href="{% if child.url == '/products/nad-plus-iv-therapy' or child.url == 'https://ivitamintherapy.com/nad-plus/' %}/pages/nad-plus{% else %}{{ child.url | escape }}{% endif %}"{% if child.current %} aria-current="page"{% elsif request.path == '/pages/nad-plus' %}{% if child.url == '/products/nad-plus-iv-therapy' or child.url == 'https://ivitamintherapy.com/nad-plus/' %} aria-current="page"{% endif %}{% endif %}>View all {{ child.title | escape }}</a></li>
+                    <li><a href="{{ child.url | escape }}"{% if child.current %} aria-current="page"{% endif %}>View all {{ child.title | escape }}</a></li>
                   {% endif %}
                   {% for grandchild in child.links %}
-                    <li><a href="{% if grandchild.url == '/products/nad-plus-iv-therapy' or grandchild.url == 'https://ivitamintherapy.com/nad-plus/' %}/pages/nad-plus{% else %}{{ grandchild.url | escape }}{% endif %}"{% if grandchild.current %} aria-current="page"{% elsif request.path == '/pages/nad-plus' %}{% if grandchild.url == '/products/nad-plus-iv-therapy' or grandchild.url == 'https://ivitamintherapy.com/nad-plus/' %} aria-current="page"{% endif %}{% endif %}>{{ grandchild.title | escape }}</a></li>
+                    <li><a href="{{ grandchild.url | escape }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
                   {% endfor %}
                 </ul>
               </details>
             {% elsif child.url != blank and child.url != '#' and child.url != '/#' %}
-              <a href="{% if child.url == '/products/nad-plus-iv-therapy' or child.url == 'https://ivitamintherapy.com/nad-plus/' %}/pages/nad-plus{% else %}{{ child.url | escape }}{% endif %}"{% if child.current %} aria-current="page"{% elsif request.path == '/pages/nad-plus' %}{% if child.url == '/products/nad-plus-iv-therapy' or child.url == 'https://ivitamintherapy.com/nad-plus/' %} aria-current="page"{% endif %}{% endif %}>{{ child.title | escape }}</a>
+              <a href="{{ child.url | escape }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
             {% else %}
               <span class="iv-menu-group">{{ child.title | escape }}</span>
             {% endif %}
@@ -47,6 +47,6 @@
       </ul>
     </details>
   {% elsif link.url != blank and link.url != '#' and link.url != '/#' %}
-    <a class="{{ row_class }}" href="{% if link.url == '/products/nad-plus-iv-therapy' or link.url == 'https://ivitamintherapy.com/nad-plus/' %}/pages/nad-plus{% else %}{{ link.url | escape }}{% endif %}"{% if link.current %} aria-current="page"{% elsif request.path == '/pages/nad-plus' %}{% if link.url == '/products/nad-plus-iv-therapy' or link.url == 'https://ivitamintherapy.com/nad-plus/' %} aria-current="page"{% endif %}{% endif %}>{{ link.title | escape }}</a>
+    <a class="{{ row_class }}" href="{{ link.url | escape }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
   {% endif %}
 {% endfor %}
