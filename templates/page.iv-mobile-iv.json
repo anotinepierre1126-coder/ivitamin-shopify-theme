@@ -19,7 +19,7 @@
         "description": "Our licensed professionals bring IV therapy to your home, hotel, office, or event across the Austin area. Contact us to check appointment availability.",
         "image": "shopify://shop_images/ivitamin-vercel-mobile.png",
         "image_alt": "iVitamin mobile IV therapy",
-        "primary_label": "Book Mobile IV Therapy",
+        "primary_label": "Request Mobile IV Therapy",
         "primary_url": "#book",
         "phone": "512-275-6448",
         "duration": "On-site appointments",
@@ -114,11 +114,11 @@
     "cta": {
       "type": "iv-subpage-cta",
       "settings": {
-        "eyebrow": "Book your visit",
+        "eyebrow": "Request your visit",
         "heading": "Ready to feel",
         "accent": "your best?",
-        "description": "Explore appointment availability online, or call our team to plan your mobile visit.",
-        "primary_label": "Book online",
+        "description": "Request a mobile visit online, or call our team to plan your visit. Your request is not confirmed until our team confirms the details.",
+        "primary_label": "Request a visit",
         "primary_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services/7c82161b-b2ce-4706-b9c0-aef0a6050731?serviceid=a0c51118-b6f4-492d-889d-a0dac99d3400",
         "phone": "512-275-6448",
         "tinted": true
