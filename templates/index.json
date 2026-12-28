@@ -377,10 +377,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRenew",
+            "cta": "Explore iRenew",
             "features": "",
             "body": "Explore our signature IV fluids and electrolytes.",
-            "url": "https://ivitamintherapy.com/iv-irenew/",
+            "url": "shopify://products/irenew-iv-drip",
             "image": "shopify://shop_images/ivitamin-vercel-bag-irenew.png",
             "featured": false
           }
@@ -393,10 +393,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRevive",
+            "cta": "Explore iRevive",
             "features": "",
             "body": "A signature vitamin infusion; discuss the formula with your provider.",
-            "url": "https://ivitamintherapy.com/menu-2/irevive/",
+            "url": "shopify://products/irevive-iv-drip",
             "image": "shopify://shop_images/ivitamin-vercel-bag-irevive.png",
             "featured": false
           }
@@ -425,7 +425,7 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRehydrate",
+            "cta": "Explore iRehydrate",
             "features": "",
             "body": "An IV hydration option designed to replenish fluids.",
             "url": "shopify://products/irehydrate-iv-drip",
@@ -521,7 +521,7 @@
             "category": "NAD+ Therapy",
             "price": "",
             "icon": "",
-            "cta": "Book NAD+ IV",
+            "cta": "Explore NAD+ IV",
             "features": "",
             "body": "Learn about NAD+ IV therapy and discuss suitability with our team.",
             "url": "shopify://products/nad-plus-iv-therapy",
