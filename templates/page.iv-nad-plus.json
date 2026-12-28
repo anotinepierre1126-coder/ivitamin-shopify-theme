@@ -1,0 +1,356 @@
+{
+  "sections": {
+    "hero": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "hero",
+        "eyebrow": "Elite services · Austin, Texas",
+        "heading": "NAD+ IV therapy for cellular wellness.",
+        "description": "Explore iVitamin’s NAD+ IV infusions and intramuscular injections. NAD+ is a naturally occurring coenzyme that plays an essential role in how cells process energy. Our licensed team can help you understand your options.",
+        "image": "shopify://shop_images/iv-nad-hero.png",
+        "button_label": "Book NAD+ IV",
+        "button_href": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "note": "A licensed provider will assess your medical history, goals and suitability before treatment."
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "2–4 hrs",
+            "text": "Typical IV visit"
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "From $449",
+            "text": "Single NAD+ IV"
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "IV & IM",
+            "text": "Two administration options"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "press": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "press",
+        "heading": "As seen on",
+        "button_href": "/pages/press"
+      }
+    },
+    "goals": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "goals",
+        "eyebrow": "The science of NAD+",
+        "heading": "A more informed approach to wellness.",
+        "description": "NAD+ is involved in cellular metabolism. Here are three areas of interest to discuss with your provider. Benefits of NAD+ infusions for these wellness goals have not yet been established."
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Healthy aging",
+            "text": "Explore what researchers are learning about NAD+ levels, aging and cellular function."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Performance & focus",
+            "text": "Discuss your activity, recovery and concentration goals with a healthcare professional."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Energy metabolism",
+            "text": "Learn how NAD+ participates in the biochemical processes that convert nutrients into usable energy."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "steps": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "steps",
+        "heading": "Your visit, made simple.",
+        "description": "Receive personalized guidance at either Austin lounge or ask about mobile service.",
+        "button_label": "Book NAD+ IV",
+        "button_href": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Book your appointment",
+            "text": "Choose a convenient location or inquire about mobile care."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Meet your provider",
+            "text": "Review your health history, treatment options, risks and questions."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Receive your treatment",
+            "text": "If appropriate, a licensed provider prepares and administers treatment while monitoring your comfort."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3"
+      ]
+    },
+    "formula": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "formula",
+        "eyebrow": "Inside the formula",
+        "heading": "Get to know the NAD+ IV.",
+        "description": "Our NAD+ IV is delivered through an intravenous infusion by a licensed healthcare provider. The treatment and infusion rate are determined individually.",
+        "image": "shopify://shop_images/iv-nad-formula.png",
+        "button_label": "Book NAD+ IV",
+        "button_href": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "NAD+",
+            "text": "Nicotinamide adenine dinucleotide is a coenzyme that occurs naturally in the body."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Allow 2–4 hours",
+            "text": "Visit duration can vary with the treatment selected and your provider’s assessment."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Clinic or mobile",
+            "text": "Ask about availability at a lounge, home, hotel or office."
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "Provider-led IV delivery",
+            "text": "NAD+ is administered intravenously. Clinical superiority over other routes has not been established."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "difference": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "difference",
+        "heading": "What sets iVitamin apart."
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "Transparent pricing",
+            "text": "A single IV price includes the treatment and provider consultation. Mobile travel fees may apply."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "Care built around you",
+            "text": "Review the options and individual considerations with your care team."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "Ongoing support",
+            "text": "Your provider can discuss whether a follow-up or repeat visit is appropriate."
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "Healthcare professionals",
+            "text": "Pharmacist-led care with quality and safety at the center of the experience."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "about": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "about",
+        "eyebrow": "About this treatment",
+        "heading": "The science behind NAD+.",
+        "description": "NAD+ helps enzymes carry out cellular processes including energy metabolism. Its levels can change with age, but that does not establish that giving NAD+ intravenously or intramuscularly reverses aging or improves health outcomes. Learn about the available treatments and the evidence with your provider.",
+        "image": "shopify://shop_images/iv-nad-about.png",
+        "button_label": "Book NAD+ IV",
+        "button_href": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "note": "Non-member pricing starts at $449 per IV. Eligible members receive 10% off."
+      }
+    },
+    "pricing": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "pricing",
+        "eyebrow": "NAD+ options & pricing",
+        "heading": "Choose your treatment with your provider.",
+        "description": "Compare IV infusion and IM injection options, including single-visit and four-visit package pricing from iVitamin's published NAD+ menu.",
+        "button_href": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "note": "Mobile calls: $25/hour, as listed on iVitamin’s original service menu. Confirm current pricing, package terms, member eligibility, availability and the appropriate dose with the iVitamin team. Packages do not imply a recommended treatment schedule."
+      },
+      "blocks": {
+        "item1": {
+          "type": "price",
+          "settings": {
+            "group": "IV",
+            "title": "500 mg",
+            "price": "$449",
+            "pack": "$1,599"
+          }
+        },
+        "item2": {
+          "type": "price",
+          "settings": {
+            "group": "IV",
+            "title": "1,000 mg",
+            "price": "$895",
+            "pack": "$3,199"
+          }
+        },
+        "item3": {
+          "type": "price",
+          "settings": {
+            "group": "IM",
+            "title": "50 mg",
+            "price": "$50",
+            "pack": "$175"
+          }
+        },
+        "item4": {
+          "type": "price",
+          "settings": {
+            "group": "IM",
+            "title": "100 mg",
+            "price": "$100",
+            "pack": "$375"
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "faq": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "faq",
+        "eyebrow": "Your questions, answered",
+        "heading": "Frequently asked questions.",
+        "description": "Not sure which option to book? Start with a conversation with a licensed provider.",
+        "note": "For educational purposes only. NAD+ IV and IM wellness benefits remain unproven; these services are not intended to diagnose, treat, cure or prevent disease. Injectable NAD+ can cause adverse reactions; the FDA has received reports of serious reactions associated with compounded NAD+ injections."
+      },
+      "blocks": {
+        "item1": {
+          "type": "item",
+          "settings": {
+            "title": "What is NAD+?",
+            "text": "Nicotinamide adenine dinucleotide (NAD+) is a coenzyme present in living cells. It is involved in energy metabolism and other cellular processes."
+          }
+        },
+        "item2": {
+          "type": "item",
+          "settings": {
+            "title": "What are the benefits of NAD+?",
+            "text": "NAD+ is involved in important cellular functions, but evidence of meaningful health benefits from IV or IM NAD+ in people is limited. Claims about reversing aging, improving cognition or enhancing performance have not been established. Discuss your goals, risks and alternatives with your provider."
+          }
+        },
+        "item3": {
+          "type": "item",
+          "settings": {
+            "title": "How is it administered?",
+            "text": "IV NAD+ is infused through a vein, typically over approximately two to four hours. IM NAD+ is given into a muscle by a qualified provider. Your provider evaluates whether a treatment is appropriate and monitors you for side effects."
+          }
+        },
+        "item4": {
+          "type": "item",
+          "settings": {
+            "title": "How do I know if NAD+ is right for me?",
+            "text": "Schedule a consultation with iVitamin. Your provider can review your health history and medications, explain possible risks and discuss alternatives before you choose a treatment."
+          }
+        }
+      },
+      "block_order": [
+        "item1",
+        "item2",
+        "item3",
+        "item4"
+      ]
+    },
+    "cta": {
+      "type": "iv-nad-editorial",
+      "settings": {
+        "region": "cta",
+        "eyebrow": "Your next step",
+        "heading": "Make time for your wellness.",
+        "description": "Explore NAD+ with the iVitamin team and choose a visit that fits your needs.",
+        "button_label": "Book NAD+ IV",
+        "button_href": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "press",
+    "goals",
+    "steps",
+    "formula",
+    "difference",
+    "about",
+    "pricing",
+    "faq",
+    "cta"
+  ]
+}
