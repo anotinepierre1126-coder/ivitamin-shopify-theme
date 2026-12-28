@@ -21,17 +21,13 @@
         "image": "shopify://shop_images/ivitamin-vercel-loc-south-congress.png",
         "image_alt": "iVitamin South Congress lounge reception",
         "book_label": "Book at South Congress",
-        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "book_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services/ac34005c-8a52-47c0-96ab-4f4357ad83e5",
         "directions_label": "Get directions",
         "directions_url": "https://maps.google.com/?q=515%20S%20Congress%20Ave%20%23104%2C%20Austin%2C%20TX%2078704"
       }
     },
     "amenities": {
       "type": "iv-location-amenities",
-      "settings": {
-        "eyebrow": "The lounge",
-        "heading": "What to expect on-site."
-      },
       "blocks": {
         "item0": {
           "type": "amenity",
@@ -63,7 +59,11 @@
         "item1",
         "item2",
         "item3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "The lounge",
+        "heading": "What to expect on-site."
+      }
     }
   },
   "order": [
