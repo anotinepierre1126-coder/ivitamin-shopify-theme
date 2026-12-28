@@ -647,7 +647,7 @@
             "title": "NAD+ IV therapy",
             "body": "Learn about this service and ask your provider about suitability.",
             "cta": "Explore NAD+",
-            "url": "https://ivitamintherapy.com/nad-plus/"
+            "url": "shopify://products/nad-plus-iv-therapy"
           }
         },
         "item2": {
@@ -969,7 +969,7 @@
             "cta": "Explore membership",
             "features": "Ask about monthly treatment options|Discuss membership pricing|Explore member benefits",
             "body": "Explore membership options.",
-            "url": "https://ivitamintherapy.com/memberships/",
+            "url": "shopify://pages/memberships",
             "featured": false
           }
         },
@@ -984,7 +984,7 @@
             "cta": "Explore membership",
             "features": "Explore available plans|Discuss your preferred treatments|Ask about member benefits",
             "body": "Talk with our team about membership.",
-            "url": "https://ivitamintherapy.com/memberships/",
+            "url": "shopify://pages/memberships",
             "featured": true
           }
         },
@@ -999,7 +999,7 @@
             "cta": "Explore membership",
             "features": "Discuss treatment preferences|Ask about availability|Learn about mobile options",
             "body": "Discover a personalized wellness plan.",
-            "url": "https://ivitamintherapy.com/memberships/",
+            "url": "shopify://pages/memberships",
             "featured": false
           }
         }
