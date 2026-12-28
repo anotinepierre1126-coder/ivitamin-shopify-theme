@@ -962,7 +962,7 @@
         "item0": {
           "type": "item",
           "settings": {
-            "title": "Essential",
+            "title": "Base Performance",
             "tag": "",
             "category": "",
             "price": "",
@@ -977,7 +977,7 @@
         "item1": {
           "type": "item",
           "settings": {
-            "title": "Signature",
+            "title": "Boost Performance",
             "tag": "Membership",
             "category": "",
             "price": "",
@@ -992,7 +992,7 @@
         "item2": {
           "type": "item",
           "settings": {
-            "title": "Elite",
+            "title": "Peak Performance Concierge",
             "tag": "",
             "category": "",
             "price": "",
