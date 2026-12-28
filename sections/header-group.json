@@ -17,9 +17,9 @@
         ".iv-desktop-nav > a,.iv-desktop-nav .iv-drop > summary,.iv-desktop-nav .iv-drop a {font-size: 15px;}",
         ".iv-mobile-row[href=\"/pages/franchise\"] {display: none;}",
         ".iv-mobile-book {position: sticky; bottom: 0; z-index: 1;}",
-        ".iv-brand img {width: 160px; height: auto;}",
+        ".iv-brand img {width: clamp(160px, 16vw, 200px); height: auto;}",
         "@media (max-width: 1023px) {.iv-brand img {width: clamp(90px, calc(100vw - 220px), 130px); }}",
-        "@media (max-width: 740px) {.iv-nav-capsule {padding-right: 18px; } }"
+        "@media (max-width: 740px) {.iv-nav-capsule {padding-right: 18px; }}"
       ],
       "settings": {
         "logo": "shopify://shop_images/ivitamin-vercel-logo-color.png",
