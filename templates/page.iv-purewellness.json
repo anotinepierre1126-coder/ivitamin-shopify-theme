@@ -196,10 +196,10 @@
       "settings": {
         "layout": "cta",
         "kicker": "",
-        "heading": "Pure Wellness — All Articles",
+        "heading": "Pure Wellness — More Articles",
         "description": "",
-        "button_label": "Explore the full original archive",
-        "button_url": "https://ivitamintherapy.com/purewellness/",
+        "button_label": "Browse articles",
+        "button_url": "shopify://blogs/news",
         "note": ""
       }
     }
