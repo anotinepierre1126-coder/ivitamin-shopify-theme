@@ -553,10 +553,11 @@
             "category": "Body Sculpting",
             "price": "",
             "icon": "",
-            "cta": "Book Emsculpt NEO",
+            "cta": "Explore Emsculpt NEO",
             "features": "",
             "body": "Ask about our body contouring services.",
-            "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+            "url": "shopify://products/emsculpt-neo",
+            "image": "shopify://shop_images/emsulpt3.png",
             "featured": false
           }
         },
@@ -568,11 +569,11 @@
             "category": "Body Sculpting",
             "price": "",
             "icon": "",
-            "cta": "Book EMFACE",
+            "cta": "Explore EMFACE",
             "features": "",
             "body": "Explore our facial treatment offering.",
-            "url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
-            "image": "shopify://shop_images/ivitamin-Emface_PIC_A012-C067_ENUS100.jpg",
+            "url": "shopify://products/emface",
+            "image": "shopify://shop_images/emface-austin-texas-at-ivitamin-1024x688.jpg",
             "featured": false
           }
         },
