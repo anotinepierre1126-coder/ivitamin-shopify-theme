@@ -409,10 +409,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRejuvenate",
+            "cta": "Explore iRejuvenate",
             "features": "",
             "body": "Explore our rejuvenation-focused vitamin infusion.",
-            "url": "https://ivitamintherapy.com/iv-irejuvenate/",
+            "url": "shopify://products/irejuvenate-iv-drip",
             "image": "shopify://shop_images/ivitamin-vercel-bag-irejuvenate.png",
             "featured": false
           }
@@ -441,10 +441,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRegenerate",
+            "cta": "Explore iRegenerate",
             "features": "",
             "body": "Explore the athlete-focused IV menu with your provider.",
-            "url": "https://ivitamintherapy.com/menu-2/iregenerate/",
+            "url": "shopify://products/iregenerate-iv-drip",
             "image": "shopify://shop_images/ivitamin-image-16.png",
             "featured": false
           }
@@ -457,10 +457,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IReduce",
+            "cta": "Explore iReduce",
             "features": "",
             "body": "Talk with our clinical team about available IV options.",
-            "url": "https://ivitamintherapy.com/menu-2/ireduce/",
+            "url": "shopify://products/ireduce-iv-drip",
             "image": "shopify://shop_images/ivitamin-image-21.png",
             "featured": false
           }
@@ -473,10 +473,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRevitalize",
+            "cta": "Explore iRevitalize",
             "features": "",
             "body": "Explore our signature nutrient blend.",
-            "url": "https://ivitamintherapy.com/menu-2/irevitalize/",
+            "url": "shopify://products/irevitalize-iv-drip",
             "image": "shopify://shop_images/ivitamin-image-17.png",
             "featured": false
           }
@@ -489,10 +489,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IWantItAll",
+            "cta": "Explore iWantItAll",
             "features": "",
             "body": "Our comprehensive signature IV option.",
-            "url": "https://ivitamintherapy.com/iv-iwantitall/",
+            "url": "shopify://products/iwantitall-iv-drip",
             "image": "shopify://shop_images/ivitamin-image-23.png",
             "featured": false
           }
@@ -505,10 +505,10 @@
             "category": "Signature Drips",
             "price": "",
             "icon": "",
-            "cta": "Book IRecover",
+            "cta": "Explore iRecover",
             "features": "",
             "body": "Explore the IRecover IV treatment.",
-            "url": "https://ivitamintherapy.com/menu-2/irecover/",
+            "url": "shopify://products/irecover-iv-drip",
             "image": "shopify://shop_images/ivitamin-image-15.png",
             "featured": false
           }
