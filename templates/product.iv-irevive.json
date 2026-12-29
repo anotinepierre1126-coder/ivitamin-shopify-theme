@@ -25,10 +25,10 @@
           "name": "t:names.video",
           "settings": {
             "source": "url",
-            "video_url": "https://www.youtube.com/watch?v=ysSgicva_Zw&source_ve_path=NzY3NTg&embeds_referring_euri=https%3A%2F%2Fivitamintherapy.com%2F&embeds_referring_origin=https%3A%2F%2Fivitamintherapy.com",
+            "video_url": "https://www.youtube.com/watch?v=t3K_9h1C_9o",
             "video_autoplay": false,
             "video_loop": false,
-            "alt": "IWANTITALL",
+            "alt": "Myers Cocktail",
             "custom_width": 50,
             "custom_width_mobile": 100,
             "aspect_ratio": "16/9",
