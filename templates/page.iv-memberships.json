@@ -202,7 +202,7 @@
         "item9"
       ],
       "custom_css": [
-        "@media (max-width: 749px) {.iv-resource-table table {min-width: 500px; table-layout: fixed; } .iv-resource-table th:first-child {position: sticky; left: 0; z-index: 1; width: 34%; background: #faf9f3; } .iv-resource-table thead th:first-child {z-index: 2; background: #4b4a25; } }"
+        "@media (max-width: 749px) {.iv-resource-table table {min-width: 500px; table-layout: fixed; } .iv-resource-table th:first-child {position: sticky; left: 0; z-index: 1; width: 34%; background: #faf9f3; } .iv-resource-table thead th:first-child {z-index: 2; background: #4b4a25; }}"
       ],
       "settings": {
         "layout": "compare",
@@ -225,12 +225,74 @@
         "button_url": "/pages/contact",
         "note": "<p>Membership enrollment and questions are handled by iVitamin. Prices and terms are those displayed on the original membership page.</p>"
       }
+    },
+    "section_gFHG3m": {
+      "type": "section",
+      "blocks": {
+        "video_VFc7xE": {
+          "type": "video",
+          "name": "t:names.video",
+          "settings": {
+            "source": "url",
+            "video_url": "https://www.youtube.com/watch?v=orqfKWurkK0",
+            "video_autoplay": false,
+            "video_loop": false,
+            "alt": "IV Hydration Membership! What are the perks?",
+            "custom_width": 100,
+            "custom_width_mobile": 100,
+            "aspect_ratio": "16/9",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "video_VFc7xE"
+      ],
+      "name": "t:names.video_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
     }
   },
   "order": [
     "hero",
     "plans",
     "compare",
-    "experience"
+    "experience",
+    "section_gFHG3m"
   ]
 }
