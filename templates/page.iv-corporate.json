@@ -27,6 +27,67 @@
         "style": "service"
       }
     },
+    "section_hGwgRT": {
+      "type": "section",
+      "blocks": {
+        "video_peTwan": {
+          "type": "video",
+          "name": "t:names.video",
+          "settings": {
+            "source": "url",
+            "video_url": "https://www.youtube.com/watch?v=PYoKOYD2A_A&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fivitamintherapy.com%2F&embeds_referring_origin=https%3A%2F%2Fivitamintherapy.com",
+            "video_autoplay": false,
+            "video_loop": false,
+            "alt": "Corporate Wellness Is Now Available At IVitamin",
+            "custom_width": 100,
+            "custom_width_mobile": 100,
+            "aspect_ratio": "16/9",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "video_peTwan"
+      ],
+      "name": "t:names.video_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    },
     "benefits": {
       "type": "iv-subpage-benefits",
       "blocks": {
@@ -124,47 +185,69 @@
         "tinted": true
       }
     },
-    "section_hGwgRT": {
+    "section_YRY6ae": {
       "type": "section",
       "blocks": {
-        "video_peTwan": {
-          "type": "video",
-          "name": "t:names.video",
+        "text_A83TEc": {
+          "type": "text",
+          "name": "t:names.heading",
           "settings": {
-            "source": "url",
-            "video_url": "https://www.youtube.com/watch?v=PYoKOYD2A_A&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fivitamintherapy.com%2F&embeds_referring_origin=https%3A%2F%2Fivitamintherapy.com",
-            "video_autoplay": false,
-            "video_loop": false,
-            "alt": "Corporate Wellness Is Now Available At IVitamin",
-            "custom_width": 100,
-            "custom_width_mobile": 100,
-            "aspect_ratio": "16/9",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_color": "",
-            "border_radius": 0,
+            "text": "<h2>Corporate Wellness</h2>",
+            "width": "fit-content",
+            "max_width": "normal",
+            "alignment": "left",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {}
+        },
+        "button_N37bU4": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "View corporate wellness flyer",
+            "link": "https://cdn.shopify.com/s/files/1/0876/5626/8011/files/IVitamin-Corporate-Flyer.pdf?v=1798512574",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "video_peTwan"
+        "text_A83TEc",
+        "button_N37bU4"
       ],
-      "name": "t:names.video_section",
+      "name": "t:names.rich_text_section",
       "settings": {
         "content_direction": "column",
         "vertical_on_mobile": true,
         "horizontal_alignment": "flex-start",
         "vertical_alignment": "center",
         "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
+        "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
-        "gap": 16,
+        "gap": 25,
         "section_width": "page-width",
         "section_height": "",
         "section_height_custom": 50,
@@ -181,14 +264,15 @@
         "border_opacity": 100,
         "border_color": "",
         "border_radius": 0,
-        "padding-block-start": 32,
-        "padding-block-end": 32
+        "padding-block-start": 48,
+        "padding-block-end": 48
       }
     }
   },
   "order": [
     "hero",
     "section_hGwgRT",
+    "section_YRY6ae",
     "benefits",
     "related",
     "cta"
