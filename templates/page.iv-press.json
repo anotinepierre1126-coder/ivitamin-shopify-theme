@@ -155,6 +155,7 @@
         },
         "item8": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/iv-about-fox.jpg",
             "title": "South Austin hydration therapy clinic sees increase in flu patients",
