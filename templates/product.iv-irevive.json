@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "iv-service-hero",
+      "settings": {
+        "booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "catalog_url": "/collections/wellness-services",
+        "memberships_url": "/pages/memberships"
+      }
+    },
+    "section_c7Hxrg": {
+      "type": "section",
+      "blocks": {
+        "video_nP9GzT": {
+          "type": "video",
+          "name": "t:names.video",
+          "settings": {
+            "source": "url",
+            "video_url": "https://www.youtube.com/watch?v=ysSgicva_Zw",
+            "video_autoplay": false,
+            "video_loop": false,
+            "alt": "IWANTITALL",
+            "custom_width": 50,
+            "custom_width_mobile": 100,
+            "aspect_ratio": "16/9",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_color": "",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "video_nP9GzT"
+      ],
+      "name": "t:names.video_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 16,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    },
+    "details": {
+      "type": "iv-service-information",
+      "blocks": {
+        "suitability": {
+          "type": "question",
+          "settings": {
+            "question": "How do I know if this service is right for me?",
+            "answer": "<p>Discuss your health goals, medical history and any questions with a licensed provider before treatment. They can advise on suitability, risks and alternatives.</p>"
+          }
+        },
+        "booking": {
+          "type": "question",
+          "settings": {
+            "question": "How do I book a visit?",
+            "answer": "<p>Choose Book Your Experience to select an available location, service and appointment time in our booking system. Confirm the final price when booking.</p>"
+          }
+        },
+        "membership": {
+          "type": "question",
+          "settings": {
+            "question": "Do members receive special pricing?",
+            "answer": "<p>IVIP membership benefits vary by plan and service. Visit the membership page or confirm your eligibility with the iVitamin team.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "suitability",
+        "booking",
+        "membership"
+      ],
+      "settings": {
+        "booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services",
+        "memberships_url": "/pages/memberships"
+      }
+    },
+    "related": {
+      "type": "iv-service-related",
+      "settings": {
+        "collection": "wellness-services",
+        "booking_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "section_c7Hxrg",
+    "details",
+    "related"
+  ]
+}
