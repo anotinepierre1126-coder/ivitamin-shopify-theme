@@ -25,10 +25,10 @@
           "name": "t:names.video",
           "settings": {
             "source": "url",
-            "video_url": "https://www.youtube.com/watch?v=ysSgicva_Zw",
+            "video_url": "https://www.youtube.com/watch?v=AeQAG0UZrGg",
             "video_autoplay": false,
             "video_loop": false,
-            "alt": "IWANTITALL",
+            "alt": "iRehydrate",
             "custom_width": 50,
             "custom_width_mobile": 100,
             "aspect_ratio": "16/9",
