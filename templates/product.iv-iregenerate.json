@@ -25,10 +25,10 @@
           "name": "t:names.video",
           "settings": {
             "source": "url",
-            "video_url": "https://www.youtube.com/watch?v=rGyErRk6WMs&time_continue=0&source_ve_path=NzY3NTg&embeds_referring_euri=https%3A%2F%2Fivitamintherapy.com%2F&embeds_referring_origin=https%3A%2F%2Fivitamintherapy.com",
+            "video_url": "https://www.youtube.com/watch?v=MgYNPlBFeEM",
             "video_autoplay": false,
             "video_loop": false,
-            "alt": "iRegenerate",
+            "alt": "iRejuvenate",
             "custom_width": 50,
             "custom_width_mobile": 100,
             "aspect_ratio": "16/9",
