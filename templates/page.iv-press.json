@@ -50,11 +50,11 @@
             "meta": "",
             "price": "",
             "featured": false,
-            "body": "<p>iVitamin sponsored the 2023 Mack, Jack &amp; McConaughey Austin events.</p>",
+            "body": "<p>iVitamin sponsored the 2023 Mack, Jack & McConaughey Austin events.</p>",
             "details_label": "",
             "details": "",
             "link_label": "Read more",
-            "url": "https://ivitamintherapy.com/ivitamin-at-mackjackmcconaughey-2023/"
+            "url": "shopify://blogs/news/ivitamin-at-mackjackmcconaughey-2023"
           }
         },
         "item2": {
@@ -86,7 +86,7 @@
             "details_label": "",
             "details": "",
             "link_label": "Read more",
-            "url": "https://ivitamintherapy.com/ig-live-with-andraliemnandt-a-wellness-spring-cleaning-live-chat/"
+            "url": "shopify://blogs/news/ig-live-with-andraliemnandt-a-wellness-spring-cleaning-live-chat"
           }
         },
         "item4": {
