@@ -27,103 +27,6 @@
         "style": "service"
       }
     },
-    "benefits": {
-      "type": "iv-subpage-benefits",
-      "blocks": {
-        "item0": {
-          "type": "card",
-          "settings": {
-            "title": "In-home comfort",
-            "body": "Relax in your own home, hotel suite or workspace.",
-            "icon": "heart"
-          }
-        },
-        "item1": {
-          "type": "card",
-          "settings": {
-            "title": "Group visits",
-            "body": "Bridal parties, retreats, and executive teams welcome.",
-            "icon": "users"
-          }
-        },
-        "item2": {
-          "type": "card",
-          "settings": {
-            "title": "Flexible booking",
-            "body": "Contact our team to check same-day and upcoming availability.",
-            "icon": "clock"
-          }
-        }
-      },
-      "block_order": [
-        "item0",
-        "item1",
-        "item2"
-      ],
-      "settings": {
-        "eyebrow": "Why guests love it",
-        "heading": "Real results,",
-        "accent": "deeply felt.",
-        "style": "benefits"
-      }
-    },
-    "related": {
-      "type": "iv-subpage-related",
-      "blocks": {
-        "item0": {
-          "type": "drip",
-          "settings": {
-            "category": "Immunity & Wellness",
-            "title": "IRenew",
-            "body": "Explore the IRenew signature drip.",
-            "link_label": "Learn more",
-            "link": "shopify://products/irenew-iv-drip"
-          }
-        },
-        "item1": {
-          "type": "drip",
-          "settings": {
-            "category": "Athletic Performance & Recovery",
-            "title": "IRevive",
-            "body": "Explore the IRevive signature drip.",
-            "link_label": "Learn more",
-            "link": "shopify://products/irevive-iv-drip"
-          }
-        },
-        "item2": {
-          "type": "drip",
-          "settings": {
-            "category": "Immunity & Wellness",
-            "title": "IRehydrate",
-            "body": "Explore the IRehydrate signature drip.",
-            "link_label": "Learn more",
-            "link": "shopify://products/irehydrate-iv-drip"
-          }
-        }
-      },
-      "block_order": [
-        "item0",
-        "item1",
-        "item2"
-      ],
-      "settings": {
-        "eyebrow": "Explore more",
-        "heading": "You might also love."
-      }
-    },
-    "cta": {
-      "type": "iv-subpage-cta",
-      "settings": {
-        "eyebrow": "Request your visit",
-        "heading": "Ready to feel",
-        "accent": "your best?",
-        "description": "Request a mobile visit online, or call our team to plan your visit. Your request is not confirmed until our team confirms the details.",
-        "primary_label": "Request a visit",
-        "primary_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services/7c82161b-b2ce-4706-b9c0-aef0a6050731?serviceid=a0c51118-b6f4-492d-889d-a0dac99d3400",
-        "phone": "512-275-6448",
-        "tinted": true
-      }
-    },
     "section_pVR7bx": {
       "type": "section",
       "blocks": {
@@ -184,12 +87,166 @@
         "padding-block-start": 32,
         "padding-block-end": 32
       }
+    },
+    "benefits": {
+      "type": "iv-subpage-benefits",
+      "blocks": {
+        "item0": {
+          "type": "card",
+          "settings": {
+            "title": "In-home comfort",
+            "body": "Relax in your own home, hotel suite or workspace.",
+            "icon": "heart"
+          }
+        },
+        "item1": {
+          "type": "card",
+          "settings": {
+            "title": "Group visits",
+            "body": "Bridal parties, retreats, and executive teams welcome.",
+            "icon": "users"
+          }
+        },
+        "item2": {
+          "type": "card",
+          "settings": {
+            "title": "Flexible booking",
+            "body": "Contact our team to check same-day and upcoming availability.",
+            "icon": "clock"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ],
+      "settings": {
+        "eyebrow": "Why guests love it",
+        "heading": "Real results,",
+        "accent": "deeply felt.",
+        "style": "benefits"
+      }
+    },
+    "section_tFJ8WL": {
+      "type": "section",
+      "blocks": {
+        "button_VcwYfj": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "Explore IV events",
+            "link": "shopify://pages/events",
+            "open_in_new_tab": false,
+            "style_class": "button-secondary",
+            "custom_button_background": "{{ settings.color_palette.foreground }}",
+            "custom_button_text": "{{ settings.color_palette.background }}",
+            "custom_button_border": "{{ settings.color_palette.background }}",
+            "link_text_color": "",
+            "width": "fit-content",
+            "custom_width": 100,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "button_VcwYfj"
+      ],
+      "name": "t:names.rich_text_section",
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 25,
+        "section_width": "page-width",
+        "section_height": "",
+        "section_height_custom": 50,
+        "background_media": "none",
+        "background_color": "",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "toggle_overlay": false,
+        "overlay_color": "#00000026",
+        "overlay_style": "solid",
+        "gradient_direction": "to top",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_color": "",
+        "border_radius": 0,
+        "padding-block-start": 48,
+        "padding-block-end": 48
+      }
+    },
+    "related": {
+      "type": "iv-subpage-related",
+      "blocks": {
+        "item0": {
+          "type": "drip",
+          "settings": {
+            "category": "Immunity & Wellness",
+            "title": "IRenew",
+            "body": "Explore the IRenew signature drip.",
+            "link_label": "Learn more",
+            "link": "shopify://products/irenew-iv-drip"
+          }
+        },
+        "item1": {
+          "type": "drip",
+          "settings": {
+            "category": "Athletic Performance & Recovery",
+            "title": "IRevive",
+            "body": "Explore the IRevive signature drip.",
+            "link_label": "Learn more",
+            "link": "shopify://products/irevive-iv-drip"
+          }
+        },
+        "item2": {
+          "type": "drip",
+          "settings": {
+            "category": "Immunity & Wellness",
+            "title": "IRehydrate",
+            "body": "Explore the IRehydrate signature drip.",
+            "link_label": "Learn more",
+            "link": "shopify://products/irehydrate-iv-drip"
+          }
+        }
+      },
+      "block_order": [
+        "item0",
+        "item1",
+        "item2"
+      ],
+      "settings": {
+        "eyebrow": "Explore more",
+        "heading": "You might also love."
+      }
+    },
+    "cta": {
+      "type": "iv-subpage-cta",
+      "settings": {
+        "eyebrow": "Request your visit",
+        "heading": "Ready to feel",
+        "accent": "your best?",
+        "description": "Request a mobile visit online, or call our team to plan your visit. Your request is not confirmed until our team confirms the details.",
+        "primary_label": "Request a visit",
+        "primary_url": "https://ivitamintherapy.zenoti.com/webstoreNew/services/7c82161b-b2ce-4706-b9c0-aef0a6050731?serviceid=a0c51118-b6f4-492d-889d-a0dac99d3400",
+        "phone": "512-275-6448",
+        "tinted": true
+      }
     }
   },
   "order": [
     "hero",
     "section_pVR7bx",
     "benefits",
+    "section_tFJ8WL",
     "related",
     "cta"
   ]
